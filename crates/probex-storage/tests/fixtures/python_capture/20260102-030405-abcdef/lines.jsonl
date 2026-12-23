@@ -1,0 +1,5 @@
+{"line": 1, "ts": "2026-01-02T03:04:05.000", "text": "boot ok", "raw_bytes": 7}
+{"line": 2, "ts": "2026-01-02T03:04:05.250", "text": "AT+CSQ", "raw_bytes": 6}
+{"line": 3, "ts": "2026-01-02T03:04:05.500", "text": "+CSQ: 23,99", "raw_bytes": 11}
+{"line": 4, "ts": "2026-01-02T03:04:05.750", "text": "", "raw_bytes": 0}
+{"line": 5, "ts": "2026-01-02T03:04:06.000", "text": "OK", "raw_bytes": 2}

@@ -1,0 +1,281 @@
+{
+  "root": "sys",
+  "entries": [
+    {
+      "type": "dir",
+      "path": "sys"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/drivers"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/1-2"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/usb1"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/bConfigurationValue",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/bDeviceClass",
+      "hex": "6666"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/bDeviceProtocol",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/bDeviceSubClass",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/bNumConfigurations",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/bNumInterfaces",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/busnum",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/devnum",
+      "hex": "35"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/idProduct",
+      "hex": "36303035"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/idVendor",
+      "hex": "32633763"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/manufacturer",
+      "hex": "5175656374656c"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/maxchild",
+      "hex": "30"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/product",
+      "hex": "4543323030412d434e4141"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/serial",
+      "hex": "414243313233"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/speed",
+      "hex": "343830"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/bInterfaceClass",
+      "hex": "6666"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/bInterfaceNumber",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/bInterfaceProtocol",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/bInterfaceSubClass",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/bNumEndpoints",
+      "hex": "31"
+    },
+    {
+      "type": "symlink",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/driver",
+      "target": "../../../drivers/option"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/interface",
+      "hex": "4d617276656c6c2044494147"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/1-2/1-2:1.0/ttyUSB1"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/bConfigurationValue",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/bDeviceClass",
+      "hex": "3039"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/bDeviceProtocol",
+      "hex": "3031"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/bDeviceSubClass",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/bNumConfigurations",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/bNumInterfaces",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/busnum",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/devnum",
+      "hex": "31"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/idProduct",
+      "hex": "30303031"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/idVendor",
+      "hex": "31643662"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/maxchild",
+      "hex": "32"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/product",
+      "hex": "7848434920486f737420436f6e74726f6c6c6572"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/speed",
+      "hex": "343830"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/bInterfaceClass",
+      "hex": "3039"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/bInterfaceNumber",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/bInterfaceProtocol",
+      "hex": "3031"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/bInterfaceSubClass",
+      "hex": "3030"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/bNumEndpoints",
+      "hex": "31"
+    },
+    {
+      "type": "symlink",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/driver",
+      "target": "../../../drivers/hub"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/usb1-port1"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/usb1-port2"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/usb1-port1/state",
+      "hex": "6e6f74206174746163686564"
+    },
+    {
+      "type": "symlink",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/usb1-port2/device",
+      "target": "../../../1-2"
+    },
+    {
+      "type": "file",
+      "path": "sys/bus/usb/devices/usb1/1-0:1.0/usb1-port2/state",
+      "hex": "636f6e66696775726564"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/drivers/hub"
+    },
+    {
+      "type": "dir",
+      "path": "sys/bus/usb/drivers/option"
+    }
+  ]
+}

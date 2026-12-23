@@ -1,0 +1,11 @@
+# Shipped with the tool. Read-only: edit .probeX/tools/powershell.toml to override.
+#
+# Used only for Windows device-tree enrichment, and only as a best-effort probe:
+# when it is unavailable the port list still works, it just carries less detail.
+name = "powershell"
+description = "Queries PnP device properties to name USB serial modules on Windows"
+provides = ["windows.device_info"]
+feature = "list, device-tree enrichment on Windows"
+command = "powershell"
+platforms = ["windows"]
+install_hint = "Ships with Windows; verify it is on PATH (powershell.exe or pwsh.exe)"

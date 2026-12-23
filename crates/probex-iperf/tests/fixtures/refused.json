@@ -1,0 +1,10 @@
+{
+	"start":	{
+		"connected":	[],
+		"version":	"iperf 3.9",
+		"system_info":	"Linux test-host 6.8.0-generic #1 SMP PREEMPT_DYNAMIC x86_64"
+	},
+	"intervals":	[],
+	"end":	{
+	}
+}

@@ -1,0 +1,2213 @@
+{
+  "system_ports": [
+    {
+      "device": "<ROOT>/dev/ttyUSB1",
+      "name": "ttyUSB1",
+      "description": "n/a",
+      "hwid": "n/a",
+      "vid": null,
+      "pid": null,
+      "serial_number": null,
+      "location": null,
+      "manufacturer": null,
+      "product": null,
+      "interface": null
+    },
+    {
+      "device": "<ROOT>/dev/ttyUSB2",
+      "name": "ttyUSB2",
+      "description": "n/a",
+      "hwid": "n/a",
+      "vid": null,
+      "pid": null,
+      "serial_number": null,
+      "location": null,
+      "manufacturer": null,
+      "product": null,
+      "interface": null
+    },
+    {
+      "device": "<ROOT>/dev/ttyUSB3",
+      "name": "ttyUSB3",
+      "description": "n/a",
+      "hwid": "n/a",
+      "vid": null,
+      "pid": null,
+      "serial_number": null,
+      "location": null,
+      "manufacturer": null,
+      "product": null,
+      "interface": null
+    },
+    {
+      "device": "<ROOT>/dev/ttyS0",
+      "name": "ttyS0",
+      "description": "n/a",
+      "hwid": "n/a",
+      "vid": null,
+      "pid": null,
+      "serial_number": null,
+      "location": null,
+      "manufacturer": null,
+      "product": null,
+      "interface": null
+    },
+    {
+      "device": "<ROOT>/dev/ttyACM7",
+      "name": "ttyACM7",
+      "description": "n/a",
+      "hwid": "n/a",
+      "vid": null,
+      "pid": null,
+      "serial_number": null,
+      "location": null,
+      "manufacturer": null,
+      "product": null,
+      "interface": null
+    }
+  ],
+  "cli": {
+    "enriched": {
+      "ports": [
+        {
+          "device": "<ROOT>/dev/ttyACM7",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyacm7",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB1",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+          "sort_key": "<root>/dev/ttyusb1",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB2",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+          "sort_key": "<root>/dev/ttyusb2",
+          "role": "unknown",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low",
+          "role_basis": [
+            "接口号 1",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.1",
+            "kind": "interface",
+            "label": "接口 1",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 1,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB3",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyusb3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 3",
+            "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.3",
+            "kind": "interface",
+            "label": "接口 3（Quectel AT Port）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 3,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "name": "EC200A-CNAA",
+          "ports": [
+            {
+              "device": "<ROOT>/dev/ttyACM7",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyacm7",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB1",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+              "sort_key": "<root>/dev/ttyusb1",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB2",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+              "sort_key": "<root>/dev/ttyusb2",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low",
+              "role_basis": [
+                "接口号 1",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.1",
+                "kind": "interface",
+                "label": "接口 1",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 1,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB3",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyusb3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 3",
+                "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.3",
+                "kind": "interface",
+                "label": "接口 3（Quectel AT Port）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 3,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            }
+          ]
+        }
+      ],
+      "devices_without_ports": []
+    },
+    "fast": {
+      "ports": [
+        {
+          "device": "<ROOT>/dev/ttyACM7",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyacm7",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB1",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+          "sort_key": "<root>/dev/ttyusb1",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB2",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+          "sort_key": "<root>/dev/ttyusb2",
+          "role": "unknown",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low",
+          "role_basis": [
+            "接口号 1",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.1",
+            "kind": "interface",
+            "label": "接口 1",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 1,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB3",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyusb3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 3",
+            "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.3",
+            "kind": "interface",
+            "label": "接口 3（Quectel AT Port）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 3,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "name": "EC200A-CNAA",
+          "ports": [
+            {
+              "device": "<ROOT>/dev/ttyACM7",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyacm7",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB1",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+              "sort_key": "<root>/dev/ttyusb1",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB2",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+              "sort_key": "<root>/dev/ttyusb2",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low",
+              "role_basis": [
+                "接口号 1",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.1",
+                "kind": "interface",
+                "label": "接口 1",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 1,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB3",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyusb3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 3",
+                "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.3",
+                "kind": "interface",
+                "label": "接口 3（Quectel AT Port）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 3,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              }
+            }
+          ]
+        }
+      ],
+      "devices_without_ports": []
+    }
+  },
+  "normalized": {
+    "enriched": {
+      "ports": [
+        {
+          "device": "<ROOT>/dev/ttyACM7",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyacm7",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "DIAG",
+          "roleConfidence": "high",
+          "roleBasis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123"
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB1",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+          "sort_key": "<root>/dev/ttyusb1",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "DIAG",
+          "roleConfidence": "high",
+          "roleBasis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123 · usb-Quectel_EC200A-CNAA_ABC123-if00-port0"
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB2",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+          "sort_key": "<root>/dev/ttyusb2",
+          "role": "serial",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low",
+          "role_basis": [
+            "接口号 1",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.1",
+            "kind": "interface",
+            "label": "接口 1",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 1,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "UNKNOWN",
+          "roleConfidence": "low",
+          "roleBasis": [
+            "接口号 1",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123 · pci-0000:00:14.0-usb-0:2:1.1-port0"
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB3",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyusb3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 3",
+            "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.3",
+            "kind": "interface",
+            "label": "接口 3（Quectel AT Port）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 3,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "AT",
+          "roleConfidence": "high",
+          "roleBasis": [
+            "接口号 3",
+            "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123"
+        }
+      ],
+      "groups": [
+        {
+          "name": "EC200A-CNAA",
+          "ports": [
+            {
+              "device": "<ROOT>/dev/ttyACM7",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyacm7",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "DIAG",
+              "roleConfidence": "high",
+              "roleBasis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123"
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB1",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+              "sort_key": "<root>/dev/ttyusb1",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "DIAG",
+              "roleConfidence": "high",
+              "roleBasis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123 · usb-Quectel_EC200A-CNAA_ABC123-if00-port0"
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB2",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+              "sort_key": "<root>/dev/ttyusb2",
+              "role": "serial",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low",
+              "role_basis": [
+                "接口号 1",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.1",
+                "kind": "interface",
+                "label": "接口 1",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 1,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "UNKNOWN",
+              "roleConfidence": "low",
+              "roleBasis": [
+                "接口号 1",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123 · pci-0000:00:14.0-usb-0:2:1.1-port0"
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB3",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyusb3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 3",
+                "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.3",
+                "kind": "interface",
+                "label": "接口 3（Quectel AT Port）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 3,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "AT",
+              "roleConfidence": "high",
+              "roleBasis": [
+                "接口号 3",
+                "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123"
+            }
+          ]
+        }
+      ],
+      "devicesWithoutPorts": []
+    },
+    "fast": {
+      "ports": [
+        {
+          "device": "<ROOT>/dev/ttyACM7",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyacm7",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "DIAG",
+          "roleConfidence": "high",
+          "roleBasis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123"
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB1",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+          "sort_key": "<root>/dev/ttyusb1",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.0",
+            "kind": "interface",
+            "label": "接口 0（Marvell DIAG）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 0,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "DIAG",
+          "roleConfidence": "high",
+          "roleBasis": [
+            "接口号 0",
+            "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123 · usb-Quectel_EC200A-CNAA_ABC123-if00-port0"
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB2",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+          "sort_key": "<root>/dev/ttyusb2",
+          "role": "serial",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low",
+          "role_basis": [
+            "接口号 1",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB3",
+              "interface_number": "3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.1",
+            "kind": "interface",
+            "label": "接口 1",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 1,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "UNKNOWN",
+          "roleConfidence": "low",
+          "roleBasis": [
+            "接口号 1",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123 · pci-0000:00:14.0-usb-0:2:1.1-port0"
+        },
+        {
+          "device": "<ROOT>/dev/ttyUSB3",
+          "description": "",
+          "hwid": "n/a",
+          "manufacturer": "Quectel",
+          "product": "",
+          "serial_number": "ABC123",
+          "vid": "0x2c7c",
+          "pid": "0x6005",
+          "location_path": "1-2",
+          "tree_group": "EC200A-CNAA",
+          "friendly_name": "EC200A-CNAA",
+          "aliases": "",
+          "sort_key": "<root>/dev/ttyusb3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high",
+          "role_basis": [
+            "接口号 3",
+            "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "sibling_ports": [
+            {
+              "device": "ttyUSB1",
+              "interface_number": "0",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "device": "ttyUSB2",
+              "interface_number": "1",
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            }
+          ],
+          "usb": {
+            "node_id": "1-2:1.3",
+            "kind": "interface",
+            "label": "接口 3（Quectel AT Port）",
+            "usb_path": "1-2",
+            "bus": 1,
+            "address": 5,
+            "port_number": 1,
+            "interface_number": 3,
+            "vid_pid": "2c7c:6005",
+            "manufacturer": "Quectel",
+            "product": "EC200A-CNAA",
+            "serial": "ABC123",
+            "driver": "option",
+            "detail_level": "full",
+            "device_node_id": "1-2",
+            "vid": "0x2c7c",
+            "pid": "0x6005"
+          },
+          "roleLabel": "AT",
+          "roleConfidence": "high",
+          "roleBasis": [
+            "接口号 3",
+            "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+            "接口类别 FF/00/00（厂商自定义，未声明功能）",
+            "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+          ],
+          "displayName": "EC200A-CNAA",
+          "details": "Quectel · 1-2 · ABC123"
+        }
+      ],
+      "groups": [
+        {
+          "name": "EC200A-CNAA",
+          "ports": [
+            {
+              "device": "<ROOT>/dev/ttyACM7",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyacm7",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "DIAG",
+              "roleConfidence": "high",
+              "roleBasis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123"
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB1",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-id/usb-Quectel_EC200A-CNAA_ABC123-if00-port0",
+              "sort_key": "<root>/dev/ttyusb1",
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.0",
+                "kind": "interface",
+                "label": "接口 0（Marvell DIAG）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 0,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "DIAG",
+              "roleConfidence": "high",
+              "roleBasis": [
+                "接口号 0",
+                "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123 · usb-Quectel_EC200A-CNAA_ABC123-if00-port0"
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB2",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "<ROOT>/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.1-port0",
+              "sort_key": "<root>/dev/ttyusb2",
+              "role": "serial",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low",
+              "role_basis": [
+                "接口号 1",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB3",
+                  "interface_number": "3",
+                  "role": "at",
+                  "role_label": "AT 命令口",
+                  "role_confidence": "high"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.1",
+                "kind": "interface",
+                "label": "接口 1",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 1,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "UNKNOWN",
+              "roleConfidence": "low",
+              "roleBasis": [
+                "接口号 1",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123 · pci-0000:00:14.0-usb-0:2:1.1-port0"
+            },
+            {
+              "device": "<ROOT>/dev/ttyUSB3",
+              "description": "",
+              "hwid": "n/a",
+              "manufacturer": "Quectel",
+              "product": "",
+              "serial_number": "ABC123",
+              "vid": "0x2c7c",
+              "pid": "0x6005",
+              "location_path": "1-2",
+              "tree_group": "EC200A-CNAA",
+              "friendly_name": "EC200A-CNAA",
+              "aliases": "",
+              "sort_key": "<root>/dev/ttyusb3",
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high",
+              "role_basis": [
+                "接口号 3",
+                "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "sibling_ports": [
+                {
+                  "device": "ttyUSB1",
+                  "interface_number": "0",
+                  "role": "diag",
+                  "role_label": "诊断口（DM）",
+                  "role_confidence": "high"
+                },
+                {
+                  "device": "ttyUSB2",
+                  "interface_number": "1",
+                  "role": "unknown",
+                  "role_label": "厂商自定义串口（功能未知）",
+                  "role_confidence": "low"
+                }
+              ],
+              "usb": {
+                "node_id": "1-2:1.3",
+                "kind": "interface",
+                "label": "接口 3（Quectel AT Port）",
+                "usb_path": "1-2",
+                "bus": 1,
+                "address": 5,
+                "port_number": 1,
+                "interface_number": 3,
+                "vid_pid": "2c7c:6005",
+                "manufacturer": "Quectel",
+                "product": "EC200A-CNAA",
+                "serial": "ABC123",
+                "driver": "option",
+                "detail_level": "full",
+                "device_node_id": "1-2",
+                "vid": "0x2c7c",
+                "pid": "0x6005"
+              },
+              "roleLabel": "AT",
+              "roleConfidence": "high",
+              "roleBasis": [
+                "接口号 3",
+                "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+              ],
+              "displayName": "EC200A-CNAA",
+              "details": "Quectel · 1-2 · ABC123"
+            }
+          ]
+        }
+      ],
+      "devicesWithoutPorts": []
+    }
+  }
+}

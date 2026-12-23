@@ -1,0 +1,21 @@
+{
+  "name": "probex-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProbeTerm desktop (Tauri shell over the Rust core).",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:portable": "tauri build --no-bundle",
+    "vendor": "node ./scripts/vendor-frontend.mjs",
+    "test": "node --test ./tests/*.test.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@xterm/addon-canvas": "^0.7.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-webgl": "^0.18.0",
+    "@xterm/xterm": "^5.5.0"
+  }
+}

@@ -1,0 +1,96 @@
+# Local tool caches
+.cache/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node and package-manager caches
+node_modules/
+.npm/
+*.tsbuildinfo
+npm-debug.log*
+
+# Rust and Tauri caches
+/target/
+/target-*/
+**/*.rs.bk
+app/desktop-tauri/src-tauri/gen/
+app/desktop-tauri/src-tauri/target/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+*.secret
+*.token
+
+# Runtime artifacts / privacy-sensitive output
+output/
+logs/
+sessions/
+captures/
+*.log
+
+# Archives / patch residue
+*.zip
+*.7z
+*.rar
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Local command presets / private workspace settings
+.probeX/commands/*.local.md
+.probeX/commands/*.private.md
+*.local.toml
+*.local.json
+
+# Device / firmware / binary payloads
+*.bin
+*.hex
+*.mbn
+*.elf
+*.img
+*.pac
+*.qmdl
+*.pcap
+*.pcapng
+
+# Vendor documentation (copyrighted, kept local only)
+**/knowledge/skills/sdk-demo/api-docs/sim-api.md
+
+# Release outputs
+dist/
+release/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+
+# Local AI assistant state
+
+# Internal discussion files
+docs/agent-work-memory-plan.md
+.claude/
+.agents/
+.codex/
+.cursor/
+.aider*
+.copilot/

@@ -1,0 +1,5383 @@
+{
+  "blobs": {
+    "ec200a": {
+      "hex": "12010002ef0201407c2c056018030203040109029000050100e001080b0002e00103070904000001e0010305052400100105240100010424020005240600010705820308000909040100020a00000607058102000200070501020002000904020002ff00000807058302000200070502020002000904030002ff00000007058402000200070503020002000904040002ff00000b0705850200020007050402000200",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 0,
+          "length": 18,
+          "raw_hex": "12 01 00 02 EF 02 01 40 7C 2C 05 60 18 03 02 03 04 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "2.00",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 2.00"
+            },
+            {
+              "name": "bDeviceClass",
+              "value": "239",
+              "hex": "0xEF",
+              "size": 1,
+              "offset": 4,
+              "note": "Miscellaneous"
+            },
+            {
+              "name": "bDeviceSubClass",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDeviceProtocol",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bMaxPacketSize0",
+              "value": "64",
+              "hex": "0x40",
+              "size": 1,
+              "offset": 7,
+              "note": "bytes"
+            },
+            {
+              "name": "idVendor",
+              "value": "11388",
+              "hex": "0x2C7C",
+              "size": 2,
+              "offset": 8,
+              "note": "Vendor ID"
+            },
+            {
+              "name": "idProduct",
+              "value": "24581",
+              "hex": "0x6005",
+              "size": 2,
+              "offset": 10,
+              "note": "Product ID"
+            },
+            {
+              "name": "bcdDevice",
+              "value": "3.18",
+              "hex": "0x0318",
+              "size": 2,
+              "offset": 12,
+              "note": "BCD 3.18"
+            },
+            {
+              "name": "iManufacturer",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 14,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iProduct",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 15,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iSerialNumber",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 16,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bNumConfigurations",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 17,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 18,
+          "length": 9,
+          "raw_hex": "09 02 90 00 05 01 00 E0 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "144",
+              "hex": "0x0090",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "224",
+              "hex": "0xE0",
+              "size": 1,
+              "offset": 7,
+              "note": "self-powered, remote wakeup"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "2",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 8,
+              "note": "1 x 2mA = 2mA"
+            }
+          ],
+          "children": [
+            {
+              "type_code": 11,
+              "type_name": "INTERFACE_ASSOCIATION",
+              "offset": 27,
+              "length": 8,
+              "raw_hex": "08 0B 00 02 E0 01 03 07",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "8",
+                  "hex": "0x08",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "11",
+                  "hex": "0x0B",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE_ASSOCIATION"
+                },
+                {
+                  "name": "bFirstInterface",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceCount",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bFunctionClass",
+                  "value": "224",
+                  "hex": "0xE0",
+                  "size": 1,
+                  "offset": 4,
+                  "note": "Wireless Controller"
+                },
+                {
+                  "name": "bFunctionSubClass",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Radio Frequency"
+                },
+                {
+                  "name": "bFunctionProtocol",
+                  "value": "3",
+                  "hex": "0x03",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "iFunction",
+                  "value": "7",
+                  "hex": "0x07",
+                  "size": 1,
+                  "offset": 7,
+                  "note": "string descriptor index"
+                }
+              ]
+            },
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 35,
+              "length": 9,
+              "raw_hex": "09 04 00 00 01 E0 01 03 05",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "224",
+                  "hex": "0xE0",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Wireless Controller"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 6,
+                  "note": "Radio Frequency"
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "3",
+                  "hex": "0x03",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "5",
+                  "hex": "0x05",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 44,
+                  "length": 5,
+                  "raw_hex": "05 24 00 10 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Header Functional Descriptor"
+                    },
+                    {
+                      "name": "bcdCDC",
+                      "value": "1.10",
+                      "hex": "0x0110",
+                      "size": 2,
+                      "offset": 3,
+                      "note": "BCD 1.10"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 49,
+                  "length": 5,
+                  "raw_hex": "05 24 01 00 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Call Management Functional Descriptor"
+                    },
+                    {
+                      "name": "bmCapabilities",
+                      "value": "0x00",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "no call management"
+                    },
+                    {
+                      "name": "bDataInterface",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 4,
+                      "note": "data class interface number"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 54,
+                  "length": 4,
+                  "raw_hex": "04 24 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "4",
+                      "hex": "0x04",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "2",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Abstract Control Management Functional Descriptor"
+                    },
+                    {
+                      "name": "bmCapabilities",
+                      "value": "0x00",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "none"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 58,
+                  "length": 5,
+                  "raw_hex": "05 24 06 00 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "6",
+                      "hex": "0x06",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Union Functional Descriptor"
+                    },
+                    {
+                      "name": "bControlInterface",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "control interface number"
+                    },
+                    {
+                      "name": "bSubordinateInterface[0]",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 4,
+                      "note": "interface 1"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 63,
+                  "length": 7,
+                  "raw_hex": "07 05 82 03 08 00 09",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x82",
+                      "hex": "0x82",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 2"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x03",
+                      "hex": "0x03",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Interrupt"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "8",
+                      "hex": "0x0008",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "8 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "9",
+                      "hex": "0x09",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "frames at full speed, 2^(n-1) microframes at high speed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 70,
+              "length": 9,
+              "raw_hex": "09 04 01 00 02 0A 00 00 06",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "10",
+                  "hex": "0x0A",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "CDC Data"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "6",
+                  "hex": "0x06",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 79,
+                  "length": 7,
+                  "raw_hex": "07 05 81 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x81",
+                      "hex": "0x81",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 1"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 86,
+                  "length": 7,
+                  "raw_hex": "07 05 01 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x01",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "OUT (host to device), endpoint 1"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 93,
+              "length": 9,
+              "raw_hex": "09 04 02 00 02 FF 00 00 08",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "255",
+                  "hex": "0xFF",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Vendor Specific"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "8",
+                  "hex": "0x08",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 102,
+                  "length": 7,
+                  "raw_hex": "07 05 83 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x83",
+                      "hex": "0x83",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 3"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 109,
+                  "length": 7,
+                  "raw_hex": "07 05 02 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "OUT (host to device), endpoint 2"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 116,
+              "length": 9,
+              "raw_hex": "09 04 03 00 02 FF 00 00 00",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "3",
+                  "hex": "0x03",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "255",
+                  "hex": "0xFF",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Vendor Specific"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 125,
+                  "length": 7,
+                  "raw_hex": "07 05 84 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x84",
+                      "hex": "0x84",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 4"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 132,
+                  "length": 7,
+                  "raw_hex": "07 05 03 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x03",
+                      "hex": "0x03",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "OUT (host to device), endpoint 3"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 139,
+              "length": 9,
+              "raw_hex": "09 04 04 00 02 FF 00 00 0B",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "255",
+                  "hex": "0xFF",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Vendor Specific"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "11",
+                  "hex": "0x0B",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 148,
+                  "length": 7,
+                  "raw_hex": "07 05 85 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x85",
+                      "hex": "0x85",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 5"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 155,
+                  "length": 7,
+                  "raw_hex": "07 05 04 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x04",
+                      "hex": "0x04",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "OUT (host to device), endpoint 4"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE (bLength=18, offset=0)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   2.00 (0x0200)  [BCD 2.00]\n  bDeviceClass             239 (0xEF)  [Miscellaneous]\n  bDeviceSubClass          2 (0x02)\n  bDeviceProtocol          1 (0x01)\n  bMaxPacketSize0          64 (0x40)  [bytes]\n  idVendor                 11388 (0x2C7C)  [Vendor ID]\n  idProduct                24581 (0x6005)  [Product ID]\n  bcdDevice                3.18 (0x0318)  [BCD 3.18]\n  iManufacturer            2 (0x02)  [string descriptor index]\n  iProduct                 3 (0x03)  [string descriptor index]\n  iSerialNumber            4 (0x04)  [string descriptor index]\n  bNumConfigurations       1 (0x01)",
+        "CONFIGURATION (bLength=9, offset=18)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             144 (0x0090)  [bytes including nested descriptors]\n  bNumInterfaces           5 (0x05)\n  bConfigurationValue      1 (0x01)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             224 (0xE0)  [self-powered, remote wakeup]\n  bMaxPower                2 (0x01)  [1 x 2mA = 2mA]\n  INTERFACE_ASSOCIATION (bLength=8, offset=27)\n    bLength                  8 (0x08)\n    bDescriptorType          11 (0x0B)  [INTERFACE_ASSOCIATION]\n    bFirstInterface          0 (0x00)\n    bInterfaceCount          2 (0x02)\n    bFunctionClass           224 (0xE0)  [Wireless Controller]\n    bFunctionSubClass        1 (0x01)  [Radio Frequency]\n    bFunctionProtocol        3 (0x03)\n    iFunction                7 (0x07)  [string descriptor index]\n  INTERFACE (bLength=9, offset=35)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         0 (0x00)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            1 (0x01)\n    bInterfaceClass          224 (0xE0)  [Wireless Controller]\n    bInterfaceSubClass       1 (0x01)  [Radio Frequency]\n    bInterfaceProtocol       3 (0x03)\n    iInterface               5 (0x05)  [string descriptor index]\n    CLASS_SPECIFIC_INTERFACE (bLength=5, offset=44)\n      bLength                  5 (0x05)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       0 (0x00)  [Header Functional Descriptor]\n      bcdCDC                   1.10 (0x0110)  [BCD 1.10]\n    CLASS_SPECIFIC_INTERFACE (bLength=5, offset=49)\n      bLength                  5 (0x05)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       1 (0x01)  [Call Management Functional Descriptor]\n      bmCapabilities           0x00  [no call management]\n      bDataInterface           1 (0x01)  [data class interface number]\n    CLASS_SPECIFIC_INTERFACE (bLength=4, offset=54)\n      bLength                  4 (0x04)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       2 (0x02)  [Abstract Control Management Functional Descriptor]\n      bmCapabilities           0x00  [none]\n    CLASS_SPECIFIC_INTERFACE (bLength=5, offset=58)\n      bLength                  5 (0x05)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       6 (0x06)  [Union Functional Descriptor]\n      bControlInterface        0 (0x00)  [control interface number]\n      bSubordinateInterface[0] 1 (0x01)  [interface 1]\n    ENDPOINT (bLength=7, offset=63)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x82  [IN (device to host), endpoint 2]\n      bmAttributes             0x03  [Interrupt]\n      wMaxPacketSize           8 (0x0008)  [8 bytes]\n      bInterval                9 (0x09)  [frames at full speed, 2^(n-1) microframes at high speed]\n  INTERFACE (bLength=9, offset=70)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         1 (0x01)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            2 (0x02)\n    bInterfaceClass          10 (0x0A)  [CDC Data]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               6 (0x06)  [string descriptor index]\n    ENDPOINT (bLength=7, offset=79)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x81  [IN (device to host), endpoint 1]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n    ENDPOINT (bLength=7, offset=86)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x01  [OUT (host to device), endpoint 1]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n  INTERFACE (bLength=9, offset=93)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         2 (0x02)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            2 (0x02)\n    bInterfaceClass          255 (0xFF)  [Vendor Specific]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               8 (0x08)  [string descriptor index]\n    ENDPOINT (bLength=7, offset=102)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x83  [IN (device to host), endpoint 3]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n    ENDPOINT (bLength=7, offset=109)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x02  [OUT (host to device), endpoint 2]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n  INTERFACE (bLength=9, offset=116)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         3 (0x03)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            2 (0x02)\n    bInterfaceClass          255 (0xFF)  [Vendor Specific]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               0 (0x00)  [string descriptor index]\n    ENDPOINT (bLength=7, offset=125)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x84  [IN (device to host), endpoint 4]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n    ENDPOINT (bLength=7, offset=132)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x03  [OUT (host to device), endpoint 3]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n  INTERFACE (bLength=9, offset=139)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         4 (0x04)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            2 (0x02)\n    bInterfaceClass          255 (0xFF)  [Vendor Specific]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               11 (0x0B)  [string descriptor index]\n    ENDPOINT (bLength=7, offset=148)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x85  [IN (device to host), endpoint 5]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n    ENDPOINT (bLength=7, offset=155)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x04  [OUT (host to device), endpoint 4]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]"
+      ]
+    },
+    "ch343": {
+      "hex": "1201100102000008861ad45544040002030109024300020100a044090400000102020100052400100105240100010424020205240600010705830310000109040100020a0000000705020220000007058202400000",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 0,
+          "length": 18,
+          "raw_hex": "12 01 10 01 02 00 00 08 86 1A D4 55 44 04 00 02 03 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "1.10",
+              "hex": "0x0110",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 1.10"
+            },
+            {
+              "name": "bDeviceClass",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 4,
+              "note": "Communications (CDC)"
+            },
+            {
+              "name": "bDeviceSubClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDeviceProtocol",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bMaxPacketSize0",
+              "value": "8",
+              "hex": "0x08",
+              "size": 1,
+              "offset": 7,
+              "note": "bytes"
+            },
+            {
+              "name": "idVendor",
+              "value": "6790",
+              "hex": "0x1A86",
+              "size": 2,
+              "offset": 8,
+              "note": "Vendor ID"
+            },
+            {
+              "name": "idProduct",
+              "value": "21972",
+              "hex": "0x55D4",
+              "size": 2,
+              "offset": 10,
+              "note": "Product ID"
+            },
+            {
+              "name": "bcdDevice",
+              "value": "4.44",
+              "hex": "0x0444",
+              "size": 2,
+              "offset": 12,
+              "note": "BCD 4.44"
+            },
+            {
+              "name": "iManufacturer",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 14,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iProduct",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 15,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iSerialNumber",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 16,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bNumConfigurations",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 17,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 18,
+          "length": 9,
+          "raw_hex": "09 02 43 00 02 01 00 A0 44",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "67",
+              "hex": "0x0043",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "160",
+              "hex": "0xA0",
+              "size": 1,
+              "offset": 7,
+              "note": "remote wakeup"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "136",
+              "hex": "0x44",
+              "size": 1,
+              "offset": 8,
+              "note": "68 x 2mA = 136mA"
+            }
+          ],
+          "children": [
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 27,
+              "length": 9,
+              "raw_hex": "09 04 00 00 01 02 02 01 00",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Communications (CDC)"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 36,
+                  "length": 5,
+                  "raw_hex": "05 24 00 10 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Header Functional Descriptor"
+                    },
+                    {
+                      "name": "bcdCDC",
+                      "value": "1.10",
+                      "hex": "0x0110",
+                      "size": 2,
+                      "offset": 3,
+                      "note": "BCD 1.10"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 41,
+                  "length": 5,
+                  "raw_hex": "05 24 01 00 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Call Management Functional Descriptor"
+                    },
+                    {
+                      "name": "bmCapabilities",
+                      "value": "0x00",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "no call management"
+                    },
+                    {
+                      "name": "bDataInterface",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 4,
+                      "note": "data class interface number"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 46,
+                  "length": 4,
+                  "raw_hex": "04 24 02 02",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "4",
+                      "hex": "0x04",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "2",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Abstract Control Management Functional Descriptor"
+                    },
+                    {
+                      "name": "bmCapabilities",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "line coding/control"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 36,
+                  "type_name": "CLASS_SPECIFIC_INTERFACE",
+                  "offset": 50,
+                  "length": 5,
+                  "raw_hex": "05 24 06 00 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "36",
+                      "hex": "0x24",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CLASS_SPECIFIC_INTERFACE"
+                    },
+                    {
+                      "name": "bDescriptorSubtype",
+                      "value": "6",
+                      "hex": "0x06",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "Union Functional Descriptor"
+                    },
+                    {
+                      "name": "bControlInterface",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "control interface number"
+                    },
+                    {
+                      "name": "bSubordinateInterface[0]",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 4,
+                      "note": "interface 1"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 55,
+                  "length": 7,
+                  "raw_hex": "07 05 83 03 10 00 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x83",
+                      "hex": "0x83",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 3"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x03",
+                      "hex": "0x03",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Interrupt"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "16",
+                      "hex": "0x0010",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "16 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "frames at full speed, 2^(n-1) microframes at high speed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 62,
+              "length": 9,
+              "raw_hex": "09 04 01 00 02 0A 00 00 00",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "2",
+                  "hex": "0x02",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "10",
+                  "hex": "0x0A",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "CDC Data"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 71,
+                  "length": 7,
+                  "raw_hex": "07 05 02 02 20 00 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "OUT (host to device), endpoint 2"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "32",
+                      "hex": "0x0020",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "32 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                },
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 78,
+                  "length": 7,
+                  "raw_hex": "07 05 82 02 40 00 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x82",
+                      "hex": "0x82",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 2"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "64",
+                      "hex": "0x0040",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "64 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE (bLength=18, offset=0)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   1.10 (0x0110)  [BCD 1.10]\n  bDeviceClass             2 (0x02)  [Communications (CDC)]\n  bDeviceSubClass          0 (0x00)\n  bDeviceProtocol          0 (0x00)\n  bMaxPacketSize0          8 (0x08)  [bytes]\n  idVendor                 6790 (0x1A86)  [Vendor ID]\n  idProduct                21972 (0x55D4)  [Product ID]\n  bcdDevice                4.44 (0x0444)  [BCD 4.44]\n  iManufacturer            0 (0x00)  [string descriptor index]\n  iProduct                 2 (0x02)  [string descriptor index]\n  iSerialNumber            3 (0x03)  [string descriptor index]\n  bNumConfigurations       1 (0x01)",
+        "CONFIGURATION (bLength=9, offset=18)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             67 (0x0043)  [bytes including nested descriptors]\n  bNumInterfaces           2 (0x02)\n  bConfigurationValue      1 (0x01)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             160 (0xA0)  [remote wakeup]\n  bMaxPower                136 (0x44)  [68 x 2mA = 136mA]\n  INTERFACE (bLength=9, offset=27)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         0 (0x00)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            1 (0x01)\n    bInterfaceClass          2 (0x02)  [Communications (CDC)]\n    bInterfaceSubClass       2 (0x02)\n    bInterfaceProtocol       1 (0x01)\n    iInterface               0 (0x00)  [string descriptor index]\n    CLASS_SPECIFIC_INTERFACE (bLength=5, offset=36)\n      bLength                  5 (0x05)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       0 (0x00)  [Header Functional Descriptor]\n      bcdCDC                   1.10 (0x0110)  [BCD 1.10]\n    CLASS_SPECIFIC_INTERFACE (bLength=5, offset=41)\n      bLength                  5 (0x05)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       1 (0x01)  [Call Management Functional Descriptor]\n      bmCapabilities           0x00  [no call management]\n      bDataInterface           1 (0x01)  [data class interface number]\n    CLASS_SPECIFIC_INTERFACE (bLength=4, offset=46)\n      bLength                  4 (0x04)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       2 (0x02)  [Abstract Control Management Functional Descriptor]\n      bmCapabilities           0x02  [line coding/control]\n    CLASS_SPECIFIC_INTERFACE (bLength=5, offset=50)\n      bLength                  5 (0x05)\n      bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n      bDescriptorSubtype       6 (0x06)  [Union Functional Descriptor]\n      bControlInterface        0 (0x00)  [control interface number]\n      bSubordinateInterface[0] 1 (0x01)  [interface 1]\n    ENDPOINT (bLength=7, offset=55)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x83  [IN (device to host), endpoint 3]\n      bmAttributes             0x03  [Interrupt]\n      wMaxPacketSize           16 (0x0010)  [16 bytes]\n      bInterval                1 (0x01)  [frames at full speed, 2^(n-1) microframes at high speed]\n  INTERFACE (bLength=9, offset=62)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         1 (0x01)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            2 (0x02)\n    bInterfaceClass          10 (0x0A)  [CDC Data]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               0 (0x00)  [string descriptor index]\n    ENDPOINT (bLength=7, offset=71)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x02  [OUT (host to device), endpoint 2]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           32 (0x0020)  [32 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]\n    ENDPOINT (bLength=7, offset=78)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x82  [IN (device to host), endpoint 2]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           64 (0x0040)  [64 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]"
+      ]
+    },
+    "cli_blob": {
+      "hex": "0904000001ff00000007058102000200",
+      "parsed": [
+        {
+          "type_code": 4,
+          "type_name": "INTERFACE",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 04 00 00 01 FF 00 00 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 1,
+              "note": "INTERFACE"
+            },
+            {
+              "name": "bInterfaceNumber",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "bAlternateSetting",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 3,
+              "note": ""
+            },
+            {
+              "name": "bNumEndpoints",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bInterfaceClass",
+              "value": "255",
+              "hex": "0xFF",
+              "size": 1,
+              "offset": 5,
+              "note": "Vendor Specific"
+            },
+            {
+              "name": "bInterfaceSubClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bInterfaceProtocol",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 7,
+              "note": ""
+            },
+            {
+              "name": "iInterface",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 8,
+              "note": "string descriptor index"
+            }
+          ]
+        },
+        {
+          "type_code": 5,
+          "type_name": "ENDPOINT",
+          "offset": 9,
+          "length": 7,
+          "raw_hex": "07 05 81 02 00 02 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 1,
+              "note": "ENDPOINT"
+            },
+            {
+              "name": "bEndpointAddress",
+              "value": "0x81",
+              "hex": "0x81",
+              "size": 1,
+              "offset": 2,
+              "note": "IN (device to host), endpoint 1"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x02",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 3,
+              "note": "Bulk"
+            },
+            {
+              "name": "wMaxPacketSize",
+              "value": "512",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 4,
+              "note": "512 bytes"
+            },
+            {
+              "name": "bInterval",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "not used for this transfer type"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "INTERFACE (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          4 (0x04)  [INTERFACE]\n  bInterfaceNumber         0 (0x00)\n  bAlternateSetting        0 (0x00)\n  bNumEndpoints            1 (0x01)\n  bInterfaceClass          255 (0xFF)  [Vendor Specific]\n  bInterfaceSubClass       0 (0x00)\n  bInterfaceProtocol       0 (0x00)\n  iInterface               0 (0x00)  [string descriptor index]",
+        "ENDPOINT (bLength=7, offset=9)\n  bLength                  7 (0x07)\n  bDescriptorType          5 (0x05)  [ENDPOINT]\n  bEndpointAddress         0x81  [IN (device to host), endpoint 1]\n  bmAttributes             0x02  [Bulk]\n  wMaxPacketSize           512 (0x0200)  [512 bytes]\n  bInterval                0 (0x00)  [not used for this transfer type]"
+      ]
+    },
+    "sysfs": {
+      "hex": "12010002ff0000407c2c05600001010203010902190001010080320904000001ff00000007058102000200",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 0,
+          "length": 18,
+          "raw_hex": "12 01 00 02 FF 00 00 40 7C 2C 05 60 00 01 01 02 03 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "2.00",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 2.00"
+            },
+            {
+              "name": "bDeviceClass",
+              "value": "255",
+              "hex": "0xFF",
+              "size": 1,
+              "offset": 4,
+              "note": "Vendor Specific"
+            },
+            {
+              "name": "bDeviceSubClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDeviceProtocol",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bMaxPacketSize0",
+              "value": "64",
+              "hex": "0x40",
+              "size": 1,
+              "offset": 7,
+              "note": "bytes"
+            },
+            {
+              "name": "idVendor",
+              "value": "11388",
+              "hex": "0x2C7C",
+              "size": 2,
+              "offset": 8,
+              "note": "Vendor ID"
+            },
+            {
+              "name": "idProduct",
+              "value": "24581",
+              "hex": "0x6005",
+              "size": 2,
+              "offset": 10,
+              "note": "Product ID"
+            },
+            {
+              "name": "bcdDevice",
+              "value": "1.00",
+              "hex": "0x0100",
+              "size": 2,
+              "offset": 12,
+              "note": "BCD 1.00"
+            },
+            {
+              "name": "iManufacturer",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 14,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iProduct",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 15,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iSerialNumber",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 16,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bNumConfigurations",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 17,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 18,
+          "length": 9,
+          "raw_hex": "09 02 19 00 01 01 00 80 32",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "25",
+              "hex": "0x0019",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "128",
+              "hex": "0x80",
+              "size": 1,
+              "offset": 7,
+              "note": "bus-powered, no remote wakeup"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 8,
+              "note": "50 x 2mA = 100mA"
+            }
+          ],
+          "children": [
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 27,
+              "length": 9,
+              "raw_hex": "09 04 00 00 01 FF 00 00 00",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "1",
+                  "hex": "0x01",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "255",
+                  "hex": "0xFF",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Vendor Specific"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ],
+              "children": [
+                {
+                  "type_code": 5,
+                  "type_name": "ENDPOINT",
+                  "offset": 36,
+                  "length": 7,
+                  "raw_hex": "07 05 81 02 00 02 00",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "7",
+                      "hex": "0x07",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "5",
+                      "hex": "0x05",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "ENDPOINT"
+                    },
+                    {
+                      "name": "bEndpointAddress",
+                      "value": "0x81",
+                      "hex": "0x81",
+                      "size": 1,
+                      "offset": 2,
+                      "note": "IN (device to host), endpoint 1"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "0x02",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 3,
+                      "note": "Bulk"
+                    },
+                    {
+                      "name": "wMaxPacketSize",
+                      "value": "512",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 4,
+                      "note": "512 bytes"
+                    },
+                    {
+                      "name": "bInterval",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "not used for this transfer type"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE (bLength=18, offset=0)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   2.00 (0x0200)  [BCD 2.00]\n  bDeviceClass             255 (0xFF)  [Vendor Specific]\n  bDeviceSubClass          0 (0x00)\n  bDeviceProtocol          0 (0x00)\n  bMaxPacketSize0          64 (0x40)  [bytes]\n  idVendor                 11388 (0x2C7C)  [Vendor ID]\n  idProduct                24581 (0x6005)  [Product ID]\n  bcdDevice                1.00 (0x0100)  [BCD 1.00]\n  iManufacturer            1 (0x01)  [string descriptor index]\n  iProduct                 2 (0x02)  [string descriptor index]\n  iSerialNumber            3 (0x03)  [string descriptor index]\n  bNumConfigurations       1 (0x01)",
+        "CONFIGURATION (bLength=9, offset=18)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             25 (0x0019)  [bytes including nested descriptors]\n  bNumInterfaces           1 (0x01)\n  bConfigurationValue      1 (0x01)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             128 (0x80)  [bus-powered, no remote wakeup]\n  bMaxPower                100 (0x32)  [50 x 2mA = 100mA]\n  INTERFACE (bLength=9, offset=27)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         0 (0x00)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            1 (0x01)\n    bInterfaceClass          255 (0xFF)  [Vendor Specific]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               0 (0x00)  [string descriptor index]\n    ENDPOINT (bLength=7, offset=36)\n      bLength                  7 (0x07)\n      bDescriptorType          5 (0x05)  [ENDPOINT]\n      bEndpointAddress         0x81  [IN (device to host), endpoint 1]\n      bmAttributes             0x02  [Bulk]\n      wMaxPacketSize           512 (0x0200)  [512 bytes]\n      bInterval                0 (0x00)  [not used for this transfer type]"
+      ]
+    },
+    "unknown": {
+      "hex": "047eaabb",
+      "parsed": [
+        {
+          "type_code": 126,
+          "type_name": "UNKNOWN (0x7E)",
+          "offset": 0,
+          "length": 4,
+          "raw_hex": "04 7E AA BB",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "126",
+              "hex": "0x7E",
+              "size": 1,
+              "offset": 1,
+              "note": "Unknown"
+            }
+          ],
+          "note": "Descriptor type 0x7E is not decoded; raw bytes shown."
+        }
+      ],
+      "text": [
+        "UNKNOWN (0x7E) (bLength=4, offset=0)\n  bLength                  4 (0x04)\n  bDescriptorType          126 (0x7E)  [Unknown]\n  note: Descriptor type 0x7E is not decoded; raw bytes shown."
+      ]
+    },
+    "truncated": {
+      "hex": "12010002",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 0,
+          "length": 18,
+          "raw_hex": "12 01 00 02",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "2.00",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 2.00"
+            }
+          ],
+          "note": "Declared length 18 exceeds the 4 bytes left in the blob. Fields not decoded, bytes missing: bDeviceClass, bDeviceSubClass, bDeviceProtocol, bMaxPacketSize0, idVendor, idProduct, bcdDevice, iManufacturer, iProduct, iSerialNumber, bNumConfigurations."
+        }
+      ],
+      "text": [
+        "DEVICE (bLength=18, offset=0)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   2.00 (0x0200)  [BCD 2.00]\n  note: Declared length 18 exceeds the 4 bytes left in the blob. Fields not decoded, bytes missing: bDeviceClass, bDeviceSubClass, bDeviceProtocol, bMaxPacketSize0, idVendor, idProduct, bcdDevice, iManufacturer, iProduct, iSerialNumber, bNumConfigurations."
+      ]
+    },
+    "malformed": {
+      "hex": "00010000",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "MALFORMED",
+          "offset": 0,
+          "length": 0,
+          "raw_hex": "00 01 00 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            }
+          ],
+          "note": "bLength=0 is too small to contain a descriptor; stopped here."
+        }
+      ],
+      "text": [
+        "MALFORMED (bLength=0, offset=0)\n  bLength                  0 (0x00)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  note: bLength=0 is too small to contain a descriptor; stopped here."
+      ]
+    },
+    "ends_early": {
+      "hex": "12010002ef0201407c2c0560180302030401090209",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 0,
+          "length": 18,
+          "raw_hex": "12 01 00 02 EF 02 01 40 7C 2C 05 60 18 03 02 03 04 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "2.00",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 2.00"
+            },
+            {
+              "name": "bDeviceClass",
+              "value": "239",
+              "hex": "0xEF",
+              "size": 1,
+              "offset": 4,
+              "note": "Miscellaneous"
+            },
+            {
+              "name": "bDeviceSubClass",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDeviceProtocol",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bMaxPacketSize0",
+              "value": "64",
+              "hex": "0x40",
+              "size": 1,
+              "offset": 7,
+              "note": "bytes"
+            },
+            {
+              "name": "idVendor",
+              "value": "11388",
+              "hex": "0x2C7C",
+              "size": 2,
+              "offset": 8,
+              "note": "Vendor ID"
+            },
+            {
+              "name": "idProduct",
+              "value": "24581",
+              "hex": "0x6005",
+              "size": 2,
+              "offset": 10,
+              "note": "Product ID"
+            },
+            {
+              "name": "bcdDevice",
+              "value": "3.18",
+              "hex": "0x0318",
+              "size": 2,
+              "offset": 12,
+              "note": "BCD 3.18"
+            },
+            {
+              "name": "iManufacturer",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 14,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iProduct",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 15,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iSerialNumber",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 16,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bNumConfigurations",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 17,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 18,
+          "length": 9,
+          "raw_hex": "09 02 09",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            }
+          ],
+          "note": "Declared length 9 exceeds the 3 bytes left in the blob. Fields not decoded, bytes missing: wTotalLength, bNumInterfaces, bConfigurationValue, iConfiguration, bmAttributes, bMaxPower."
+        }
+      ],
+      "text": [
+        "DEVICE (bLength=18, offset=0)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   2.00 (0x0200)  [BCD 2.00]\n  bDeviceClass             239 (0xEF)  [Miscellaneous]\n  bDeviceSubClass          2 (0x02)\n  bDeviceProtocol          1 (0x01)\n  bMaxPacketSize0          64 (0x40)  [bytes]\n  idVendor                 11388 (0x2C7C)  [Vendor ID]\n  idProduct                24581 (0x6005)  [Product ID]\n  bcdDevice                3.18 (0x0318)  [BCD 3.18]\n  iManufacturer            2 (0x02)  [string descriptor index]\n  iProduct                 3 (0x03)  [string descriptor index]\n  iSerialNumber            4 (0x04)  [string descriptor index]\n  bNumConfigurations       1 (0x01)",
+        "CONFIGURATION (bLength=9, offset=18)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  note: Declared length 9 exceeds the 3 bytes left in the blob. Fields not decoded, bytes missing: wTotalLength, bNumInterfaces, bConfigurationValue, iConfiguration, bmAttributes, bMaxPower."
+      ]
+    },
+    "string_langids": {
+      "hex": "04030904",
+      "parsed": [
+        {
+          "type_code": 3,
+          "type_name": "STRING",
+          "offset": 0,
+          "length": 4,
+          "raw_hex": "04 03 09 04",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 1,
+              "note": "STRING"
+            },
+            {
+              "name": "wLANGID[0]",
+              "value": "0x0409",
+              "hex": "0x0409",
+              "size": 2,
+              "offset": 2,
+              "note": "English (United States)"
+            },
+            {
+              "name": "bString",
+              "value": "",
+              "hex": "",
+              "size": 0,
+              "offset": 4,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "STRING (bLength=4, offset=0)\n  bLength                  4 (0x04)\n  bDescriptorType          3 (0x03)  [STRING]\n  wLANGID[0]               0x0409  [English (United States)]\n  bString                  "
+      ]
+    },
+    "string_text": {
+      "hex": "0c0345004300320030003000",
+      "parsed": [
+        {
+          "type_code": 3,
+          "type_name": "STRING",
+          "offset": 0,
+          "length": 12,
+          "raw_hex": "0C 03 45 00 43 00 32 00 30 00 30 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "12",
+              "hex": "0x0C",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 1,
+              "note": "STRING"
+            },
+            {
+              "name": "wLANGID[0]",
+              "value": "0x0045",
+              "hex": "0x0045",
+              "size": 2,
+              "offset": 2,
+              "note": "unknown language"
+            },
+            {
+              "name": "bString",
+              "value": "C200",
+              "hex": "",
+              "size": 8,
+              "offset": 4,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "STRING (bLength=12, offset=0)\n  bLength                  12 (0x0C)\n  bDescriptorType          3 (0x03)  [STRING]\n  wLANGID[0]               0x0045  [unknown language]\n  bString                  C200"
+      ]
+    },
+    "string_short": {
+      "hex": "0203",
+      "parsed": [
+        {
+          "type_code": 3,
+          "type_name": "STRING",
+          "offset": 0,
+          "length": 2,
+          "raw_hex": "02 03",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 1,
+              "note": "STRING"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "STRING (bLength=2, offset=0)\n  bLength                  2 (0x02)\n  bDescriptorType          3 (0x03)  [STRING]"
+      ]
+    },
+    "string_odd": {
+      "hex": "0503410042",
+      "parsed": [
+        {
+          "type_code": 3,
+          "type_name": "STRING",
+          "offset": 0,
+          "length": 5,
+          "raw_hex": "05 03 41 00 42",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 1,
+              "note": "STRING"
+            },
+            {
+              "name": "wLANGID[0]",
+              "value": "0x0041",
+              "hex": "0x0041",
+              "size": 2,
+              "offset": 2,
+              "note": "unknown language"
+            },
+            {
+              "name": "bString",
+              "value": "�",
+              "hex": "",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "STRING (bLength=5, offset=0)\n  bLength                  5 (0x05)\n  bDescriptorType          3 (0x03)  [STRING]\n  wLANGID[0]               0x0041  [unknown language]\n  bString                  �"
+      ]
+    },
+    "string_three": {
+      "hex": "030341",
+      "parsed": [
+        {
+          "type_code": 3,
+          "type_name": "STRING",
+          "offset": 0,
+          "length": 3,
+          "raw_hex": "03 03 41",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 1,
+              "note": "STRING"
+            },
+            {
+              "name": "bString",
+              "value": "�",
+              "hex": "",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "STRING (bLength=3, offset=0)\n  bLength                  3 (0x03)\n  bDescriptorType          3 (0x03)  [STRING]\n  bString                  �"
+      ]
+    },
+    "bos": {
+      "hex": "050f160002071002060000000a1003000e00010aff07",
+      "parsed": [
+        {
+          "type_code": 15,
+          "type_name": "BOS",
+          "offset": 0,
+          "length": 5,
+          "raw_hex": "05 0F 16 00 02",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "15",
+              "hex": "0x0F",
+              "size": 1,
+              "offset": 1,
+              "note": "BOS"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "22",
+              "hex": "0x0016",
+              "size": 2,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "bNumDeviceCaps",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 5,
+          "length": 7,
+          "raw_hex": "07 10 02 06 00 00 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 2,
+              "note": "SuperSpeed Device Capability"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x00000006",
+              "hex": "0x00000006",
+              "size": 4,
+              "offset": 3,
+              "note": "SuperSpeedPlus (10 Gbps), SuperSpeedPlus (20 Gbps)"
+            },
+            {
+              "name": "bFunctionalitySupport",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 7,
+              "note": ""
+            },
+            {
+              "name": "bU1DevExitLat",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 8,
+              "note": "microseconds"
+            },
+            {
+              "name": "wU2DevExitLat",
+              "value": "0",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 9,
+              "note": "microseconds"
+            }
+          ]
+        },
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 12,
+          "length": 10,
+          "raw_hex": "0A 10 03 00 0E 00 01 0A FF 07",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "10",
+              "hex": "0x0A",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 2,
+              "note": "Container ID"
+            },
+            {
+              "name": "ContainerID",
+              "value": "000E00010AFF07",
+              "hex": "",
+              "size": 16,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "BOS (bLength=5, offset=0)\n  bLength                  5 (0x05)\n  bDescriptorType          15 (0x0F)  [BOS]\n  wTotalLength             22 (0x0016)\n  bNumDeviceCaps           2 (0x02)",
+        "DEVICE_CAPABILITY (bLength=7, offset=5)\n  bLength                  7 (0x07)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       2 (0x02)  [SuperSpeed Device Capability]\n  bmAttributes             0x00000006  [SuperSpeedPlus (10 Gbps), SuperSpeedPlus (20 Gbps)]\n  bFunctionalitySupport    0 (0x00)\n  bU1DevExitLat            0 (0x00)  [microseconds]\n  wU2DevExitLat            0 (0x0000)  [microseconds]",
+        "DEVICE_CAPABILITY (bLength=10, offset=12)\n  bLength                  10 (0x0A)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       3 (0x03)  [Container ID]\n  ContainerID              000E00010AFF07"
+      ]
+    },
+    "container_id": {
+      "hex": "141004000102030405060708090a0b0c0d0e0f1011",
+      "parsed": [
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 0,
+          "length": 20,
+          "raw_hex": "14 10 04 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "20",
+              "hex": "0x14",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 2,
+              "note": "Platform Capability"
+            },
+            {
+              "name": "bData",
+              "value": "00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10",
+              "hex": "",
+              "size": 17,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE_CAPABILITY (bLength=20, offset=0)\n  bLength                  20 (0x14)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       4 (0x04)  [Platform Capability]\n  bData                    00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10"
+      ]
+    },
+    "container_id_real": {
+      "hex": "141003000102030405060708090a0b0c0d0e0f10",
+      "parsed": [
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 0,
+          "length": 20,
+          "raw_hex": "14 10 03 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "20",
+              "hex": "0x14",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 2,
+              "note": "Container ID"
+            },
+            {
+              "name": "ContainerID",
+              "value": "00010203-0405-0607-0809-0A0B0C0D0E0F",
+              "hex": "",
+              "size": 16,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE_CAPABILITY (bLength=20, offset=0)\n  bLength                  20 (0x14)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       3 (0x03)  [Container ID]\n  ContainerID              00010203-0405-0607-0809-0A0B0C0D0E0F"
+      ]
+    },
+    "container_id_short": {
+      "hex": "0810030001020304",
+      "parsed": [
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 0,
+          "length": 8,
+          "raw_hex": "08 10 03 00 01 02 03 04",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "8",
+              "hex": "0x08",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 2,
+              "note": "Container ID"
+            },
+            {
+              "name": "ContainerID",
+              "value": "0001020304",
+              "hex": "",
+              "size": 16,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE_CAPABILITY (bLength=8, offset=0)\n  bLength                  8 (0x08)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       3 (0x03)  [Container ID]\n  ContainerID              0001020304"
+      ]
+    },
+    "cap_platform": {
+      "hex": "061005aabbcc",
+      "parsed": [
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 0,
+          "length": 6,
+          "raw_hex": "06 10 05 AA BB CC",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "6",
+              "hex": "0x06",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 2,
+              "note": "Power Delivery Capability"
+            },
+            {
+              "name": "bData",
+              "value": "AA BB CC",
+              "hex": "",
+              "size": 3,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE_CAPABILITY (bLength=6, offset=0)\n  bLength                  6 (0x06)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       5 (0x05)  [Power Delivery Capability]\n  bData                    AA BB CC"
+      ]
+    },
+    "cap_tiny": {
+      "hex": "0210",
+      "parsed": [
+        {
+          "type_code": 16,
+          "type_name": "DEVICE_CAPABILITY",
+          "offset": 0,
+          "length": 2,
+          "raw_hex": "02 10",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "16",
+              "hex": "0x10",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_CAPABILITY"
+            },
+            {
+              "name": "bDevCapabilityType",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 2,
+              "note": "Unknown"
+            },
+            {
+              "name": "bData",
+              "value": "",
+              "hex": "",
+              "size": -1,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE_CAPABILITY (bLength=2, offset=0)\n  bLength                  2 (0x02)\n  bDescriptorType          16 (0x10)  [DEVICE_CAPABILITY]\n  bDevCapabilityType       0 (0x00)  [Unknown]\n  bData                    "
+      ]
+    },
+    "hub": {
+      "hex": "092904e000326400ff",
+      "parsed": [
+        {
+          "type_code": 41,
+          "type_name": "HUB",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 29 04 E0 00 32 64 00 FF",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "41",
+              "hex": "0x29",
+              "size": 1,
+              "offset": 1,
+              "note": "HUB"
+            },
+            {
+              "name": "bNbrPorts",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "wHubCharacteristics",
+              "value": "0x00E0",
+              "hex": "0x00E0",
+              "size": 2,
+              "offset": 3,
+              "note": "Ganged power switching"
+            },
+            {
+              "name": "bPwrOn2PwrGood",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 5,
+              "note": "50 x 2ms"
+            },
+            {
+              "name": "bHubContrCurrent",
+              "value": "100",
+              "hex": "0x64",
+              "size": 1,
+              "offset": 6,
+              "note": "mA"
+            },
+            {
+              "name": "DeviceRemovable",
+              "value": "0x00",
+              "hex": "",
+              "size": 1,
+              "offset": 7,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "HUB (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          41 (0x29)  [HUB]\n  bNbrPorts                4 (0x04)\n  wHubCharacteristics      0x00E0  [Ganged power switching]\n  bPwrOn2PwrGood           100 (0x32)  [50 x 2ms]\n  bHubContrCurrent         100 (0x64)  [mA]\n  DeviceRemovable          0x00"
+      ]
+    },
+    "hub_short": {
+      "hex": "07290401003264",
+      "parsed": [
+        {
+          "type_code": 41,
+          "type_name": "HUB",
+          "offset": 0,
+          "length": 7,
+          "raw_hex": "07 29 04 01 00 32 64",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "41",
+              "hex": "0x29",
+              "size": 1,
+              "offset": 1,
+              "note": "HUB"
+            },
+            {
+              "name": "bNbrPorts",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "wHubCharacteristics",
+              "value": "0x0001",
+              "hex": "0x0001",
+              "size": 2,
+              "offset": 3,
+              "note": "Individual port power switching"
+            },
+            {
+              "name": "bPwrOn2PwrGood",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 5,
+              "note": "50 x 2ms"
+            },
+            {
+              "name": "bHubContrCurrent",
+              "value": "100",
+              "hex": "0x64",
+              "size": 1,
+              "offset": 6,
+              "note": "mA"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "HUB (bLength=7, offset=0)\n  bLength                  7 (0x07)\n  bDescriptorType          41 (0x29)  [HUB]\n  bNbrPorts                4 (0x04)\n  wHubCharacteristics      0x0001  [Individual port power switching]\n  bPwrOn2PwrGood           100 (0x32)  [50 x 2ms]\n  bHubContrCurrent         100 (0x64)  [mA]"
+      ]
+    },
+    "ss_hub": {
+      "hex": "0c2a04090032640000000000",
+      "parsed": [
+        {
+          "type_code": 42,
+          "type_name": "SUPERSPEED_HUB",
+          "offset": 0,
+          "length": 12,
+          "raw_hex": "0C 2A 04 09 00 32 64 00 00 00 00 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "12",
+              "hex": "0x0C",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "42",
+              "hex": "0x2A",
+              "size": 1,
+              "offset": 1,
+              "note": "SUPERSPEED_HUB"
+            },
+            {
+              "name": "bNbrPorts",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "wHubCharacteristics",
+              "value": "0x0009",
+              "hex": "0x0009",
+              "size": 2,
+              "offset": 3,
+              "note": "Individual port power switching"
+            },
+            {
+              "name": "bPwrOn2PwrGood",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 5,
+              "note": "50 x 2ms"
+            },
+            {
+              "name": "bHubContrCurrent",
+              "value": "100",
+              "hex": "0x64",
+              "size": 1,
+              "offset": 6,
+              "note": "mA"
+            },
+            {
+              "name": "DeviceRemovable",
+              "value": "0x00",
+              "hex": "",
+              "size": 1,
+              "offset": 7,
+              "note": ""
+            },
+            {
+              "name": "PortPwrCtrlMask",
+              "value": "0x00",
+              "hex": "",
+              "size": 1,
+              "offset": 8,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "SUPERSPEED_HUB (bLength=12, offset=0)\n  bLength                  12 (0x0C)\n  bDescriptorType          42 (0x2A)  [SUPERSPEED_HUB]\n  bNbrPorts                4 (0x04)\n  wHubCharacteristics      0x0009  [Individual port power switching]\n  bPwrOn2PwrGood           100 (0x32)  [50 x 2ms]\n  bHubContrCurrent         100 (0x64)  [mA]\n  DeviceRemovable          0x00\n  PortPwrCtrlMask          0x00"
+      ]
+    },
+    "hid": {
+      "hex": "092111010001223f00",
+      "parsed": [
+        {
+          "type_code": 33,
+          "type_name": "HID",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 21 11 01 00 01 22 3F 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "33",
+              "hex": "0x21",
+              "size": 1,
+              "offset": 1,
+              "note": "HID"
+            },
+            {
+              "name": "bcdHID",
+              "value": "1.11",
+              "hex": "0x0111",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 1.11"
+            },
+            {
+              "name": "bCountryCode",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bNumDescriptors",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType[0]",
+              "value": "34",
+              "hex": "0x22",
+              "size": 1,
+              "offset": 6,
+              "note": "HID_REPORT"
+            },
+            {
+              "name": "wDescriptorLength[0]",
+              "value": "63",
+              "hex": "0x003F",
+              "size": 2,
+              "offset": 7,
+              "note": "bytes"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "HID (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          33 (0x21)  [HID]\n  bcdHID                   1.11 (0x0111)  [BCD 1.11]\n  bCountryCode             0 (0x00)\n  bNumDescriptors          1 (0x01)\n  bDescriptorType[0]       34 (0x22)  [HID_REPORT]\n  wDescriptorLength[0]     63 (0x003F)  [bytes]"
+      ]
+    },
+    "hid_truncated_list": {
+      "hex": "092111010003223f00",
+      "parsed": [
+        {
+          "type_code": 33,
+          "type_name": "HID",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 21 11 01 00 03 22 3F 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "33",
+              "hex": "0x21",
+              "size": 1,
+              "offset": 1,
+              "note": "HID"
+            },
+            {
+              "name": "bcdHID",
+              "value": "1.11",
+              "hex": "0x0111",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 1.11"
+            },
+            {
+              "name": "bCountryCode",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bNumDescriptors",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType[0]",
+              "value": "34",
+              "hex": "0x22",
+              "size": 1,
+              "offset": 6,
+              "note": "HID_REPORT"
+            },
+            {
+              "name": "wDescriptorLength[0]",
+              "value": "63",
+              "hex": "0x003F",
+              "size": 2,
+              "offset": 7,
+              "note": "bytes"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "HID (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          33 (0x21)  [HID]\n  bcdHID                   1.11 (0x0111)  [BCD 1.11]\n  bCountryCode             0 (0x00)\n  bNumDescriptors          3 (0x03)\n  bDescriptorType[0]       34 (0x22)  [HID_REPORT]\n  wDescriptorLength[0]     63 (0x003F)  [bytes]"
+      ]
+    },
+    "ss_companion": {
+      "hex": "06300f1f0004",
+      "parsed": [
+        {
+          "type_code": 48,
+          "type_name": "SS_ENDPOINT_COMPANION",
+          "offset": 0,
+          "length": 6,
+          "raw_hex": "06 30 0F 1F 00 04",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "6",
+              "hex": "0x06",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "48",
+              "hex": "0x30",
+              "size": 1,
+              "offset": 1,
+              "note": "SS_ENDPOINT_COMPANION"
+            },
+            {
+              "name": "bMaxBurst",
+              "value": "15",
+              "hex": "0x0F",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x1F",
+              "hex": "0x1F",
+              "size": 1,
+              "offset": 3,
+              "note": "max streams"
+            },
+            {
+              "name": "wBytesPerInterval",
+              "value": "1024",
+              "hex": "0x0400",
+              "size": 2,
+              "offset": 4,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "SS_ENDPOINT_COMPANION (bLength=6, offset=0)\n  bLength                  6 (0x06)\n  bDescriptorType          48 (0x30)  [SS_ENDPOINT_COMPANION]\n  bMaxBurst                15 (0x0F)\n  bmAttributes             0x1F  [max streams]\n  wBytesPerInterval        1024 (0x0400)"
+      ]
+    },
+    "iso_endpoint": {
+      "hex": "0705030d000404",
+      "parsed": [
+        {
+          "type_code": 5,
+          "type_name": "ENDPOINT",
+          "offset": 0,
+          "length": 7,
+          "raw_hex": "07 05 03 0D 00 04 04",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 1,
+              "note": "ENDPOINT"
+            },
+            {
+              "name": "bEndpointAddress",
+              "value": "0x03",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 2,
+              "note": "OUT (host to device), endpoint 3, Synchronous, Data endpoint"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x0D",
+              "hex": "0x0D",
+              "size": 1,
+              "offset": 3,
+              "note": "Isochronous"
+            },
+            {
+              "name": "wMaxPacketSize",
+              "value": "1024",
+              "hex": "0x0400",
+              "size": 2,
+              "offset": 4,
+              "note": "1024 bytes"
+            },
+            {
+              "name": "bInterval",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 6,
+              "note": "frames at full speed, 2^(n-1) microframes at high speed"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "ENDPOINT (bLength=7, offset=0)\n  bLength                  7 (0x07)\n  bDescriptorType          5 (0x05)  [ENDPOINT]\n  bEndpointAddress         0x03  [OUT (host to device), endpoint 3, Synchronous, Data endpoint]\n  bmAttributes             0x0D  [Isochronous]\n  wMaxPacketSize           1024 (0x0400)  [1024 bytes]\n  bInterval                4 (0x04)  [frames at full speed, 2^(n-1) microframes at high speed]"
+      ]
+    },
+    "interrupt_out": {
+      "hex": "07050403400001",
+      "parsed": [
+        {
+          "type_code": 5,
+          "type_name": "ENDPOINT",
+          "offset": 0,
+          "length": 7,
+          "raw_hex": "07 05 04 03 40 00 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 1,
+              "note": "ENDPOINT"
+            },
+            {
+              "name": "bEndpointAddress",
+              "value": "0x04",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 2,
+              "note": "OUT (host to device), endpoint 4"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x03",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 3,
+              "note": "Interrupt"
+            },
+            {
+              "name": "wMaxPacketSize",
+              "value": "64",
+              "hex": "0x0040",
+              "size": 2,
+              "offset": 4,
+              "note": "64 bytes"
+            },
+            {
+              "name": "bInterval",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 6,
+              "note": "frames at full speed, 2^(n-1) microframes at high speed"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "ENDPOINT (bLength=7, offset=0)\n  bLength                  7 (0x07)\n  bDescriptorType          5 (0x05)  [ENDPOINT]\n  bEndpointAddress         0x04  [OUT (host to device), endpoint 4]\n  bmAttributes             0x03  [Interrupt]\n  wMaxPacketSize           64 (0x0040)  [64 bytes]\n  bInterval                1 (0x01)  [frames at full speed, 2^(n-1) microframes at high speed]"
+      ]
+    },
+    "cdc_ethernet": {
+      "hex": "0d240f0400000000ea05000000",
+      "parsed": [
+        {
+          "type_code": 36,
+          "type_name": "CLASS_SPECIFIC_INTERFACE",
+          "offset": 0,
+          "length": 13,
+          "raw_hex": "0D 24 0F 04 00 00 00 00 EA 05 00 00 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "13",
+              "hex": "0x0D",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "36",
+              "hex": "0x24",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_INTERFACE"
+            },
+            {
+              "name": "bDescriptorSubtype",
+              "value": "15",
+              "hex": "0x0F",
+              "size": 1,
+              "offset": 2,
+              "note": "Ethernet Networking Functional Descriptor"
+            },
+            {
+              "name": "iMACAddress",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 3,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmEthernetStatistics",
+              "value": "0x00000000",
+              "hex": "",
+              "size": 4,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "wMaxSegmentSize",
+              "value": "1514",
+              "hex": "0x05EA",
+              "size": 2,
+              "offset": 8,
+              "note": ""
+            },
+            {
+              "name": "wNumberMCFilters",
+              "value": "0",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 10,
+              "note": ""
+            },
+            {
+              "name": "bNumberPowerFilters",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 12,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_INTERFACE (bLength=13, offset=0)\n  bLength                  13 (0x0D)\n  bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n  bDescriptorSubtype       15 (0x0F)  [Ethernet Networking Functional Descriptor]\n  iMACAddress              4 (0x04)  [string descriptor index]\n  bmEthernetStatistics     0x00000000\n  wMaxSegmentSize          1514 (0x05EA)\n  wNumberMCFilters         0 (0x0000)\n  bNumberPowerFilters      0 (0x00)"
+      ]
+    },
+    "cdc_ncm": {
+      "hex": "06241a000100",
+      "parsed": [
+        {
+          "type_code": 36,
+          "type_name": "CLASS_SPECIFIC_INTERFACE",
+          "offset": 0,
+          "length": 6,
+          "raw_hex": "06 24 1A 00 01 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "6",
+              "hex": "0x06",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "36",
+              "hex": "0x24",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_INTERFACE"
+            },
+            {
+              "name": "bDescriptorSubtype",
+              "value": "26",
+              "hex": "0x1A",
+              "size": 1,
+              "offset": 2,
+              "note": "NCM Functional Descriptor"
+            },
+            {
+              "name": "bData",
+              "value": "00 01 00",
+              "hex": "",
+              "size": 3,
+              "offset": 3,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_INTERFACE (bLength=6, offset=0)\n  bLength                  6 (0x06)\n  bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n  bDescriptorSubtype       26 (0x1A)  [NCM Functional Descriptor]\n  bData                    00 01 00"
+      ]
+    },
+    "cdc_unknown_short": {
+      "hex": "032499",
+      "parsed": [
+        {
+          "type_code": 36,
+          "type_name": "CLASS_SPECIFIC_INTERFACE",
+          "offset": 0,
+          "length": 3,
+          "raw_hex": "03 24 99",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "36",
+              "hex": "0x24",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_INTERFACE"
+            },
+            {
+              "name": "bDescriptorSubtype",
+              "value": "153",
+              "hex": "0x99",
+              "size": 1,
+              "offset": 2,
+              "note": "Unknown"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_INTERFACE (bLength=3, offset=0)\n  bLength                  3 (0x03)\n  bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n  bDescriptorSubtype       153 (0x99)  [Unknown]"
+      ]
+    },
+    "cdc_call_mgmt_none": {
+      "hex": "0524010301",
+      "parsed": [
+        {
+          "type_code": 36,
+          "type_name": "CLASS_SPECIFIC_INTERFACE",
+          "offset": 0,
+          "length": 5,
+          "raw_hex": "05 24 01 03 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "36",
+              "hex": "0x24",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_INTERFACE"
+            },
+            {
+              "name": "bDescriptorSubtype",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 2,
+              "note": "Call Management Functional Descriptor"
+            },
+            {
+              "name": "bmCapabilities",
+              "value": "0x03",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 3,
+              "note": "handles call management, call management over data class interface"
+            },
+            {
+              "name": "bDataInterface",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": "data class interface number"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_INTERFACE (bLength=5, offset=0)\n  bLength                  5 (0x05)\n  bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n  bDescriptorSubtype       1 (0x01)  [Call Management Functional Descriptor]\n  bmCapabilities           0x03  [handles call management, call management over data class interface]\n  bDataInterface           1 (0x01)  [data class interface number]"
+      ]
+    },
+    "cdc_acm_caps": {
+      "hex": "0424020e",
+      "parsed": [
+        {
+          "type_code": 36,
+          "type_name": "CLASS_SPECIFIC_INTERFACE",
+          "offset": 0,
+          "length": 4,
+          "raw_hex": "04 24 02 0E",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "36",
+              "hex": "0x24",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_INTERFACE"
+            },
+            {
+              "name": "bDescriptorSubtype",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 2,
+              "note": "Abstract Control Management Functional Descriptor"
+            },
+            {
+              "name": "bmCapabilities",
+              "value": "0x0E",
+              "hex": "0x0E",
+              "size": 1,
+              "offset": 3,
+              "note": "line coding/control, send break, network connection notification"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_INTERFACE (bLength=4, offset=0)\n  bLength                  4 (0x04)\n  bDescriptorType          36 (0x24)  [CLASS_SPECIFIC_INTERFACE]\n  bDescriptorSubtype       2 (0x02)  [Abstract Control Management Functional Descriptor]\n  bmCapabilities           0x0E  [line coding/control, send break, network connection notification]"
+      ]
+    },
+    "cs_endpoint": {
+      "hex": "032501",
+      "parsed": [
+        {
+          "type_code": 37,
+          "type_name": "CLASS_SPECIFIC_ENDPOINT",
+          "offset": 0,
+          "length": 3,
+          "raw_hex": "03 25 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "37",
+              "hex": "0x25",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_ENDPOINT"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x01",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 2,
+              "note": "connection handover"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_ENDPOINT (bLength=3, offset=0)\n  bLength                  3 (0x03)\n  bDescriptorType          37 (0x25)  [CLASS_SPECIFIC_ENDPOINT]\n  bmAttributes             0x01  [connection handover]"
+      ]
+    },
+    "cs_endpoint_none": {
+      "hex": "032500",
+      "parsed": [
+        {
+          "type_code": 37,
+          "type_name": "CLASS_SPECIFIC_ENDPOINT",
+          "offset": 0,
+          "length": 3,
+          "raw_hex": "03 25 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "37",
+              "hex": "0x25",
+              "size": 1,
+              "offset": 1,
+              "note": "CLASS_SPECIFIC_ENDPOINT"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x00",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 2,
+              "note": "none"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CLASS_SPECIFIC_ENDPOINT (bLength=3, offset=0)\n  bLength                  3 (0x03)\n  bDescriptorType          37 (0x25)  [CLASS_SPECIFIC_ENDPOINT]\n  bmAttributes             0x00  [none]"
+      ]
+    },
+    "iad_rndis": {
+      "hex": "080b0002e0010307",
+      "parsed": [
+        {
+          "type_code": 11,
+          "type_name": "INTERFACE_ASSOCIATION",
+          "offset": 0,
+          "length": 8,
+          "raw_hex": "08 0B 00 02 E0 01 03 07",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "8",
+              "hex": "0x08",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "11",
+              "hex": "0x0B",
+              "size": 1,
+              "offset": 1,
+              "note": "INTERFACE_ASSOCIATION"
+            },
+            {
+              "name": "bFirstInterface",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "bInterfaceCount",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 3,
+              "note": ""
+            },
+            {
+              "name": "bFunctionClass",
+              "value": "224",
+              "hex": "0xE0",
+              "size": 1,
+              "offset": 4,
+              "note": "Wireless Controller"
+            },
+            {
+              "name": "bFunctionSubClass",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": "Radio Frequency"
+            },
+            {
+              "name": "bFunctionProtocol",
+              "value": "3",
+              "hex": "0x03",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "iFunction",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 7,
+              "note": "string descriptor index"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "INTERFACE_ASSOCIATION (bLength=8, offset=0)\n  bLength                  8 (0x08)\n  bDescriptorType          11 (0x0B)  [INTERFACE_ASSOCIATION]\n  bFirstInterface          0 (0x00)\n  bInterfaceCount          2 (0x02)\n  bFunctionClass           224 (0xE0)  [Wireless Controller]\n  bFunctionSubClass        1 (0x01)  [Radio Frequency]\n  bFunctionProtocol        3 (0x03)\n  iFunction                7 (0x07)  [string descriptor index]"
+      ]
+    },
+    "config_self_powered": {
+      "hex": "09020900010100c0fa",
+      "parsed": [
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 02 09 00 01 01 00 C0 FA",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "9",
+              "hex": "0x0009",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "192",
+              "hex": "0xC0",
+              "size": 1,
+              "offset": 7,
+              "note": "self-powered"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "500",
+              "hex": "0xFA",
+              "size": 1,
+              "offset": 8,
+              "note": "250 x 2mA = 500mA"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CONFIGURATION (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             9 (0x0009)  [bytes including nested descriptors]\n  bNumInterfaces           1 (0x01)\n  bConfigurationValue      1 (0x01)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             192 (0xC0)  [self-powered]\n  bMaxPower                500 (0xFA)  [250 x 2mA = 500mA]"
+      ]
+    },
+    "config_bus_powered": {
+      "hex": "090209000101008032",
+      "parsed": [
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 02 09 00 01 01 00 80 32",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "9",
+              "hex": "0x0009",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "128",
+              "hex": "0x80",
+              "size": 1,
+              "offset": 7,
+              "note": "bus-powered, no remote wakeup"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 8,
+              "note": "50 x 2mA = 100mA"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CONFIGURATION (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             9 (0x0009)  [bytes including nested descriptors]\n  bNumInterfaces           1 (0x01)\n  bConfigurationValue      1 (0x01)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             128 (0x80)  [bus-powered, no remote wakeup]\n  bMaxPower                100 (0x32)  [50 x 2mA = 100mA]"
+      ]
+    },
+    "qualifier": {
+      "hex": "0a060002000000400100",
+      "parsed": [
+        {
+          "type_code": 6,
+          "type_name": "DEVICE_QUALIFIER",
+          "offset": 0,
+          "length": 10,
+          "raw_hex": "0A 06 00 02 00 00 00 40 01 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "10",
+              "hex": "0x0A",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "6",
+              "hex": "0x06",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE_QUALIFIER"
+            }
+          ],
+          "note": "Descriptor type 0x06 is not decoded; raw bytes shown."
+        }
+      ],
+      "text": [
+        "DEVICE_QUALIFIER (bLength=10, offset=0)\n  bLength                  10 (0x0A)\n  bDescriptorType          6 (0x06)  [DEVICE_QUALIFIER]\n  note: Descriptor type 0x06 is not decoded; raw bytes shown."
+      ]
+    },
+    "two_configs": {
+      "hex": "0902120001010080320904000000ff000000120100020000004000000000000000000001090209000002008032",
+      "parsed": [
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 02 12 00 01 01 00 80 32",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "18",
+              "hex": "0x0012",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "128",
+              "hex": "0x80",
+              "size": 1,
+              "offset": 7,
+              "note": "bus-powered, no remote wakeup"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 8,
+              "note": "50 x 2mA = 100mA"
+            }
+          ],
+          "children": [
+            {
+              "type_code": 4,
+              "type_name": "INTERFACE",
+              "offset": 9,
+              "length": 9,
+              "raw_hex": "09 04 00 00 00 FF 00 00 00",
+              "fields": [
+                {
+                  "name": "bLength",
+                  "value": "9",
+                  "hex": "0x09",
+                  "size": 1,
+                  "offset": 0,
+                  "note": ""
+                },
+                {
+                  "name": "bDescriptorType",
+                  "value": "4",
+                  "hex": "0x04",
+                  "size": 1,
+                  "offset": 1,
+                  "note": "INTERFACE"
+                },
+                {
+                  "name": "bInterfaceNumber",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 2,
+                  "note": ""
+                },
+                {
+                  "name": "bAlternateSetting",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 3,
+                  "note": ""
+                },
+                {
+                  "name": "bNumEndpoints",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 4,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceClass",
+                  "value": "255",
+                  "hex": "0xFF",
+                  "size": 1,
+                  "offset": 5,
+                  "note": "Vendor Specific"
+                },
+                {
+                  "name": "bInterfaceSubClass",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 6,
+                  "note": ""
+                },
+                {
+                  "name": "bInterfaceProtocol",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 7,
+                  "note": ""
+                },
+                {
+                  "name": "iInterface",
+                  "value": "0",
+                  "hex": "0x00",
+                  "size": 1,
+                  "offset": 8,
+                  "note": "string descriptor index"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 18,
+          "length": 18,
+          "raw_hex": "12 01 00 02 00 00 00 40 00 00 00 00 00 00 00 00 00 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "2.00",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD 2.00"
+            },
+            {
+              "name": "bDeviceClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 4,
+              "note": "Device (class defined per interface)"
+            },
+            {
+              "name": "bDeviceSubClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDeviceProtocol",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bMaxPacketSize0",
+              "value": "64",
+              "hex": "0x40",
+              "size": 1,
+              "offset": 7,
+              "note": "bytes"
+            },
+            {
+              "name": "idVendor",
+              "value": "0",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 8,
+              "note": "Vendor ID"
+            },
+            {
+              "name": "idProduct",
+              "value": "0",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 10,
+              "note": "Product ID"
+            },
+            {
+              "name": "bcdDevice",
+              "value": "0.00",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 12,
+              "note": "BCD 0.00"
+            },
+            {
+              "name": "iManufacturer",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 14,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iProduct",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 15,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iSerialNumber",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 16,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bNumConfigurations",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 17,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 36,
+          "length": 9,
+          "raw_hex": "09 02 09 00 00 02 00 80 32",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "9",
+              "hex": "0x0009",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bConfigurationValue",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "iConfiguration",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "128",
+              "hex": "0x80",
+              "size": 1,
+              "offset": 7,
+              "note": "bus-powered, no remote wakeup"
+            },
+            {
+              "name": "bMaxPower",
+              "value": "100",
+              "hex": "0x32",
+              "size": 1,
+              "offset": 8,
+              "note": "50 x 2mA = 100mA"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "CONFIGURATION (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             18 (0x0012)  [bytes including nested descriptors]\n  bNumInterfaces           1 (0x01)\n  bConfigurationValue      1 (0x01)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             128 (0x80)  [bus-powered, no remote wakeup]\n  bMaxPower                100 (0x32)  [50 x 2mA = 100mA]\n  INTERFACE (bLength=9, offset=9)\n    bLength                  9 (0x09)\n    bDescriptorType          4 (0x04)  [INTERFACE]\n    bInterfaceNumber         0 (0x00)\n    bAlternateSetting        0 (0x00)\n    bNumEndpoints            0 (0x00)\n    bInterfaceClass          255 (0xFF)  [Vendor Specific]\n    bInterfaceSubClass       0 (0x00)\n    bInterfaceProtocol       0 (0x00)\n    iInterface               0 (0x00)  [string descriptor index]",
+        "DEVICE (bLength=18, offset=18)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   2.00 (0x0200)  [BCD 2.00]\n  bDeviceClass             0 (0x00)  [Device (class defined per interface)]\n  bDeviceSubClass          0 (0x00)\n  bDeviceProtocol          0 (0x00)\n  bMaxPacketSize0          64 (0x40)  [bytes]\n  idVendor                 0 (0x0000)  [Vendor ID]\n  idProduct                0 (0x0000)  [Product ID]\n  bcdDevice                0.00 (0x0000)  [BCD 0.00]\n  iManufacturer            0 (0x00)  [string descriptor index]\n  iProduct                 0 (0x00)  [string descriptor index]\n  iSerialNumber            0 (0x00)  [string descriptor index]\n  bNumConfigurations       1 (0x01)",
+        "CONFIGURATION (bLength=9, offset=36)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             9 (0x0009)  [bytes including nested descriptors]\n  bNumInterfaces           0 (0x00)\n  bConfigurationValue      2 (0x02)\n  iConfiguration           0 (0x00)  [string descriptor index]\n  bmAttributes             128 (0x80)  [bus-powered, no remote wakeup]\n  bMaxPower                100 (0x32)  [50 x 2mA = 100mA]"
+      ]
+    },
+    "loose_before_config": {
+      "hex": "070581020002000904000001ff000000",
+      "parsed": [
+        {
+          "type_code": 5,
+          "type_name": "ENDPOINT",
+          "offset": 0,
+          "length": 7,
+          "raw_hex": "07 05 81 02 00 02 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "7",
+              "hex": "0x07",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "5",
+              "hex": "0x05",
+              "size": 1,
+              "offset": 1,
+              "note": "ENDPOINT"
+            },
+            {
+              "name": "bEndpointAddress",
+              "value": "0x81",
+              "hex": "0x81",
+              "size": 1,
+              "offset": 2,
+              "note": "IN (device to host), endpoint 1"
+            },
+            {
+              "name": "bmAttributes",
+              "value": "0x02",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 3,
+              "note": "Bulk"
+            },
+            {
+              "name": "wMaxPacketSize",
+              "value": "512",
+              "hex": "0x0200",
+              "size": 2,
+              "offset": 4,
+              "note": "512 bytes"
+            },
+            {
+              "name": "bInterval",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": "not used for this transfer type"
+            }
+          ]
+        },
+        {
+          "type_code": 4,
+          "type_name": "INTERFACE",
+          "offset": 7,
+          "length": 9,
+          "raw_hex": "09 04 00 00 01 FF 00 00 00",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "4",
+              "hex": "0x04",
+              "size": 1,
+              "offset": 1,
+              "note": "INTERFACE"
+            },
+            {
+              "name": "bInterfaceNumber",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 2,
+              "note": ""
+            },
+            {
+              "name": "bAlternateSetting",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 3,
+              "note": ""
+            },
+            {
+              "name": "bNumEndpoints",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            },
+            {
+              "name": "bInterfaceClass",
+              "value": "255",
+              "hex": "0xFF",
+              "size": 1,
+              "offset": 5,
+              "note": "Vendor Specific"
+            },
+            {
+              "name": "bInterfaceSubClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bInterfaceProtocol",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 7,
+              "note": ""
+            },
+            {
+              "name": "iInterface",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 8,
+              "note": "string descriptor index"
+            }
+          ]
+        }
+      ],
+      "text": [
+        "ENDPOINT (bLength=7, offset=0)\n  bLength                  7 (0x07)\n  bDescriptorType          5 (0x05)  [ENDPOINT]\n  bEndpointAddress         0x81  [IN (device to host), endpoint 1]\n  bmAttributes             0x02  [Bulk]\n  wMaxPacketSize           512 (0x0200)  [512 bytes]\n  bInterval                0 (0x00)  [not used for this transfer type]",
+        "INTERFACE (bLength=9, offset=7)\n  bLength                  9 (0x09)\n  bDescriptorType          4 (0x04)  [INTERFACE]\n  bInterfaceNumber         0 (0x00)\n  bAlternateSetting        0 (0x00)\n  bNumEndpoints            1 (0x01)\n  bInterfaceClass          255 (0xFF)  [Vendor Specific]\n  bInterfaceSubClass       0 (0x00)\n  bInterfaceProtocol       0 (0x00)\n  iInterface               0 (0x00)  [string descriptor index]"
+      ]
+    },
+    "bad_bcd": {
+      "hex": "1201a00b0000000800000000000000000001",
+      "parsed": [
+        {
+          "type_code": 1,
+          "type_name": "DEVICE",
+          "offset": 0,
+          "length": 18,
+          "raw_hex": "12 01 A0 0B 00 00 00 08 00 00 00 00 00 00 00 00 00 01",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "18",
+              "hex": "0x12",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 1,
+              "note": "DEVICE"
+            },
+            {
+              "name": "bcdUSB",
+              "value": "B.A0",
+              "hex": "0x0BA0",
+              "size": 2,
+              "offset": 2,
+              "note": "BCD B.A0"
+            },
+            {
+              "name": "bDeviceClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 4,
+              "note": "Device (class defined per interface)"
+            },
+            {
+              "name": "bDeviceSubClass",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 5,
+              "note": ""
+            },
+            {
+              "name": "bDeviceProtocol",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 6,
+              "note": ""
+            },
+            {
+              "name": "bMaxPacketSize0",
+              "value": "8",
+              "hex": "0x08",
+              "size": 1,
+              "offset": 7,
+              "note": "bytes"
+            },
+            {
+              "name": "idVendor",
+              "value": "0",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 8,
+              "note": "Vendor ID"
+            },
+            {
+              "name": "idProduct",
+              "value": "0",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 10,
+              "note": "Product ID"
+            },
+            {
+              "name": "bcdDevice",
+              "value": "0.00",
+              "hex": "0x0000",
+              "size": 2,
+              "offset": 12,
+              "note": "BCD 0.00"
+            },
+            {
+              "name": "iManufacturer",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 14,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iProduct",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 15,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "iSerialNumber",
+              "value": "0",
+              "hex": "0x00",
+              "size": 1,
+              "offset": 16,
+              "note": "string descriptor index"
+            },
+            {
+              "name": "bNumConfigurations",
+              "value": "1",
+              "hex": "0x01",
+              "size": 1,
+              "offset": 17,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "text": [
+        "DEVICE (bLength=18, offset=0)\n  bLength                  18 (0x12)\n  bDescriptorType          1 (0x01)  [DEVICE]\n  bcdUSB                   B.A0 (0x0BA0)  [BCD B.A0]\n  bDeviceClass             0 (0x00)  [Device (class defined per interface)]\n  bDeviceSubClass          0 (0x00)\n  bDeviceProtocol          0 (0x00)\n  bMaxPacketSize0          8 (0x08)  [bytes]\n  idVendor                 0 (0x0000)  [Vendor ID]\n  idProduct                0 (0x0000)  [Product ID]\n  bcdDevice                0.00 (0x0000)  [BCD 0.00]\n  iManufacturer            0 (0x00)  [string descriptor index]\n  iProduct                 0 (0x00)  [string descriptor index]\n  iSerialNumber            0 (0x00)  [string descriptor index]\n  bNumConfigurations       1 (0x01)"
+      ]
+    },
+    "truncated_config": {
+      "hex": "0902200002",
+      "parsed": [
+        {
+          "type_code": 2,
+          "type_name": "CONFIGURATION",
+          "offset": 0,
+          "length": 9,
+          "raw_hex": "09 02 20 00 02",
+          "fields": [
+            {
+              "name": "bLength",
+              "value": "9",
+              "hex": "0x09",
+              "size": 1,
+              "offset": 0,
+              "note": ""
+            },
+            {
+              "name": "bDescriptorType",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 1,
+              "note": "CONFIGURATION"
+            },
+            {
+              "name": "wTotalLength",
+              "value": "32",
+              "hex": "0x0020",
+              "size": 2,
+              "offset": 2,
+              "note": "bytes including nested descriptors"
+            },
+            {
+              "name": "bNumInterfaces",
+              "value": "2",
+              "hex": "0x02",
+              "size": 1,
+              "offset": 4,
+              "note": ""
+            }
+          ],
+          "note": "Declared length 9 exceeds the 5 bytes left in the blob. Fields not decoded, bytes missing: bConfigurationValue, iConfiguration, bmAttributes, bMaxPower."
+        }
+      ],
+      "text": [
+        "CONFIGURATION (bLength=9, offset=0)\n  bLength                  9 (0x09)\n  bDescriptorType          2 (0x02)  [CONFIGURATION]\n  wTotalLength             32 (0x0020)  [bytes including nested descriptors]\n  bNumInterfaces           2 (0x02)\n  note: Declared length 9 exceeds the 5 bytes left in the blob. Fields not decoded, bytes missing: bConfigurationValue, iConfiguration, bmAttributes, bMaxPower."
+      ]
+    },
+    "single_byte": {
+      "hex": "05",
+      "parsed": [],
+      "text": []
+    }
+  },
+  "class_triple_labels": {
+    "42/00/00": "0x42/0x00/0x00",
+    "ff/00/00": "Vendor Specific (0xFF/0x00/0x00)",
+    "e0/01/01": "Wireless Controller - Radio Frequency (0xE0/0x01/0x01)",
+    "e0/02/01": "Wireless Controller - Bluetooth (0xE0/0x02/0x01)",
+    "e0/01/03": "Wireless Controller - Radio Frequency (0xE0/0x01/0x03)",
+    "e0/05/01": "Wireless Controller (0xE0/0x05/0x01)",
+    "02/02/01": "Communications (CDC) (0x02/0x02/0x01)",
+    "00/00/00": "Device (class defined per interface) (0x00/0x00/0x00)",
+    "e0/03/00": "Wireless Controller - Ultra Wideband (0xE0/0x03/0x00)"
+  }
+}

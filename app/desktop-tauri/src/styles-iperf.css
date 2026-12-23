@@ -1,0 +1,1127 @@
+/* ── iPerf3 ───────────────────────────────────────────────────────────
+   A measurement workflow, read top to bottom: environment strip → data path
+   and settings on the left, live stream and final result on the right. The
+   page leans on the shared card/field/button styles; only what is specific to
+   iPerf3 lives here. Colours: the two flow series use the validated categorical slots
+   (blue for client → server, orange for server → client), everything else
+   stays on text tokens. */
+
+.panel[data-panel="iperf"].is-active {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.iperf-stage {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
+}
+
+/* ── Environment strip ─────────────────────────────────────────────── */
+
+.iperf-env {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--surface-rgb), 0.92);
+  box-shadow: var(--shadow-panel);
+}
+
+.iperf-env-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  box-shadow: 0 0 0 3px rgba(var(--line-rgb), 0.12);
+}
+
+.iperf-env.is-ok .iperf-env-dot {
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(43, 217, 149, 0.16);
+}
+
+.iperf-env.is-warn .iperf-env-dot {
+  background: var(--warning);
+  box-shadow: 0 0 0 3px rgba(226, 171, 47, 0.16);
+}
+
+.iperf-env.is-error .iperf-env-dot {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 95, 113, 0.16);
+}
+
+.iperf-env-text {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.iperf-env-title {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.iperf-env-detail {
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-env-summary {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A successful probe becomes one quiet line. The executable path and helper
+   inventory are useful when diagnosing a problem, so keep them one click away
+   rather than deleting the evidence. */
+.iperf-env.is-collapsed {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.iperf-env.is-collapsed .iperf-env-title,
+.iperf-env.is-collapsed .iperf-env-detail,
+.iperf-env.is-collapsed .iperf-env-helpers {
+  display: none;
+}
+
+.iperf-env.is-collapsed .iperf-env-summary {
+  display: block;
+}
+
+/* An error is the one thing the user must read in full, so it wraps. */
+.iperf-env.is-error {
+  align-items: flex-start;
+  border-color: rgba(239, 95, 113, 0.34);
+}
+
+.iperf-env.is-error .iperf-env-dot { margin-top: 4px; }
+
+.iperf-env.is-error .iperf-env-detail {
+  color: var(--danger);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.iperf-env-helpers {
+  flex-shrink: 0;
+  display: inline-flex;
+  gap: 6px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.iperf-env-helpers .iperf-helper-missing {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.iperf-env-helpers .iperf-helper-ok {
+  color: var(--text-dim);
+}
+
+.iperf-install {
+  border: 1px solid rgba(226, 171, 47, 0.34);
+  border-radius: var(--radius-md);
+  background: rgba(226, 171, 47, 0.06);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iperf-get {
+  border: 1px solid rgba(var(--info-rgb), 0.34);
+  border-radius: var(--radius-md);
+  background: rgba(var(--info-rgb), 0.06);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iperf-get.is-error {
+  border-color: rgba(229, 83, 75, 0.45);
+  background: rgba(229, 83, 75, 0.06);
+}
+
+.iperf-get-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.iperf-get-title {
+  font-weight: 600;
+}
+
+.iperf-get-note {
+  color: var(--text-muted, #8b949e);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.iperf-get.is-error .iperf-get-note {
+  color: var(--danger);
+}
+
+.iperf-get-progress {
+  width: 140px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(127, 127, 127, 0.25);
+  overflow: hidden;
+  flex: none;
+}
+
+.iperf-get-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--info);
+  transition: width 0.3s ease;
+}
+
+.iperf-install-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iperf-install-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.iperf-install-note {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.iperf-install-commands {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.iperf-install-command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iperf-install-command-label {
+  flex-shrink: 0;
+  min-width: 92px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.iperf-install-command code {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--terminal-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.iperf-install-command-note {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+/* ── Run instrument bar ────────────────────────────────────────────── */
+
+.iperf-runbar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 40px;
+  padding: 7px 10px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--surface-rgb), 0.94);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px);
+}
+
+.iperf-runbar-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.iperf-runbar-state {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.iperf-runbar-state.is-running { color: var(--theme-accent-text, var(--accent)); }
+.iperf-runbar-state.is-ok { color: var(--success); }
+.iperf-runbar-state.is-error { color: var(--danger); }
+
+.iperf-runbar-path {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-runbar-vitals {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.iperf-vital {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.iperf-vital > span {
+  color: var(--text-muted);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.iperf-vital strong {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iperf-runbar-watch {
+  max-width: 340px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-runbar-progress {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  left: 1px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: rgba(var(--line-rgb), 0.16);
+}
+
+.iperf-runbar-progress > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-blue-rgb), 0.9));
+  transition: width 0.25s linear;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────── */
+
+/* The panel's active display is declared here rather than in styles.css so the
+   mode's rules stay in one file; `.panel.is-active` alone carries no display,
+   and without this the rail would light up over a blank workspace. */
+.panel[data-panel="iperf"].is-active {
+  display: flex;
+}
+
+.iperf-columns {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.92fr) minmax(380px, 1.08fr);
+  gap: 8px;
+  align-items: start;
+  min-height: 0;
+}
+
+.iperf-stage.is-setup-collapsed .iperf-columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1180px) {
+  .iperf-stage.is-setup-collapsed .iperf-output-column.has-live-monitor {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
+    gap: 8px;
+    align-items: start;
+  }
+
+  .iperf-output-column.has-live-monitor #iperf-live-output-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .iperf-output-column.has-live-monitor #iperf-monitor-card {
+    position: sticky;
+    top: 54px;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* The report follows the live stream. It spans the full width once the
+     monitor has finished occupying the top-right slot. */
+  .iperf-output-column.has-live-monitor .iperf-result-card {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .iperf-output-column.has-live-monitor > .iperf-card:not(#iperf-live-output-card):not(.iperf-result-card):not(#iperf-monitor-card),
+  .iperf-output-column.has-live-monitor > .iperf-import {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 1080px) {
+  .iperf-columns { grid-template-columns: 1fr; }
+}
+
+.iperf-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iperf-card {
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(var(--surface-rgb), 0.92);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.iperf-card .file-xfer-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iperf-field-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iperf-field-row > .ns-field {
+  flex: 1 1 120px;
+  min-width: 96px;
+}
+
+.iperf-field-row > .iperf-field-grow { flex: 2 1 180px; }
+.iperf-field-row > .iperf-field-port { flex: 0 0 92px; }
+
+.iperf-field-row > .iperf-toggle {
+  align-self: center;
+  margin-bottom: 4px;
+}
+
+.iperf-field-row .compact-input,
+.iperf-field-row .compact-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.iperf-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.iperf-run-status {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.iperf-run-status.is-running { color: var(--theme-accent-text, var(--accent)); }
+.iperf-run-status.is-ok { color: var(--success); }
+.iperf-run-status.is-error { color: var(--danger); }
+
+/* ── Data path ─────────────────────────────────────────────────────── */
+
+.iperf-path-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.iperf-path-summary {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.iperf-path-summary strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.iperf-path-summary .iperf-path-dir {
+  color: var(--theme-accent-text, var(--accent));
+  font-family: var(--mono);
+}
+
+.iperf-probe-status {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  min-height: 0;
+}
+
+.iperf-probe-status.is-ok { color: var(--success); }
+.iperf-probe-status.is-warn { color: var(--warning); }
+.iperf-probe-status.is-error { color: var(--danger); }
+
+/* ── Commands ──────────────────────────────────────────────────────── */
+
+.iperf-command-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iperf-command {
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--terminal-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ── Progress ──────────────────────────────────────────────────────── */
+
+.iperf-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iperf-progress-track {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--line-rgb), 0.16);
+  overflow: hidden;
+}
+
+.iperf-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-blue-rgb), 0.9));
+  transition: width 0.25s linear;
+}
+
+.iperf-progress-label {
+  flex-shrink: 0;
+  min-width: 68px;
+  text-align: right;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Result ────────────────────────────────────────────────────────── */
+
+.iperf-result-card .file-xfer-card-body {
+  gap: 8px;
+}
+
+.iperf-summary {
+  min-height: 0;
+}
+
+/* While traffic is running, final numbers do not exist yet. Keep the Result
+   heading as a state marker and give the measurement itself to Live output,
+   instead of leaving an empty result skeleton on screen. */
+.iperf-result-card.is-live .file-xfer-card-body {
+  display: none;
+}
+
+.iperf-live-summary {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.iperf-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(102px, 1fr));
+  gap: 6px;
+}
+
+.iperf-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+.iperf-kpi.is-headline {
+  border-color: rgba(var(--accent-rgb), 0.42);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+.iperf-kpi-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.iperf-kpi strong {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.iperf-kpi.is-headline strong { font-size: 17px; }
+
+.iperf-kpi-sub {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+/* Both flows of the path, side by side, each with its direction named. */
+.iperf-flows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 6px;
+}
+
+.iperf-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--surface-muted-rgb), 0.88);
+}
+
+.iperf-flow-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.iperf-flow-key {
+  flex-shrink: 0;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.iperf-flow-key.is-forward { background: #338ced; }
+.iperf-flow-key.is-backward { background: #e76624; }
+
+.iperf-flow-value {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.iperf-flow-meta {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+/* ── Interval chart ────────────────────────────────────────────────── */
+
+.iperf-chart-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iperf-chart-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iperf-chart-title {
+  flex: 1 1 auto;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.iperf-chart-hint {
+  color: var(--text-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.iperf-chart-legend {
+  display: inline-flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.iperf-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dim);
+  font-size: 10.5px;
+}
+
+.iperf-legend-swatch {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.iperf-legend-swatch.is-forward { background: #338ced; }
+.iperf-legend-swatch.is-backward { background: #e76624; }
+.iperf-legend-swatch.is-combined { background: #8b99ac; }
+
+.iperf-chart {
+  position: relative;
+  height: 174px;
+  min-height: 140px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--terminal-bg);
+  overflow: hidden;
+}
+
+.iperf-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.iperf-chart .iperf-axis-label,
+.iperf-monitor-chart .iperf-axis-label {
+  fill: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.iperf-chart .iperf-grid-line {
+  stroke: rgba(var(--line-rgb), 0.14);
+  stroke-width: 1;
+}
+
+.iperf-chart .iperf-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.iperf-chart .iperf-line.is-forward { stroke: #338ced; }
+.iperf-chart .iperf-line.is-backward { stroke: #e76624; }
+.iperf-chart .iperf-line.is-combined { stroke: #8b99ac; }
+
+.iperf-chart .iperf-area.is-forward { fill: rgba(51, 140, 237, 0.1); }
+.iperf-chart .iperf-area.is-backward { fill: rgba(231, 102, 36, 0.1); }
+
+.iperf-chart .iperf-crosshair {
+  stroke: rgba(23, 32, 51, 0.24);
+  stroke-width: 1;
+}
+
+.iperf-chart .iperf-hit {
+  fill: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.iperf-chart.is-panning .iperf-hit {
+  cursor: grabbing;
+}
+
+.iperf-chart-tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 156px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--surface-rgb), 0.98);
+  box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.14);
+  color: var(--text);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.iperf-chart-tooltip .iperf-tip-time {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.iperf-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.iperf-tip-key {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.iperf-tip-name {
+  flex: 1 1 auto;
+  color: var(--text-dim);
+}
+
+.iperf-tip-value {
+  color: var(--text);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.iperf-chart-table-wrap {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.iperf-interval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iperf-interval-table th,
+.iperf-interval-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.iperf-interval-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.iperf-interval-table th:first-child,
+.iperf-interval-table td:first-child {
+  text-align: left;
+}
+
+.iperf-interval-table td { color: var(--text-dim); }
+
+/* ── Findings ──────────────────────────────────────────────────────── */
+
+.iperf-finding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.iperf-finding,
+.iperf-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(var(--ink-rgb), 0.045);
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.iperf-finding-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+}
+
+.iperf-finding.is-ok { border-left: 2px solid var(--success); }
+.iperf-finding.is-warning { border-left: 2px solid var(--warning); }
+.iperf-finding.is-error { border-left: 2px solid var(--danger); }
+.iperf-finding.is-info { border-left: 2px solid var(--text-muted); }
+
+.iperf-finding.is-ok .iperf-finding-icon { color: var(--success); }
+.iperf-finding.is-warning .iperf-finding-icon { color: var(--warning); }
+.iperf-finding.is-error .iperf-finding-icon { color: var(--danger); }
+.iperf-finding.is-info .iperf-finding-icon { color: var(--text-muted); }
+
+.iperf-error {
+  border: 1px solid rgba(239, 95, 113, 0.45);
+  color: var(--danger);
+}
+
+.iperf-report-actions {
+  margin-top: 0;
+}
+
+.iperf-details {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 6px;
+}
+
+.iperf-details summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 11px;
+  user-select: none;
+}
+
+.iperf-import {
+  background: rgba(var(--surface-muted-rgb), 0.88);
+}
+
+.iperf-import > summary.file-xfer-card-head {
+  list-style: none;
+  cursor: pointer;
+}
+
+.iperf-import > summary.file-xfer-card-head::-webkit-details-marker {
+  display: none;
+}
+
+.iperf-import > summary.file-xfer-card-head::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.iperf-import[open] > summary.file-xfer-card-head::after {
+  transform: rotate(45deg);
+}
+
+.iperf-json-input {
+  min-height: 140px;
+  font-family: var(--mono);
+  resize: vertical;
+}
+
+.iperf-report {
+  min-height: 120px;
+  max-height: 320px;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--terminal-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+#iperf-status.is-ok,
+#iperf-head-status.is-ok { color: var(--success); }
+
+#iperf-status.is-error,
+#iperf-head-status.is-error { color: var(--danger); }
+
+#iperf-status.is-muted,
+#iperf-head-status.is-muted { color: var(--text-muted); }
+
+/* ── Live output (iperf3's console, mirrored) ──────────────────────── */
+
+.iperf-head-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iperf-console {
+  margin: 0;
+  min-height: 84px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 7px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--terminal-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.iperf-console-small {
+  min-height: 0;
+  max-height: 180px;
+}
+
+.iperf-console .is-stderr { color: var(--danger); }
+.iperf-console .is-command { color: var(--info); }
+.iperf-console .is-note { color: var(--text-muted); font-style: italic; }
+
+/* ── Monitor ───────────────────────────────────────────────────────── */
+
+.iperf-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.iperf-inline select { flex: 1 1 auto; min-width: 0; }
+
+.iperf-monitor-chart {
+  height: 120px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--surface-muted-rgb), 0.9);
+}
+
+.iperf-monitor-chart svg { display: block; width: 100%; height: 100%; }
+
+.iperf-monitor-table td.is-missing { color: var(--text-muted); font-style: italic; }
+.iperf-monitor-table td.is-hot { color: var(--warning); font-weight: 700; }
+.iperf-monitor-table tr.is-section td {
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Live chart ────────────────────────────────────────────────────── */
+
+.iperf-chart .iperf-avg-line {
+  stroke: rgba(23, 32, 51, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.iperf-chart .iperf-avg-label { fill: rgba(23, 32, 51, 0.58); }
+
+.iperf-chart .iperf-live-pulse {
+  fill: none;
+  stroke: #338ced;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: iperf-live-pulse 1.2s ease-out infinite;
+}
+
+.iperf-chart .iperf-live-tag {
+  fill: var(--danger);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@keyframes iperf-live-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iperf-chart .iperf-live-pulse { animation: none; }
+}

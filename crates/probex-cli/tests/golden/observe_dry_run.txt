@@ -1,0 +1,22 @@
+=== observe.yaml dry-run ===
+
+Session:     full-test
+Port:        COM3
+Baudrate:    921600
+Duration:    30s
+Full log:    sessions/test.log
+Verify:      verify.py
+Config dir:  {CONFIG_DIR}
+
+Watch items: 2
+  - [init] UART init  (regex, window=±3, severity=critical)
+    pattern: uart_init|UART.*config
+  - [misc] plain match  (text, window=±0, severity=info)
+    pattern: hello world
+
+Expect assertions: 1
+  - [regex] uart_init_complete  (UART should init)
+
+Absence assertions: 1
+  - [regex] UART_RX_TIMEOUT  (no timeout)
+

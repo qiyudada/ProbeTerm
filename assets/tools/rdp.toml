@@ -1,0 +1,18 @@
+# Shipped with the tool. Read-only: edit .probeX/tools/rdp.toml to override.
+#
+# No RDP client is bundled, so this always delegates to whatever the platform
+# provides. Override `command` in .probeX/tools/rdp.toml to point at a specific
+# build, e.g. a vendor-patched freerdp.
+name = "rdp"
+description = "Native RDP client: the platform's own on Windows, freerdp elsewhere"
+provides = ["rdp.launch"]
+feature = "tool rdp"
+platforms = []
+install_hint = "Debian/Ubuntu: sudo apt install freerdp2-x11. macOS: brew install --cask microsoft-remote-desktop"
+
+# The command differs per platform, so `command` is a table here rather than a
+# single name. `probex tools` reports the entry matching the current platform.
+[command]
+windows = "mstsc"
+linux = "xfreerdp"
+darwin = "xfreerdp"

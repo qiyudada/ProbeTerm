@@ -1,0 +1,31 @@
+[package]
+name = "probex-runtime"
+description = "ProbeTerm core service: sessions, unique-writer locking, events, agents, attachments and audit."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+probex-domain.workspace = true
+probex-device.workspace = true
+probex-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+rand.workspace = true
+base64.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+bytes = "1"
+portable-pty = "0.9"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

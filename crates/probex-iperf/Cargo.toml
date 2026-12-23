@@ -1,0 +1,30 @@
+[package]
+name = "probex-iperf"
+description = "ProbeTerm iperf3/iperf2 integration: argv building, execution, streaming parse and reports."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+probex-domain.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+thiserror.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+tokio-util = "0.7"
+if-addrs = "0.13"
+portable-pty = "0.9"
+sha2.workspace = true
+flate2 = "1"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target."cfg(unix)".dependencies]
+libc = "0.2"
+
+[lints]
+workspace = true

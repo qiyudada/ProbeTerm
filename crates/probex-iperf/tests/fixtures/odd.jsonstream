@@ -1,0 +1,2 @@
+{"event":"start","data":{"test_start":{"protocol":"UDP"}}}{"event":"interval","data":{"foo":1}}garbage{"event":"interval","data":{"sum":{"start":0,"end":1,"bits_per_second":5,"note":"has } brace and \" quote"}}}
+{"intervals":[1]}{"end":{"sum":{"bytes":3}}}{"event":"error","data":"x"}{"event":"end","data":null}{"partial":

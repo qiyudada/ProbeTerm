@@ -1,0 +1,26 @@
+session: full-test
+port: COM3
+baudrate: 921600
+capture_duration: 30
+full_log: sessions/test.log
+watch:
+  - name: "UART init"
+    pattern: "uart_init|UART.*config"
+    is_regex: true
+    context_lines: 3
+    group: "init"
+    severity: critical
+  - name: "plain match"
+    pattern: "hello world"
+    is_regex: false
+    context_lines: 0
+    group: "misc"
+expect:
+  - pattern: "uart_init_complete"
+    is_regex: true
+    hint: "UART should init"
+absence:
+  - pattern: "UART_RX_TIMEOUT"
+    is_regex: true
+    hint: "no timeout"
+verify_script: verify.py

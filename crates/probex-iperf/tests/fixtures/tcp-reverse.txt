@@ -1,0 +1,13 @@
+Connecting to host 127.0.0.1, port 45211
+Reverse mode, remote host 127.0.0.1 is sending
+[  5] local 127.0.0.1 port 40490 connected to 127.0.0.1 port 45211
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  1.42 GBytes  12.2 Gbits/sec                  
+[  5]   1.00-2.00   sec  1.24 GBytes  10.7 Gbits/sec                  
+[  5]   2.00-3.00   sec  1.26 GBytes  10.9 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-3.04   sec  3.92 GBytes  11.1 Gbits/sec    1             sender
+[  5]   0.00-3.00   sec  3.92 GBytes  11.2 Gbits/sec                  receiver
+
+iperf Done.

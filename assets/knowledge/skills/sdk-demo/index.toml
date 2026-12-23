@@ -1,0 +1,4 @@
+name = "SDK Demo Skill Pack"
+version = "demo"
+models = ["demo-module"]
+updated_at = "2026-07-07"

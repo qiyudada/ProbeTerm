@@ -1,0 +1,46 @@
+[package]
+name = "probex-desktop"
+description = "ProbeTerm desktop: Tauri shell over the ProbeTerm Rust core."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "ProbeTerm"
+
+[[bin]]
+name = "ProbeTerm"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+probex-domain.workspace = true
+probex-runtime.workspace = true
+probex-api.workspace = true
+probex-storage.workspace = true
+probex-cli = { path = "../../../crates/probex-cli" }
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+axum = "0.8"
+bytes = "1"
+clipboard-rs = "0.3"
+drag = "2"
+percent-encoding = "2"
+quick-xml = "0.42"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+semver = "1"
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-single-instance = "2"
+
+[lints]
+workspace = true

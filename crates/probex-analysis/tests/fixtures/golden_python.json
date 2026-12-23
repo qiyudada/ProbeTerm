@@ -1,0 +1,2103 @@
+{
+ "sms_encode": [
+  {
+   "input": [
+    "8613800138000",
+    "Hello",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F0000005C8329BFD06",
+    "tp_mr": 0,
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "tp_udl": 5,
+    "tp_ud_hex": "C8329BFD06",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "+8613800138000",
+    "Hello World!",
+    "+8613012345000",
+    null
+   ],
+   "ok": {
+    "pdu": "0D91683110325400F001000D91683108108300F000000CC8329BFD065DDF72363904",
+    "tp_mr": 0,
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "tp_udl": 12,
+    "tp_ud_hex": "C8329BFD065DDF72363904",
+    "smsc_hex": "0D91683110325400F0"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "你好",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F00008044F60597D",
+    "tp_mr": 0,
+    "tp_dcs": 8,
+    "tp_dcs_label": "UCS-2 (16-bit)",
+    "tp_udl": 4,
+    "tp_ud_hex": "4F60597D",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "Hello",
+    "",
+    "0x08"
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F000080A00480065006C006C006F",
+    "tp_mr": 0,
+    "tp_dcs": 8,
+    "tp_dcs_label": "UCS-2 (16-bit)",
+    "tp_udl": 10,
+    "tp_ud_hex": "00480065006C006C006F",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "{hello}[]~^\\|€",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F00000171B14BACC66BF37A90D6FE3DBF43694CD6B03DC9401",
+    "tp_mr": 0,
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "tp_udl": 23,
+    "tp_ud_hex": "1B14BACC66BF37A90D6FE3DBF43694CD6B03DC9401",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F00000A0C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683",
+    "tp_mr": 0,
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "tp_udl": 160,
+    "tp_ud_hex": "C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683C16030180C0683",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F0000012C42A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15008",
+    "tp_mr": 0,
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "tp_udl": 300,
+    "tp_ud_hex": "42A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15028140A8542A15008",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "中\u0000test",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F000080C4E2D00000074006500730074",
+    "tp_mr": 0,
+    "tp_dcs": 8,
+    "tp_dcs_label": "UCS-2 (16-bit)",
+    "tp_udl": 12,
+    "tp_ud_hex": "4E2D00000074006500730074",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "😀 emoji",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F0000810D83DDE0000200065006D006F006A0069",
+    "tp_mr": 0,
+    "tp_dcs": 8,
+    "tp_dcs_label": "UCS-2 (16-bit)",
+    "tp_udl": 16,
+    "tp_ud_hex": "D83DDE0000200065006D006F006A0069",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "中文",
+    "",
+    "0"
+   ],
+   "error": "Character '中' is not in the GSM 7-bit default alphabet"
+  },
+  {
+   "input": [
+    "8613800138000",
+    "abc",
+    "",
+    "08"
+   ],
+   "error": "Invalid integer value: 08"
+  },
+  {
+   "input": [
+    "8613800138000",
+    "abc",
+    "",
+    "-1"
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F000-106006100620063",
+    "tp_mr": 0,
+    "tp_dcs": -1,
+    "tp_dcs_label": "Unknown DCS 0x-1",
+    "tp_udl": 6,
+    "tp_ud_hex": "006100620063",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "8613800138000",
+    "abc",
+    "",
+    "4"
+   ],
+   "ok": {
+    "pdu": "0001000D91683108108300F0000406006100620063",
+    "tp_mr": 0,
+    "tp_dcs": 4,
+    "tp_dcs_label": "8-bit data",
+    "tp_udl": 6,
+    "tp_ud_hex": "006100620063",
+    "smsc_hex": "00"
+   }
+  },
+  {
+   "input": [
+    "abc",
+    "abc",
+    "",
+    null
+   ],
+   "error": "Phone number contains no digits"
+  },
+  {
+   "input": [
+    "8613800138000",
+    "abc",
+    "smsc",
+    null
+   ],
+   "error": "Phone number contains no digits"
+  },
+  {
+   "input": [
+    "123",
+    "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./:;<=>?¡ÄÖÑÜ§¿äöñüà",
+    "",
+    null
+   ],
+   "ok": {
+    "pdu": "000100039121F30000418080604028180E888462C168381E90886442A9582E988C86D3F17C4021D18854329D5029D58AD572BD743B5ECFF7036EB95DEF17BCE7F7FD7F",
+    "tp_mr": 0,
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "tp_udl": 65,
+    "tp_ud_hex": "8080604028180E888462C168381E90886442A9582E988C86D3F17C4021D18854329D5029D58AD572BD743B5ECFF7036EB95DEF17BCE7F7FD7F",
+    "smsc_hex": "00"
+   }
+  }
+ ],
+ "sms_decode": [
+  {
+   "input": "0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "+CMGL: 1,1,,26\r\n0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "+CMGR: 1,,26\n0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "+CMGL: 1,1,,0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F0000826071014300040044F60597D",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 8,
+    "tp_dcs_label": "UCS-2 (16-bit)",
+    "text": "你好",
+    "raw_hex": "0D91683110325400F0000D91683108108300F0000826071014300040044F60597D"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F0000826071014300040054F60597D00",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 8,
+    "tp_dcs_label": "UCS-2 (16-bit)",
+    "text": "你好�",
+    "raw_hex": "0D91683110325400F0000D91683108108300F0000826071014300040054F60597D00"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000182607101430004002D83D",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 24,
+    "tp_dcs_label": "UCS-2 (Class 0 - Flash)",
+    "text": "�",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000182607101430004002D83D"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000042607101430004003010203",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 4,
+    "tp_dcs_label": "8-bit data",
+    "text": "010203",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000042607101430004003010203"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000102607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 16,
+    "tp_dcs_label": "GSM 7-bit (Class 0 - Flash)",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000102607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000F02607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 240,
+    "tp_dcs_label": "GSM 7-bit (Class 0)",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000F02607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000332607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 51,
+    "tp_dcs_label": "Unknown DCS 0x33",
+    "text": "Hello",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000332607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "0D91683110325400F0400D91683108108300F00000260710143000400A0500030102016834",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "hh",
+    "raw_hex": "0D91683110325400F0400D91683108108300F00000260710143000400A0500030102016834"
+   }
+  },
+  {
+   "input": "00000B813118018300F000002607101430004005C8329BFD06",
+   "ok": {
+    "smsc": "",
+    "sender": "13811038000",
+    "sender_ton_npi": 129,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "Hello",
+    "raw_hex": "00000B813118018300F000002607101430004005C8329BFD06"
+   }
+  },
+  {
+   "input": "00000000002607101430004000",
+   "ok": {
+    "smsc": "",
+    "sender": "",
+    "sender_ton_npi": 0,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "",
+    "raw_hex": "00000000002607101430004000"
+   }
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000002613101430004000",
+   "error": "month must be in 1..12"
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000002602301430004000",
+   "error": "day is out of range for month"
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000002607102530004000",
+   "error": "hour must be in 0..23"
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F00000260710143000FF00",
+   "error": "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24), not datetime.timedelta(days=-2, seconds=58500)."
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000002607101430006000",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T02:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "",
+    "raw_hex": "0D91683110325400F0000D91683108108300F000002607101430006000"
+   }
+  },
+  {
+   "input": "079",
+   "error": "PDU hex string has odd length"
+  },
+  {
+   "input": "ZZZZ",
+   "error": "PDU hex string is empty after cleaning"
+  },
+  {
+   "input": "",
+   "error": "PDU hex string is empty after cleaning"
+  },
+  {
+   "input": "0011000D91683108108300F00000",
+   "error": "Expected SMS-DELIVER (MTI=0) but got SMS-SUBMIT (MTI=1). decode_pdu only supports decoding SMS-DELIVER PDUs. Use encode_pdu to generate SMS-SUBMIT PDUs."
+  },
+  {
+   "input": "0D91683110325400F0",
+   "error": "IndexError: index out of range"
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F000",
+   "error": "IndexError: index out of range"
+  },
+  {
+   "input": "0791683110325400F00200",
+   "error": "IndexError: index out of range"
+  },
+  {
+   "input": "0D91683110325400F0000D91683108108300F0000026071014300040071B141B28",
+   "ok": {
+    "smsc": "+8613012345000",
+    "sender": "+8613800138000",
+    "sender_ton_npi": 145,
+    "scts": "2026-07-10T06:30:00+00:00",
+    "tp_dcs": 0,
+    "tp_dcs_label": "GSM 7-bit default alphabet",
+    "text": "{l¡",
+    "raw_hex": "0D91683110325400F0000D91683108108300F0000026071014300040071B141B28"
+   }
+  }
+ ],
+ "purity_render": [
+  {
+   "raw_hex": "5b31303a30303a31302e3030305d206d6f64656d20626f6f740a",
+   "body": "1 [10:00:10.000] modem boot",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 0
+   },
+   "gaps": [],
+   "timeline": {
+    "timestamps_present": 1,
+    "timestamps_total": 1,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 0
+   }
+  },
+  {
+   "raw_hex": "5b20202031322e3334353637385d2075736220312d313a206e657720686967682d737065656420555342206465766963650a",
+   "body": "1 [   12.345678] usb 1-1: new high-speed USB device",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 0
+   },
+   "gaps": [],
+   "timeline": {
+    "timestamps_present": 0,
+    "timestamps_total": 1,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 0
+   }
+  },
+  {
+   "raw_hex": "5b31303a30303a31302e3030305d206c696e6b20646f776e0a5b31303a30303a31302e3031305d206c696e6b20646f776e0a5b31303a30303a31302e3032305d206c696e6b20646f776e0a5b31303a30303a31302e3033305d206c696e6b20646f776e0a5b31303a30303a31302e3034305d206c696e6b20646f776e0a",
+   "body": "1..5 x5 [10:00:10.000..10:00:10.040] link down",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 0
+   },
+   "gaps": [],
+   "timeline": {
+    "timestamps_present": 5,
+    "timestamps_total": 5,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 0
+   }
+  },
+  {
+   "raw_hex": "5b31303a30303a31302e3030305d207265747279206e3d300a5b31303a30303a31302e3031305d207265747279206e3d31300a5b31303a30303a31302e3032305d207265747279206e3d32300a5b31303a30303a31302e3033305d207265747279206e3d33300a5b31303a30303a31302e3034305d207265747279206e3d34300a5b31303a30303a31302e3035305d207265747279206e3d35300a",
+   "body": "1 [10:00:10.000] retry n=0\n2 [10:00:10.010] retry n=10\n3 [10:00:10.020] retry n=20\n4 [10:00:10.030] retry n=30\n5 [10:00:10.040] retry n=40\n6 [10:00:10.050] retry n=50",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 0
+   },
+   "gaps": [],
+   "timeline": {
+    "timestamps_present": 6,
+    "timestamps_total": 6,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 0
+   }
+  },
+  {
+   "raw_hex": "5b31303a30303a30302e3030305d20610aff0a5b31303a30303a30392e3030305d20620a",
+   "body": "1 [10:00:00.000] a\n2 �\n--- gap 9.0s ---\n3 [10:00:09.000] b",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 1,
+    "nonprintable": 0
+   },
+   "gaps": [
+    {
+     "after_line": 1,
+     "duration_s": 9.0,
+     "at": "10:00:00.000"
+    }
+   ],
+   "timeline": {
+    "timestamps_present": 2,
+    "timestamps_total": 3,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 1
+   }
+  },
+  {
+   "raw_hex": "5b323032362d30392d32302031303a30303a30305d20626f6f740a5b323032362d30392d32305431303a30303a30352e355d2075700a5b323032362d31332d32302031303a30303a30365d206261640a706c61696e0a706c61696e0a706c61696e0a5b31303a30303a30352e3030305d2075700a5b31303a30303a30312e3030305d2072657365740a",
+   "body": "1 [2026-09-20 10:00:00] boot\n2 [2026-09-20T10:00:05.5] up\n3 [2026-13-20 10:00:06] bad\n4..6 x3 [?] plain\n7 [10:00:05.000] up\n8 [10:00:01.000] reset",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 0
+   },
+   "gaps": [],
+   "timeline": {
+    "timestamps_present": 3,
+    "timestamps_total": 8,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 1,
+    "gaps_reported": 0
+   }
+  },
+  {
+   "raw_hex": "1b5b33316d4552524f521b5b306d0720646f6e650a1b5d303b7469746c6507780a1b2842710a",
+   "body": "1 ERROR done\n2 x\n3 q",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 1
+   },
+   "gaps": [],
+   "timeline": {
+    "timestamps_present": 0,
+    "timestamps_total": 3,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 0
+   }
+  },
+  {
+   "raw_hex": "5b31303a30303a30305d20610a5b31303a30303a30305d20610a5b31303a30303a30305d20610a5b31303a30303a33305d20610a5b31303a30303a33305d20610a5b31303a30303a33305d20610a",
+   "body": "1..3 x3 [10:00:00] a\n--- gap 30.0s ---\n4..6 x3 [10:00:30] a",
+   "decode": {
+    "encoding": "utf-8",
+    "replacements": 0,
+    "nonprintable": 0
+   },
+   "gaps": [
+    {
+     "after_line": 3,
+     "duration_s": 30.0,
+     "at": "10:00:00"
+    }
+   ],
+   "timeline": {
+    "timestamps_present": 6,
+    "timestamps_total": 6,
+    "gap_threshold_s": 1.0,
+    "clock_resets": 0,
+    "gaps_reported": 1
+   }
+  }
+ ],
+ "purity_digest": {
+  "entries": [
+   [
+    "[10:00:00.000] modem boot",
+    0.0
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.0
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.1
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.2
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.3
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.4
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.5
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.6
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.7000000000000002
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.8
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    1.9
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.0
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.1
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.2
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.3
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.4000000000000004
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.5
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.6
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.7
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.8
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    2.9000000000000004
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.0
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.1
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.2
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.3000000000000003
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.4000000000000004
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.5
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.6
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.7
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.8000000000000003
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    3.9000000000000004
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.0
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.1
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.2
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.300000000000001
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.4
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.5
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.6
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.7
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.800000000000001
+   ],
+   [
+    "[10:00:01.000] +CREG: 2",
+    4.9
+   ],
+   [
+    "[10:00:20.000] kernel panic - not syncing",
+    20.0
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.0
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.1
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.2
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.3
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.4
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.5
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.6
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.7
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.8
+   ],
+   [
+    "[10:00:21.000] link down",
+    21.9
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.0
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.1
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.2
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.3
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.4
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.5
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.6
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.7
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.8
+   ],
+   [
+    "[10:00:21.000] link down",
+    22.9
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.0
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.1
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.2
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.3
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.4
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.5
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.6
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.7
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.8
+   ],
+   [
+    "[10:00:21.000] link down",
+    23.9
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.0
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.1
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.2
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.3
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.4
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.5
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.6
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.7
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.8
+   ],
+   [
+    "[10:00:21.000] link down",
+    24.9
+   ]
+  ],
+  "digests": {
+   "L1": {
+    "kwargs": {},
+    "level": "L1",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L1",
+     "stats": {
+      "body_lines": 85,
+      "runs_rendered": 4,
+      "lines_folded": 78,
+      "events_total": 1,
+      "events_truncated": false,
+      "lines_total": 82,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 3394,
+      "ratio_pct": 167.357
+     },
+     "events": [
+      {
+       "pattern_id": "kernel_panic",
+       "name": "Kernel Panic",
+       "severity": "Critical",
+       "line": 42,
+       "timestamp": "2026-09-20T10:00:20",
+       "text": "[10:00:20.000] kernel panic - not syncing",
+       "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     },
+     "body": "1 [2026-09-20T10:00:00] modem boot\n--- gap 1.0s ---\n2 [2026-09-20T10:00:01] +CREG: 2\n3 [2026-09-20T10:00:01.100000] +CREG: 2\n4 [2026-09-20T10:00:01.200000] +CREG: 2\n5 [2026-09-20T10:00:01.300000] +CREG: 2\n6 [2026-09-20T10:00:01.400000] +CREG: 2\n7 [2026-09-20T10:00:01.500000] +CREG: 2\n8 [2026-09-20T10:00:01.600000] +CREG: 2\n9 [2026-09-20T10:00:01.700000] +CREG: 2\n10 [2026-09-20T10:00:01.800000] +CREG: 2\n11 [2026-09-20T10:00:01.900000] +CREG: 2\n12 [2026-09-20T10:00:02] +CREG: 2\n13 [2026-09-20T10:00:02.100000] +CREG: 2\n14 [2026-09-20T10:00:02.200000] +CREG: 2\n15 [2026-09-20T10:00:02.300000] +CREG: 2\n16 [2026-09-20T10:00:02.400000] +CREG: 2\n17 [2026-09-20T10:00:02.500000] +CREG: 2\n18 [2026-09-20T10:00:02.600000] +CREG: 2\n19 [2026-09-20T10:00:02.700000] +CREG: 2\n20 [2026-09-20T10:00:02.800000] +CREG: 2\n21 [2026-09-20T10:00:02.900000] +CREG: 2\n22 [2026-09-20T10:00:03] +CREG: 2\n23 [2026-09-20T10:00:03.100000] +CREG: 2\n24 [2026-09-20T10:00:03.200000] +CREG: 2\n25 [2026-09-20T10:00:03.300000] +CREG: 2\n26 [2026-09-20T10:00:03.400000] +CREG: 2\n27 [2026-09-20T10:00:03.500000] +CREG: 2\n28 [2026-09-20T10:00:03.600000] +CREG: 2\n29 [2026-09-20T10:00:03.700000] +CREG: 2\n30 [2026-09-20T10:00:03.800000] +CREG: 2\n31 [2026-09-20T10:00:03.900000] +CREG: 2\n32 [2026-09-20T10:00:04] +CREG: 2\n33 [2026-09-20T10:00:04.100000] +CREG: 2\n34 [2026-09-20T10:00:04.200000] +CREG: 2\n35 [2026-09-20T10:00:04.300000] +CREG: 2\n36 [2026-09-20T10:00:04.400000] +CREG: 2\n37 [2026-09-20T10:00:04.500000] +CREG: 2\n38 [2026-09-20T10:00:04.600000] +CREG: 2\n39 [2026-09-20T10:00:04.700000] +CREG: 2\n40 [2026-09-20T10:00:04.800000] +CREG: 2\n41 [2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43 [2026-09-20T10:00:21] link down\n44 [2026-09-20T10:00:21.100000] link down\n45 [2026-09-20T10:00:21.200000] link down\n46 [2026-09-20T10:00:21.300000] link down\n47 [2026-09-20T10:00:21.400000] link down\n48 [2026-09-20T10:00:21.500000] link down\n49 [2026-09-20T10:00:21.600000] link down\n50 [2026-09-20T10:00:21.700000] link down\n51 [2026-09-20T10:00:21.800000] link down\n52 [2026-09-20T10:00:21.900000] link down\n53 [2026-09-20T10:00:22] link down\n54 [2026-09-20T10:00:22.100000] link down\n55 [2026-09-20T10:00:22.200000] link down\n56 [2026-09-20T10:00:22.300000] link down\n57 [2026-09-20T10:00:22.400000] link down\n58 [2026-09-20T10:00:22.500000] link down\n59 [2026-09-20T10:00:22.600000] link down\n60 [2026-09-20T10:00:22.700000] link down\n61 [2026-09-20T10:00:22.800000] link down\n62 [2026-09-20T10:00:22.900000] link down\n63 [2026-09-20T10:00:23] link down\n64 [2026-09-20T10:00:23.100000] link down\n65 [2026-09-20T10:00:23.200000] link down\n66 [2026-09-20T10:00:23.300000] link down\n67 [2026-09-20T10:00:23.400000] link down\n68 [2026-09-20T10:00:23.500000] link down\n69 [2026-09-20T10:00:23.600000] link down\n70 [2026-09-20T10:00:23.700000] link down\n71 [2026-09-20T10:00:23.800000] link down\n72 [2026-09-20T10:00:23.900000] link down\n73 [2026-09-20T10:00:24] link down\n74 [2026-09-20T10:00:24.100000] link down\n75 [2026-09-20T10:00:24.200000] link down\n76 [2026-09-20T10:00:24.300000] link down\n77 [2026-09-20T10:00:24.400000] link down\n78 [2026-09-20T10:00:24.500000] link down\n79 [2026-09-20T10:00:24.600000] link down\n80 [2026-09-20T10:00:24.700000] link down\n81 [2026-09-20T10:00:24.800000] link down\n82 [2026-09-20T10:00:24.900000] link down"
+    },
+    "markdown": "## Log Digest (L1)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 85 rendered\n- **Compression**: 167.36% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [Critical] Kernel Panic @ line 42: [10:00:20.000] kernel panic - not syncing\n\n### Log\n\n```text\n1 [2026-09-20T10:00:00] modem boot\n--- gap 1.0s ---\n2 [2026-09-20T10:00:01] +CREG: 2\n3 [2026-09-20T10:00:01.100000] +CREG: 2\n4 [2026-09-20T10:00:01.200000] +CREG: 2\n5 [2026-09-20T10:00:01.300000] +CREG: 2\n6 [2026-09-20T10:00:01.400000] +CREG: 2\n7 [2026-09-20T10:00:01.500000] +CREG: 2\n8 [2026-09-20T10:00:01.600000] +CREG: 2\n9 [2026-09-20T10:00:01.700000] +CREG: 2\n10 [2026-09-20T10:00:01.800000] +CREG: 2\n11 [2026-09-20T10:00:01.900000] +CREG: 2\n12 [2026-09-20T10:00:02] +CREG: 2\n13 [2026-09-20T10:00:02.100000] +CREG: 2\n14 [2026-09-20T10:00:02.200000] +CREG: 2\n15 [2026-09-20T10:00:02.300000] +CREG: 2\n16 [2026-09-20T10:00:02.400000] +CREG: 2\n17 [2026-09-20T10:00:02.500000] +CREG: 2\n18 [2026-09-20T10:00:02.600000] +CREG: 2\n19 [2026-09-20T10:00:02.700000] +CREG: 2\n20 [2026-09-20T10:00:02.800000] +CREG: 2\n21 [2026-09-20T10:00:02.900000] +CREG: 2\n22 [2026-09-20T10:00:03] +CREG: 2\n23 [2026-09-20T10:00:03.100000] +CREG: 2\n24 [2026-09-20T10:00:03.200000] +CREG: 2\n25 [2026-09-20T10:00:03.300000] +CREG: 2\n26 [2026-09-20T10:00:03.400000] +CREG: 2\n27 [2026-09-20T10:00:03.500000] +CREG: 2\n28 [2026-09-20T10:00:03.600000] +CREG: 2\n29 [2026-09-20T10:00:03.700000] +CREG: 2\n30 [2026-09-20T10:00:03.800000] +CREG: 2\n31 [2026-09-20T10:00:03.900000] +CREG: 2\n32 [2026-09-20T10:00:04] +CREG: 2\n33 [2026-09-20T10:00:04.100000] +CREG: 2\n34 [2026-09-20T10:00:04.200000] +CREG: 2\n35 [2026-09-20T10:00:04.300000] +CREG: 2\n36 [2026-09-20T10:00:04.400000] +CREG: 2\n37 [2026-09-20T10:00:04.500000] +CREG: 2\n38 [2026-09-20T10:00:04.600000] +CREG: 2\n39 [2026-09-20T10:00:04.700000] +CREG: 2\n40 [2026-09-20T10:00:04.800000] +CREG: 2\n41 [2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43 [2026-09-20T10:00:21] link down\n44 [2026-09-20T10:00:21.100000] link down\n45 [2026-09-20T10:00:21.200000] link down\n46 [2026-09-20T10:00:21.300000] link down\n47 [2026-09-20T10:00:21.400000] link down\n48 [2026-09-20T10:00:21.500000] link down\n49 [2026-09-20T10:00:21.600000] link down\n50 [2026-09-20T10:00:21.700000] link down\n51 [2026-09-20T10:00:21.800000] link down\n52 [2026-09-20T10:00:21.900000] link down\n53 [2026-09-20T10:00:22] link down\n54 [2026-09-20T10:00:22.100000] link down\n55 [2026-09-20T10:00:22.200000] link down\n56 [2026-09-20T10:00:22.300000] link down\n57 [2026-09-20T10:00:22.400000] link down\n58 [2026-09-20T10:00:22.500000] link down\n59 [2026-09-20T10:00:22.600000] link down\n60 [2026-09-20T10:00:22.700000] link down\n61 [2026-09-20T10:00:22.800000] link down\n62 [2026-09-20T10:00:22.900000] link down\n63 [2026-09-20T10:00:23] link down\n64 [2026-09-20T10:00:23.100000] link down\n65 [2026-09-20T10:00:23.200000] link down\n66 [2026-09-20T10:00:23.300000] link down\n67 [2026-09-20T10:00:23.400000] link down\n68 [2026-09-20T10:00:23.500000] link down\n69 [2026-09-20T10:00:23.600000] link down\n70 [2026-09-20T10:00:23.700000] link down\n71 [2026-09-20T10:00:23.800000] link down\n72 [2026-09-20T10:00:23.900000] link down\n73 [2026-09-20T10:00:24] link down\n74 [2026-09-20T10:00:24.100000] link down\n75 [2026-09-20T10:00:24.200000] link down\n76 [2026-09-20T10:00:24.300000] link down\n77 [2026-09-20T10:00:24.400000] link down\n78 [2026-09-20T10:00:24.500000] link down\n79 [2026-09-20T10:00:24.600000] link down\n80 [2026-09-20T10:00:24.700000] link down\n81 [2026-09-20T10:00:24.800000] link down\n82 [2026-09-20T10:00:24.900000] link down\n```\n"
+   },
+   "L2": {
+    "kwargs": {},
+    "level": "L2",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L2",
+     "stats": {
+      "body_lines": 7,
+      "runs_rendered": 4,
+      "lines_folded": 78,
+      "events_total": 1,
+      "events_truncated": false,
+      "lines_total": 82,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 278,
+      "ratio_pct": 13.708
+     },
+     "events": [
+      {
+       "pattern_id": "kernel_panic",
+       "name": "Kernel Panic",
+       "severity": "Critical",
+       "line": 42,
+       "timestamp": "2026-09-20T10:00:20",
+       "text": "[10:00:20.000] kernel panic - not syncing",
+       "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     },
+     "body": "1 [2026-09-20T10:00:00] modem boot\n--- gap 1.0s ---\n2..41 x40 [2026-09-20T10:00:01..2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..82 x40 [2026-09-20T10:00:21..2026-09-20T10:00:24.900000] link down"
+    },
+    "markdown": "## Log Digest (L2)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 7 rendered\n- **Compression**: 13.71% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [Critical] Kernel Panic @ line 42: [10:00:20.000] kernel panic - not syncing\n\n### Log\n\n```text\n1 [2026-09-20T10:00:00] modem boot\n--- gap 1.0s ---\n2..41 x40 [2026-09-20T10:00:01..2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..82 x40 [2026-09-20T10:00:21..2026-09-20T10:00:24.900000] link down\n```\n"
+   },
+   "L3": {
+    "kwargs": {},
+    "level": "L3",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L3",
+     "stats": {
+      "body_lines": 5,
+      "runs_rendered": 0,
+      "lines_folded": 78,
+      "events_total": 1,
+      "events_truncated": false,
+      "lines_total": 82,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 232,
+      "ratio_pct": 11.44
+     },
+     "events": [
+      {
+       "pattern_id": "kernel_panic",
+       "name": "Kernel Panic",
+       "severity": "Critical",
+       "line": 42,
+       "timestamp": "2026-09-20T10:00:20",
+       "text": "[10:00:20.000] kernel panic - not syncing",
+       "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     },
+     "body": "34..41 x8 [2026-09-20T10:00:04.200000..2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..50 x8 [2026-09-20T10:00:21..2026-09-20T10:00:21.700000] link down"
+    },
+    "markdown": "## Log Digest (L3)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 5 rendered\n- **Compression**: 11.44% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [Critical] Kernel Panic @ line 42: [10:00:20.000] kernel panic - not syncing\n\n### Log\n\n```text\n34..41 x8 [2026-09-20T10:00:04.200000..2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..50 x8 [2026-09-20T10:00:21..2026-09-20T10:00:21.700000] link down\n```\n"
+   },
+   "L4": {
+    "kwargs": {},
+    "level": "L4",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L4",
+     "stats": {
+      "body_lines": 0,
+      "runs_rendered": 0,
+      "lines_folded": 78,
+      "events_total": 1,
+      "events_truncated": false,
+      "lines_total": 82,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 0,
+      "ratio_pct": 0.0
+     },
+     "events": [
+      {
+       "pattern_id": "kernel_panic",
+       "name": "Kernel Panic",
+       "severity": "Critical",
+       "line": 42,
+       "timestamp": "2026-09-20T10:00:20",
+       "text": "[10:00:20.000] kernel panic - not syncing",
+       "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     }
+    },
+    "markdown": "## Log Digest (L4)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 0 rendered\n- **Compression**: 0.00% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [Critical] Kernel Panic @ line 42: [10:00:20.000] kernel panic - not syncing\n"
+   },
+   "L3-focus-max_events": {
+    "kwargs": {
+     "focus": [
+      {
+       "name": "creg",
+       "pattern": "\\+CREG:\\s*\\d",
+       "is_regex": true
+      }
+     ],
+     "max_events": 5
+    },
+    "level": "L3",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L3",
+     "stats": {
+      "body_lines": 3,
+      "runs_rendered": 0,
+      "lines_folded": 78,
+      "events_total": 5,
+      "events_truncated": true,
+      "lines_total": 82,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 120,
+      "ratio_pct": 5.917
+     },
+     "events": [
+      {
+       "pattern_id": "focus:creg",
+       "name": "creg",
+       "severity": "info",
+       "line": 2,
+       "timestamp": "2026-09-20T10:00:01",
+       "text": "[10:00:01.000] +CREG: 2",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:creg",
+       "name": "creg",
+       "severity": "info",
+       "line": 3,
+       "timestamp": "2026-09-20T10:00:01.100000",
+       "text": "[10:00:01.000] +CREG: 2",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:creg",
+       "name": "creg",
+       "severity": "info",
+       "line": 4,
+       "timestamp": "2026-09-20T10:00:01.200000",
+       "text": "[10:00:01.000] +CREG: 2",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:creg",
+       "name": "creg",
+       "severity": "info",
+       "line": 5,
+       "timestamp": "2026-09-20T10:00:01.300000",
+       "text": "[10:00:01.000] +CREG: 2",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:creg",
+       "name": "creg",
+       "severity": "info",
+       "line": 6,
+       "timestamp": "2026-09-20T10:00:01.400000",
+       "text": "[10:00:01.000] +CREG: 2",
+       "hint": ""
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     },
+     "body": "1 [2026-09-20T10:00:00] modem boot\n--- gap 1.0s ---\n2..14 x13 [2026-09-20T10:00:01..2026-09-20T10:00:02.200000] +CREG: 2"
+    },
+    "markdown": "## Log Digest (L3)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 3 rendered\n- **Compression**: 5.92% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [info] creg @ line 2: [10:00:01.000] +CREG: 2\n- [info] creg @ line 3: [10:00:01.000] +CREG: 2\n- [info] creg @ line 4: [10:00:01.000] +CREG: 2\n- [info] creg @ line 5: [10:00:01.000] +CREG: 2\n- [info] creg @ line 6: [10:00:01.000] +CREG: 2\n- _(event list truncated; more matches exist)_\n\n### Log\n\n```text\n1 [2026-09-20T10:00:00] modem boot\n--- gap 1.0s ---\n2..14 x13 [2026-09-20T10:00:01..2026-09-20T10:00:02.200000] +CREG: 2\n```\n"
+   },
+   "L2-since_line-until_line": {
+    "kwargs": {
+     "since_line": 40,
+     "until_line": 45
+    },
+    "level": "L2",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L2",
+     "stats": {
+      "body_lines": 6,
+      "runs_rendered": 4,
+      "lines_folded": 2,
+      "events_total": 1,
+      "events_truncated": false,
+      "lines_total": 6,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 238,
+      "ratio_pct": 11.736
+     },
+     "events": [
+      {
+       "pattern_id": "kernel_panic",
+       "name": "Kernel Panic",
+       "severity": "Critical",
+       "line": 42,
+       "timestamp": "2026-09-20T10:00:20",
+       "text": "[10:00:20.000] kernel panic - not syncing",
+       "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     },
+     "body": "40 [2026-09-20T10:00:04.800000] +CREG: 2\n41 [2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..45 x3 [2026-09-20T10:00:21..2026-09-20T10:00:21.200000] link down"
+    },
+    "markdown": "## Log Digest (L2)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 6 rendered\n- **Compression**: 11.74% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [Critical] Kernel Panic @ line 42: [10:00:20.000] kernel panic - not syncing\n\n### Log\n\n```text\n40 [2026-09-20T10:00:04.800000] +CREG: 2\n41 [2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..45 x3 [2026-09-20T10:00:21..2026-09-20T10:00:21.200000] link down\n```\n"
+   },
+   "L3-context_lines-focus": {
+    "kwargs": {
+     "context_lines": 2,
+     "focus": [
+      "link down"
+     ]
+    },
+    "level": "L3",
+    "dict": {
+     "capture_id": "cap-fixed",
+     "level": "L3",
+     "stats": {
+      "body_lines": 6,
+      "runs_rendered": 0,
+      "lines_folded": 78,
+      "events_total": 41,
+      "events_truncated": false,
+      "lines_total": 82,
+      "l0_bytes": 2028,
+      "l1_chars": 1946,
+      "body_chars": 239,
+      "ratio_pct": 11.785
+     },
+     "events": [
+      {
+       "pattern_id": "kernel_panic",
+       "name": "Kernel Panic",
+       "severity": "Critical",
+       "line": 42,
+       "timestamp": "2026-09-20T10:00:20",
+       "text": "[10:00:20.000] kernel panic - not syncing",
+       "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 43,
+       "timestamp": "2026-09-20T10:00:21",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 44,
+       "timestamp": "2026-09-20T10:00:21.100000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 45,
+       "timestamp": "2026-09-20T10:00:21.200000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 46,
+       "timestamp": "2026-09-20T10:00:21.300000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 47,
+       "timestamp": "2026-09-20T10:00:21.400000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 48,
+       "timestamp": "2026-09-20T10:00:21.500000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 49,
+       "timestamp": "2026-09-20T10:00:21.600000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 50,
+       "timestamp": "2026-09-20T10:00:21.700000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 51,
+       "timestamp": "2026-09-20T10:00:21.800000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 52,
+       "timestamp": "2026-09-20T10:00:21.900000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 53,
+       "timestamp": "2026-09-20T10:00:22",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 54,
+       "timestamp": "2026-09-20T10:00:22.100000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 55,
+       "timestamp": "2026-09-20T10:00:22.200000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 56,
+       "timestamp": "2026-09-20T10:00:22.300000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 57,
+       "timestamp": "2026-09-20T10:00:22.400000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 58,
+       "timestamp": "2026-09-20T10:00:22.500000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 59,
+       "timestamp": "2026-09-20T10:00:22.600000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 60,
+       "timestamp": "2026-09-20T10:00:22.700000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 61,
+       "timestamp": "2026-09-20T10:00:22.800000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 62,
+       "timestamp": "2026-09-20T10:00:22.900000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 63,
+       "timestamp": "2026-09-20T10:00:23",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 64,
+       "timestamp": "2026-09-20T10:00:23.100000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 65,
+       "timestamp": "2026-09-20T10:00:23.200000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 66,
+       "timestamp": "2026-09-20T10:00:23.300000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 67,
+       "timestamp": "2026-09-20T10:00:23.400000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 68,
+       "timestamp": "2026-09-20T10:00:23.500000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 69,
+       "timestamp": "2026-09-20T10:00:23.600000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 70,
+       "timestamp": "2026-09-20T10:00:23.700000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 71,
+       "timestamp": "2026-09-20T10:00:23.800000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 72,
+       "timestamp": "2026-09-20T10:00:23.900000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 73,
+       "timestamp": "2026-09-20T10:00:24",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 74,
+       "timestamp": "2026-09-20T10:00:24.100000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 75,
+       "timestamp": "2026-09-20T10:00:24.200000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 76,
+       "timestamp": "2026-09-20T10:00:24.300000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 77,
+       "timestamp": "2026-09-20T10:00:24.400000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 78,
+       "timestamp": "2026-09-20T10:00:24.500000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 79,
+       "timestamp": "2026-09-20T10:00:24.600000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 80,
+       "timestamp": "2026-09-20T10:00:24.700000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 81,
+       "timestamp": "2026-09-20T10:00:24.800000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      },
+      {
+       "pattern_id": "focus:link down",
+       "name": "link down",
+       "severity": "info",
+       "line": 82,
+       "timestamp": "2026-09-20T10:00:24.900000",
+       "text": "[10:00:21.000] link down",
+       "hint": ""
+      }
+     ],
+     "provenance": {
+      "schema_version": 2,
+      "capture_id": "cap-fixed",
+      "source": {
+       "kind": "live",
+       "port": "/dev/ttyUSB0",
+       "baudrate": 115200
+      },
+      "started_at": "2026-09-20T10:00:00.000",
+      "ended_at": "2026-09-20T10:00:25.000",
+      "duration_s": 25.0,
+      "raw_path": "/fixed/raw.bin",
+      "raw_bytes": 2028,
+      "raw_sha256": "30b7687291bfbd0ecde240d522c4406ff4c3ef0589fa1c640cb34589b00dcd4e",
+      "lines_total": 82,
+      "truncated": false,
+      "stopped_by": "duration",
+      "gaps": [
+       {
+        "after_line": 1,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:00"
+       },
+       {
+        "after_line": 41,
+        "duration_s": 15.1,
+        "at": "2026-09-20T10:00:04.900000"
+       },
+       {
+        "after_line": 42,
+        "duration_s": 1.0,
+        "at": "2026-09-20T10:00:20"
+       }
+      ],
+      "decode": {
+       "encoding": "utf-8",
+       "replacements": 0,
+       "nonprintable": 0
+      },
+      "timeline": {
+       "timestamps_present": 82,
+       "timestamps_total": 82,
+       "gap_threshold_s": 1.0,
+       "clock_resets": 0,
+       "gaps_reported": 3
+      },
+      "error": null,
+      "trust_warnings": [
+       "3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points."
+      ]
+     },
+     "body": "40 [2026-09-20T10:00:04.800000] +CREG: 2\n41 [2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..82 x40 [2026-09-20T10:00:21..2026-09-20T10:00:24.900000] link down"
+    },
+    "markdown": "## Log Digest (L3)\n\n- **Capture**: `cap-fixed`\n- **Source**: live on `/dev/ttyUSB0` @ 115200\n- **Window**: 2026-09-20T10:00:00.000 → 2026-09-20T10:00:25.000 (25.0s)\n- **Lines**: 82 captured, 6 rendered\n- **Compression**: 11.79% of raw bytes\n- **Stopped by**: duration\n\n### Trust Warnings\n\n- 3 gap(s) in the capture timeline; longest 15.1s after line 41. The log is NOT continuous across those points.\n\n### Events\n\n- [Critical] Kernel Panic @ line 42: [10:00:20.000] kernel panic - not syncing\n- [info] link down @ line 43: [10:00:21.000] link down\n- [info] link down @ line 44: [10:00:21.000] link down\n- [info] link down @ line 45: [10:00:21.000] link down\n- [info] link down @ line 46: [10:00:21.000] link down\n- [info] link down @ line 47: [10:00:21.000] link down\n- [info] link down @ line 48: [10:00:21.000] link down\n- [info] link down @ line 49: [10:00:21.000] link down\n- [info] link down @ line 50: [10:00:21.000] link down\n- [info] link down @ line 51: [10:00:21.000] link down\n- [info] link down @ line 52: [10:00:21.000] link down\n- [info] link down @ line 53: [10:00:21.000] link down\n- [info] link down @ line 54: [10:00:21.000] link down\n- [info] link down @ line 55: [10:00:21.000] link down\n- [info] link down @ line 56: [10:00:21.000] link down\n- [info] link down @ line 57: [10:00:21.000] link down\n- [info] link down @ line 58: [10:00:21.000] link down\n- [info] link down @ line 59: [10:00:21.000] link down\n- [info] link down @ line 60: [10:00:21.000] link down\n- [info] link down @ line 61: [10:00:21.000] link down\n- [info] link down @ line 62: [10:00:21.000] link down\n- [info] link down @ line 63: [10:00:21.000] link down\n- [info] link down @ line 64: [10:00:21.000] link down\n- [info] link down @ line 65: [10:00:21.000] link down\n- [info] link down @ line 66: [10:00:21.000] link down\n- [info] link down @ line 67: [10:00:21.000] link down\n- [info] link down @ line 68: [10:00:21.000] link down\n- [info] link down @ line 69: [10:00:21.000] link down\n- [info] link down @ line 70: [10:00:21.000] link down\n- [info] link down @ line 71: [10:00:21.000] link down\n- [info] link down @ line 72: [10:00:21.000] link down\n- [info] link down @ line 73: [10:00:21.000] link down\n- [info] link down @ line 74: [10:00:21.000] link down\n- [info] link down @ line 75: [10:00:21.000] link down\n- [info] link down @ line 76: [10:00:21.000] link down\n- [info] link down @ line 77: [10:00:21.000] link down\n- [info] link down @ line 78: [10:00:21.000] link down\n- [info] link down @ line 79: [10:00:21.000] link down\n- [info] link down @ line 80: [10:00:21.000] link down\n- [info] link down @ line 81: [10:00:21.000] link down\n- [info] link down @ line 82: [10:00:21.000] link down\n\n### Log\n\n```text\n40 [2026-09-20T10:00:04.800000] +CREG: 2\n41 [2026-09-20T10:00:04.900000] +CREG: 2\n--- gap 15.1s ---\n42 [2026-09-20T10:00:20] kernel panic - not syncing\n--- gap 1.0s ---\n43..82 x40 [2026-09-20T10:00:21..2026-09-20T10:00:24.900000] link down\n```\n"
+   }
+  }
+ },
+ "observe": {
+  "yaml": "session: golden\nport: /dev/ttyUSB0\nbaudrate: 921600\ncapture_duration: 0\nwatch:\n  - name: errors\n    pattern: \"ERROR\"\n    context_lines: 2\n    group: err\n  - name: cme\n    pattern: '\\+CME ERROR: \\d+'\n    is_regex: true\n    context_lines: 1\n    group: err\n    severity: critical\n  - name: boot\n    pattern: boot\n    context_lines: 0\nexpect:\n  - pattern: \"init_done\"\n    hint: \"should init\"\n  - pattern: \"never_there\"\n    is_regex: true\n    hint: \"missing\"\nabsence:\n  - pattern: \"TIMEOUT\"\n    hint: \"no timeout\"\n",
+  "lines": [
+   "boot start",
+   "INFO a",
+   "ERROR one",
+   "+CME ERROR: 50",
+   "INFO b",
+   "TIMEOUT x",
+   "init_done",
+   "TIMEOUT y",
+   "ERROR two",
+   "INFO c",
+   "TIMEOUT z",
+   "TIMEOUT w",
+   "boot again"
+  ],
+  "summary": "=== observe.yaml dry-run ===\n\nSession:     golden\nPort:        /dev/ttyUSB0\nBaudrate:    921600\nDuration:    manual (Ctrl+C)\nFull log:    (not saved)\nVerify:      (none)\nConfig dir:  /fixed/dir\n\nWatch items: 3\n  - [err] errors  (text, window=±2, severity=info)\n    pattern: ERROR\n  - [err] cme  (regex, window=±1, severity=critical)\n    pattern: \\+CME ERROR: \\d+\n  - [default] boot  (text, window=±0, severity=info)\n    pattern: boot\n\nExpect assertions: 2\n  - [text] init_done  (should init)\n  - [regex] never_there  (missing)\n\nAbsence assertions: 1\n  - [text] TIMEOUT  (no timeout)\n",
+  "markdown": "# Observe Report: golden\n\n## Session Info\n- Port: /dev/ttyUSB0 @ 921600\n- Duration: 00:00\n- Total lines captured: 13\n\n**Overall result: FAIL**\n\n## Watch Results\n\n### group: default\n#### Watch: boot (2 hits)\n\n- Line 1 @ 2026-07-16T10:00:00.000\n  ```text\n  >>> [     1] boot start\n  ```\n\n- Line 13 @ 2026-07-16T10:00:18.000\n  ```text\n  >>> [    13] boot again\n  ```\n\n### group: err\n#### Watch: cme (1 hits)\n\n- Line 4 @ 2026-07-16T10:00:04.500\n  ```text\n      [     2] INFO a\n      [     3] ERROR one\n  >>> [     4] +CME ERROR: 50\n      [     5] INFO b\n  ```\n#### Watch: errors (3 hits)\n\n- Line 3 @ 2026-07-16T10:00:03.000\n  ```text\n      [     1] boot start\n      [     2] INFO a\n  >>> [     3] ERROR one\n      [     4] +CME ERROR: 50\n      [     5] INFO b\n  ```\n\n- Line 4 @ 2026-07-16T10:00:04.500\n  ```text\n      [     1] boot start\n      [     2] INFO a\n      [     3] ERROR one\n  >>> [     4] +CME ERROR: 50\n      [     5] INFO b\n      [     6] TIMEOUT x\n  ```\n\n- Line 9 @ 2026-07-16T10:00:12.000\n  ```text\n      [     5] INFO b\n      [     6] TIMEOUT x\n      [     7] init_done\n      [     8] TIMEOUT y\n  >>> [     9] ERROR two\n      [    10] INFO c\n      [    11] TIMEOUT z\n  ```\n\n## Expect Assertions\n\n| Pattern | Result | Hint |\n|---------|--------|------|\n| `init_done` | PASS | should init |\n| `never_there` | FAIL | missing |\n\n## Absence Assertions\n\n| Pattern | Result | Hint |\n|---------|--------|------|\n| `TIMEOUT` | FAIL | no timeout |\n- **FAIL** `TIMEOUT` — matched:\n  ```text\n  TIMEOUT x\n  ```\n  ```text\n  TIMEOUT y\n  ```\n  ```text\n  TIMEOUT z\n  ```\n\n## Full Log\n- Full log not saved\n"
+ },
+ "tracker": {
+  "lines": [
+   "ok",
+   "ERR | `pipe`",
+   "x",
+   "err 2",
+   "y",
+   "z",
+   "  Err three with a very long text qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq  ",
+   "w",
+   "err4",
+   "err5"
+  ],
+  "markdown": "# Serial Log Tracking Report\n\n## Session Metadata\n\n- **Keyword**: `err`\n- **Window size**: +/-2 lines\n- **Module**: RG255AA\n- **Port**: COM3 @ 115200\n- **Session start**: 2026-07-15T14:00:00\n- **Session end**: 2026-07-15T15:02:03\n- **Duration**: 1h 2m 3s\n- **Total lines processed**: 10\n\n> **Warning**: Event limit exceeded. 3 events captured, 2 events discarded.\n\n## Statistics\n\n- **Total hits**: 3\n- **First hit**: line 7 @ 2026-07-15T14:00:42\n- **Last hit**: line 10 @ 2026-07-15T14:01:03\n- **Average hit rate**: 0.0 hits/minute\n\n## Match Timeline\n\n| # | Line | Timestamp | Match Preview |\n|---|------|-----------|---------------|\n| 1 | 7 | 2026-07-15T14:00:42 | `Err three with a very long text qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...` |\n| 2 | 9 | 2026-07-15T14:00:56 | `err4` |\n| 3 | 10 | 2026-07-15T14:01:03 | `err5` |\n\n## Context Windows\n\n### Match #1 — Line 7 @ 2026-07-15T14:00:42\n\n```text\n    L3: x\n    L4: err 2\n    L5: y\n    L6: z\n>>> L7:   Err three with a very long text qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq  \n```\n\n### Match #2 — Line 9 @ 2026-07-15T14:00:56\n\n```text\n    L5: y\n    L6: z\n    L7:   Err three with a very long text qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq  \n    L8: w\n>>> L9: err4\n```\n\n### Match #3 — Line 10 @ 2026-07-15T14:01:03\n\n```text\n    L6: z\n    L7:   Err three with a very long text qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq  \n    L8: w\n    L9: err4\n>>> L10: err5\n```\n\n"
+ },
+ "context": {
+  "log_text": "[10:00:00] boot\r\nwatchdog reset\rAT timeout\n+CREG: 0,2\nplain\nline 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nKernel panic - not syncing\n",
+  "markdown": "## 环境信息\n- 模组: RG255AA\n- SDK: v2.1\n- 固件: 未填写\n- 协议: serial\n- 目标: 未填写\n- 端口: COM3\n- 波特率: 115200\n- 会话开始时间: 2026-01-02T03:04:05\n\n## 检测到的异常\n- [High] Reboot Loop (line 2) — 检查供电、看门狗、启动阶段重复位置，并截取连续两次重启日志。\n- [Medium] AT Timeout (line 3) — 确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。\n- [Medium] Network Registration Failure (line 4) — 检查 SIM、天线、信号强度、运营商和 APN 配置。\n- [Critical] Kernel Panic (line 66) — 保留 panic 前后日志、确认复现步骤，并提交完整串口日志。\n\n## 问题时间窗日志\n```text\n[10:00:00] boot\nwatchdog reset\nAT timeout\n+CREG: 0,2\nplain\nline 0\nline 1\nline 57\nline 58\nline 59\nKernel panic - not syncing\n```\n\n## 全量日志文件\n- 路径: <LOG>\n- 总行数: 66\n"
+ },
+ "export": {
+  "log_text": "[10:00:00] boot\r\nwatchdog reset\rAT timeout\n+CREG: 0,2\nplain\nline 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nKernel panic - not syncing\n",
+  "prompt": "## Module Log Analysis Request\n\nPlease analyze the serial/module log below together with the workspace SDK source paths. Identify the likely root cause, relevant source areas to inspect, and concrete fix or next-debug steps.\n\n### Environment\n- Module: RG255AA\n- SDK version: Not provided\n- Firmware: Not provided\n- Port: COM3 @ 115200\n- Log file: <LOG>\n- Exported: 2026-12-04T16:38:19\n\n### Workspace SDK Source Paths\n- /ws/sdk\n\n### Detected Failure Signals\n- [High] Reboot Loop at line 2: 检查供电、看门狗、启动阶段重复位置，并截取连续两次重启日志。\n  - watchdog reset\n- [Medium] AT Timeout at line 3: 确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。\n  - AT timeout\n- [Medium] Network Registration Failure at line 4: 检查 SIM、天线、信号强度、运营商和 APN 配置。\n  - +CREG: 0,2\n- [Critical] Kernel Panic at line 66: 保留 panic 前后日志、确认复现步骤，并提交完整串口日志。\n  - Kernel panic - not syncing\n\n### Log Content\nThe log was truncated to the last 120 characters to fit AI chat context.\n\n```text\ne 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nKernel panic - not syncing\n```\n\n### Requested Output\n- Summarize the failure symptoms and timeline.\n- Point to likely SDK/source areas to inspect based on the workspace paths.\n- Explain the most likely root cause and confidence level.\n- Provide concrete next commands, AT checks, patches, or instrumentation steps.\n",
+  "truncated": true,
+  "line_count": 66,
+  "events": 4
+ },
+ "quick_commands_default": {
+  "ati": "ATI",
+  "csq": "AT+CSQ",
+  "creg": "AT+CREG?",
+  "imei": "AT+CGSN",
+  "qcfg?": "AT+QCFG=\"usbcfg\"",
+  "qcfg": "AT+QCFG=\"usbcfg\",0x2c7c,0x600C,1,1,1,1,1,1",
+  "nat": "AT+QCFG=\"nat\",2",
+  "nat?": "AT+QCFG=\"nat\"",
+  "usbnet?": "AT+QCFG=\"usbnet\"",
+  "usbnet": "AT+QCFG=\"usbnet\",3",
+  "cpin": "AT+CPIN?",
+  "cgatt": "AT+CGATT?",
+  "cops": "AT+COPS?",
+  "cgdcont": "AT+CGDCONT?",
+  "servingcell": "at+qeng=\"servingcell\"",
+  "call": "AT+QNETDEVCTL=1,1,1",
+  "cfun0": "AT+CFUN=0",
+  "cfun1": "AT+CFUN=1",
+  "cgact": "AT+CGACT=1,1",
+  "cgpaddr": "AT+CGPADDR=1",
+  "debug-asr": "AT+QTEST=\"debug\",1",
+  "debug-unisoc": "AT+QTEST=\"debug\",4",
+  "apdump-on": "AT+QCFG=\"aprstlevel\",0",
+  "cpdump-on": "AT+QCFG=\"modemrstlevel\",0",
+  "cpbase-1803": "at*cgmr",
+  "cpbase-1903": "AT+QBASELINE",
+  "cpbase-unisoc": "ATI;+CSUB;+QGMR;+EGMR=0,5;+EGMR=0,7;+EGMR=0,10;+QBASELINE"
+ },
+ "skill_kb": {
+  "error": [
+   {
+    "rel": "error-codes.md",
+    "title": "AT Error Codes Reference",
+    "score": 8,
+    "snippet": "# AT Error Codes Reference"
+   },
+   {
+    "rel": "skills/sdk-demo/api-docs/data.md",
+    "title": "data_Open",
+    "score": 1,
+    "snippet": "// handle error"
+   }
+  ],
+  "AT CME": [
+   {
+    "rel": "error-codes.md",
+    "title": "AT Error Codes Reference",
+    "score": 25,
+    "snippet": "# AT Error Codes Reference"
+   },
+   {
+    "rel": "skills/sdk-demo/api-docs/data.md",
+    "title": "data_Open",
+    "score": 1,
+    "snippet": "# data_Open"
+   }
+  ],
+  "data": [
+   {
+    "rel": "skills/sdk-demo/api-docs/data.md",
+    "title": "data_Open",
+    "score": 1,
+    "snippet": "# data_Open"
+   }
+  ],
+  "uart": [
+   {
+    "rel": "skills/sdk-demo/api-docs/data.md",
+    "title": "data_Open",
+    "score": 2,
+    "snippet": "打开 UART 端口，用于串口收发调试。"
+   }
+  ]
+ }
+}

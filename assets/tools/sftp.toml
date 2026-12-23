@@ -1,0 +1,8 @@
+# Shipped with the tool. Read-only: edit .probeX/tools/sftp.toml to override.
+name = "sftp"
+description = "OpenSSH SFTP client, used for batched file operations over a control connection"
+provides = ["sftp.transfer"]
+feature = "tool sftp"
+command = "sftp"
+platforms = []
+install_hint = "Windows: enable the OpenSSH Client optional feature. Debian/Ubuntu: sudo apt install openssh-client"

@@ -1,0 +1,9 @@
+{
+  "pdu": "0D91683108100005F0010005910180F600000EE8329BFD066D78F88D0FB42903",
+  "tp_mr": 0,
+  "tp_dcs": 0,
+  "tp_dcs_label": "GSM 7-bit default alphabet",
+  "tp_udl": 14,
+  "tp_ud_hex": "E8329BFD066D78F88D0FB42903",
+  "smsc_hex": "0D91683108100005F0"
+}

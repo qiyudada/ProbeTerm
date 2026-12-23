@@ -1,0 +1,136 @@
+{
+  "reports": {
+    "full": {
+      "fields": {
+        "uname": "Linux box 6.8.0 x86_64",
+        "os_release": "Ubuntu 22.04.4 LTS 22.04",
+        "hostname": "box",
+        "cpu_model": "Intel(R) Core(TM) i7 (8 cores)",
+        "memory_total": "16318196 kB",
+        "tty_devices": [
+          "crw-rw---- 1 root dialout 188, 0 /dev/ttyUSB0",
+          "--- by-id ---",
+          "lrwxrwxrwx x -> ../../ttyUSB0"
+        ],
+        "usb_serial": [
+          "Bus 003 Device 006: ID 1a86:7523 QinHeng Electronics CH340 serial converter"
+        ],
+        "pci_serial": [
+          "00:16.3 Serial controller: Intel KT"
+        ],
+        "kernel_modules": [
+          "ch341 24576 1",
+          "usbserial 69632 3 ch341"
+        ],
+        "dmesg_serial": "[1.0] usb 3-3.1: ch341-uart converter now attached to ttyUSB0",
+        "disk_usage": "Filesystem Size\n/dev/sda 100G",
+        "dmidecode_system": "System Information",
+        "collected_at": "2026-12-04T16:20:29+0800",
+        "errors": [
+          "dmidecode requires root privileges — skipped"
+        ]
+      },
+      "json": "{\n  \"system\": {\n    \"uname\": \"Linux box 6.8.0 x86_64\",\n    \"os_release\": \"Ubuntu 22.04.4 LTS 22.04\",\n    \"hostname\": \"box\"\n  },\n  \"cpu\": \"Intel(R) Core(TM) i7 (8 cores)\",\n  \"memory\": \"16318196 kB\",\n  \"tty_devices\": [\n    \"crw-rw---- 1 root dialout 188, 0 /dev/ttyUSB0\",\n    \"--- by-id ---\",\n    \"lrwxrwxrwx x -> ../../ttyUSB0\"\n  ],\n  \"usb_serial_devices\": [\n    \"Bus 003 Device 006: ID 1a86:7523 QinHeng Electronics CH340 serial converter\"\n  ],\n  \"pci_serial_devices\": [\n    \"00:16.3 Serial controller: Intel KT\"\n  ],\n  \"kernel_modules\": [\n    \"ch341 24576 1\",\n    \"usbserial 69632 3 ch341\"\n  ],\n  \"dmesg_serial\": \"[1.0] usb 3-3.1: ch341-uart converter now attached to ttyUSB0\",\n  \"disk_usage\": \"Filesystem Size\\n/dev/sda 100G\",\n  \"dmidecode_system\": \"System Information\",\n  \"collected_at\": \"2026-12-04T16:20:29+0800\",\n  \"errors\": [\n    \"dmidecode requires root privileges — skipped\"\n  ]\n}",
+      "markdown": "### Hardware / Environment\n\n- **System**: Linux box 6.8.0 x86_64\n- **OS**: Ubuntu 22.04.4 LTS 22.04\n- **Hostname**: box\n- **CPU**: Intel(R) Core(TM) i7 (8 cores)\n- **Memory**: 16318196 kB\n\n#### TTY / Serial Devices\n```text\ncrw-rw---- 1 root dialout 188, 0 /dev/ttyUSB0\n--- by-id ---\nlrwxrwxrwx x -> ../../ttyUSB0\n```\n\n#### USB Serial / Modem Devices\n```text\nBus 003 Device 006: ID 1a86:7523 QinHeng Electronics CH340 serial converter\n```\n\n#### PCI Serial / UART Devices\n```text\n00:16.3 Serial controller: Intel KT\n```\n\n#### Kernel Modules (serial-related)\n```text\nch341 24576 1\nusbserial 69632 3 ch341\n```\n\n#### Recent Kernel Messages (serial/USB)\n```text\n[1.0] usb 3-3.1: ch341-uart converter now attached to ttyUSB0\n```\n\n#### Disk Usage\n```text\nFilesystem Size\n/dev/sda 100G\n```\n\n#### DMI / System Info\n```text\nSystem Information\n```\n\n#### Collection Warnings\n- ⚠ dmidecode requires root privileges — skipped",
+      "text": "══════════════════════════════════════════════════════\n  Hardware / Environment Snapshot\n  Collected: 2026-12-04T16:20:29+0800\n══════════════════════════════════════════════════════\n\n  System    : Linux box 6.8.0 x86_64\n  OS        : Ubuntu 22.04.4 LTS 22.04\n  Hostname  : box\n  CPU       : Intel(R) Core(TM) i7 (8 cores)\n  Memory    : 16318196 kB\n\n  ── TTY / Serial Devices ──\n  crw-rw---- 1 root dialout 188, 0 /dev/ttyUSB0\n  --- by-id ---\n  lrwxrwxrwx x -> ../../ttyUSB0\n\n  ── USB Serial / Modem Devices ──\n  Bus 003 Device 006: ID 1a86:7523 QinHeng Electronics CH340 serial converter\n\n  ── PCI Serial / UART Devices ──\n  00:16.3 Serial controller: Intel KT\n\n  ── Kernel Modules (serial) ──\n  ch341 24576 1\n  usbserial 69632 3 ch341\n\n  ── Recent dmesg (serial/USB) ──\n[1.0] usb 3-3.1: ch341-uart converter now attached to ttyUSB0\n\n  ── Disk Usage ──\nFilesystem Size\n/dev/sda 100G\n\n  ⚠ Warnings:\n    - dmidecode requires root privileges — skipped"
+    },
+    "empty": {
+      "fields": {
+        "uname": "",
+        "os_release": "",
+        "hostname": "",
+        "cpu_model": "",
+        "memory_total": "",
+        "tty_devices": [],
+        "usb_serial": [],
+        "pci_serial": [],
+        "kernel_modules": [],
+        "dmesg_serial": "",
+        "disk_usage": "",
+        "dmidecode_system": "",
+        "collected_at": "",
+        "errors": []
+      },
+      "json": "{\n  \"system\": {\n    \"uname\": \"\",\n    \"os_release\": \"\",\n    \"hostname\": \"\"\n  },\n  \"cpu\": \"\",\n  \"memory\": \"\",\n  \"tty_devices\": [],\n  \"usb_serial_devices\": [],\n  \"pci_serial_devices\": [],\n  \"kernel_modules\": [],\n  \"dmesg_serial\": \"\",\n  \"disk_usage\": \"\",\n  \"dmidecode_system\": \"\",\n  \"collected_at\": \"\",\n  \"errors\": []\n}",
+      "markdown": "### Hardware / Environment\n\n- **System**: N/A\n- **OS**: N/A\n- **Hostname**: N/A\n- **CPU**: N/A\n- **Memory**: N/A",
+      "text": "══════════════════════════════════════════════════════\n  Hardware / Environment Snapshot\n  Collected: N/A\n══════════════════════════════════════════════════════\n\n  System    : N/A\n  OS        : N/A\n  Hostname  : N/A\n  CPU       : N/A\n  Memory    : N/A"
+    }
+  },
+  "parsers": {
+    "os_release": [
+      [
+        "NAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nPRETTY_NAME=\"Ubuntu 22.04.4 LTS\"\nID=ubuntu",
+        "Ubuntu 22.04.4 LTS"
+      ],
+      [
+        "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nVERSION_ID=\"12\"",
+        "Debian GNU/Linux 12 (bookworm) 12"
+      ],
+      [
+        "ID=alpine\nNAME=Alpine",
+        "ID=alpine\nNAME=Alpine"
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "cpuinfo": [
+      [
+        "processor\t: 0\nmodel name\t: Intel(R) Xeon(R)\nprocessor\t: 1\nmodel name\t: Intel(R) Xeon(R)",
+        "Intel(R) Xeon(R) (2 cores)"
+      ],
+      [
+        "processor\t: 0\nHardware\t: BCM2835",
+        ""
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "lsusb": [
+      [
+        "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 003 Device 006: ID 1a86:7523 QinHeng CH341 serial",
+        [
+          "Bus 003 Device 006: ID 1a86:7523 QinHeng CH341 serial"
+        ]
+      ],
+      [
+        "Bus 001 Device 000: ID 1d6b:0002 hub\nBus 001 Device 001: ID 1d6b:0002 hub\nBus 001 Device 002: ID 1d6b:0002 hub\nBus 001 Device 003: ID 1d6b:0002 hub\nBus 001 Device 004: ID 1d6b:0002 hub\nBus 001 Device 005: ID 1d6b:0002 hub\nBus 001 Device 006: ID 1d6b:0002 hub\nBus 001 Device 007: ID 1d6b:0002 hub\nBus 001 Device 008: ID 1d6b:0002 hub\nBus 001 Device 009: ID 1d6b:0002 hub\nBus 001 Device 010: ID 1d6b:0002 hub\nBus 001 Device 011: ID 1d6b:0002 hub\nBus 001 Device 012: ID 1d6b:0002 hub\nBus 001 Device 013: ID 1d6b:0002 hub\nBus 001 Device 014: ID 1d6b:0002 hub\nBus 001 Device 015: ID 1d6b:0002 hub\nBus 001 Device 016: ID 1d6b:0002 hub\nBus 001 Device 017: ID 1d6b:0002 hub\nBus 001 Device 018: ID 1d6b:0002 hub\nBus 001 Device 019: ID 1d6b:0002 hub\nBus 001 Device 020: ID 1d6b:0002 hub\nBus 001 Device 021: ID 1d6b:0002 hub\nBus 001 Device 022: ID 1d6b:0002 hub\nBus 001 Device 023: ID 1d6b:0002 hub\nBus 001 Device 024: ID 1d6b:0002 hub\nBus 001 Device 025: ID 1d6b:0002 hub\nBus 001 Device 026: ID 1d6b:0002 hub\nBus 001 Device 027: ID 1d6b:0002 hub\nBus 001 Device 028: ID 1d6b:0002 hub\nBus 001 Device 029: ID 1d6b:0002 hub\nBus 001 Device 030: ID 1d6b:0002 hub\nBus 001 Device 031: ID 1d6b:0002 hub\nBus 001 Device 032: ID 1d6b:0002 hub\nBus 001 Device 033: ID 1d6b:0002 hub\nBus 001 Device 034: ID 1d6b:0002 hub\nBus 001 Device 035: ID 1d6b:0002 hub\nBus 001 Device 036: ID 1d6b:0002 hub\nBus 001 Device 037: ID 1d6b:0002 hub\nBus 001 Device 038: ID 1d6b:0002 hub\nBus 001 Device 039: ID 1d6b:0002 hub",
+        [
+          "Bus 001 Device 000: ID 1d6b:0002 hub",
+          "Bus 001 Device 001: ID 1d6b:0002 hub",
+          "Bus 001 Device 002: ID 1d6b:0002 hub",
+          "Bus 001 Device 003: ID 1d6b:0002 hub",
+          "Bus 001 Device 004: ID 1d6b:0002 hub",
+          "Bus 001 Device 005: ID 1d6b:0002 hub",
+          "Bus 001 Device 006: ID 1d6b:0002 hub",
+          "Bus 001 Device 007: ID 1d6b:0002 hub",
+          "Bus 001 Device 008: ID 1d6b:0002 hub",
+          "Bus 001 Device 009: ID 1d6b:0002 hub",
+          "Bus 001 Device 010: ID 1d6b:0002 hub",
+          "Bus 001 Device 011: ID 1d6b:0002 hub",
+          "Bus 001 Device 012: ID 1d6b:0002 hub",
+          "Bus 001 Device 013: ID 1d6b:0002 hub",
+          "Bus 001 Device 014: ID 1d6b:0002 hub",
+          "Bus 001 Device 015: ID 1d6b:0002 hub",
+          "Bus 001 Device 016: ID 1d6b:0002 hub",
+          "Bus 001 Device 017: ID 1d6b:0002 hub",
+          "Bus 001 Device 018: ID 1d6b:0002 hub",
+          "Bus 001 Device 019: ID 1d6b:0002 hub",
+          "Bus 001 Device 020: ID 1d6b:0002 hub",
+          "Bus 001 Device 021: ID 1d6b:0002 hub",
+          "Bus 001 Device 022: ID 1d6b:0002 hub",
+          "Bus 001 Device 023: ID 1d6b:0002 hub",
+          "Bus 001 Device 024: ID 1d6b:0002 hub",
+          "Bus 001 Device 025: ID 1d6b:0002 hub",
+          "Bus 001 Device 026: ID 1d6b:0002 hub",
+          "Bus 001 Device 027: ID 1d6b:0002 hub",
+          "Bus 001 Device 028: ID 1d6b:0002 hub",
+          "Bus 001 Device 029: ID 1d6b:0002 hub"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1612 @@
+{
+  "with_descriptors": {
+    "full": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "descriptors": [
+                {
+                  "type_code": 1,
+                  "type_name": "DEVICE",
+                  "offset": 0,
+                  "length": 18,
+                  "raw_hex": "12 01 00 02 FF 00 00 40 7C 2C 05 60 00 01 01 02 03 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "18",
+                      "hex": "0x12",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "DEVICE"
+                    },
+                    {
+                      "name": "bcdUSB",
+                      "value": "2.00",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 2,
+                      "note": "BCD 2.00"
+                    },
+                    {
+                      "name": "bDeviceClass",
+                      "value": "255",
+                      "hex": "0xFF",
+                      "size": 1,
+                      "offset": 4,
+                      "note": "Vendor Specific"
+                    },
+                    {
+                      "name": "bDeviceSubClass",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 5,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDeviceProtocol",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": ""
+                    },
+                    {
+                      "name": "bMaxPacketSize0",
+                      "value": "64",
+                      "hex": "0x40",
+                      "size": 1,
+                      "offset": 7,
+                      "note": "bytes"
+                    },
+                    {
+                      "name": "idVendor",
+                      "value": "11388",
+                      "hex": "0x2C7C",
+                      "size": 2,
+                      "offset": 8,
+                      "note": "Vendor ID"
+                    },
+                    {
+                      "name": "idProduct",
+                      "value": "24581",
+                      "hex": "0x6005",
+                      "size": 2,
+                      "offset": 10,
+                      "note": "Product ID"
+                    },
+                    {
+                      "name": "bcdDevice",
+                      "value": "1.00",
+                      "hex": "0x0100",
+                      "size": 2,
+                      "offset": 12,
+                      "note": "BCD 1.00"
+                    },
+                    {
+                      "name": "iManufacturer",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 14,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "iProduct",
+                      "value": "2",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 15,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "iSerialNumber",
+                      "value": "3",
+                      "hex": "0x03",
+                      "size": 1,
+                      "offset": 16,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "bNumConfigurations",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 17,
+                      "note": ""
+                    }
+                  ]
+                },
+                {
+                  "type_code": 2,
+                  "type_name": "CONFIGURATION",
+                  "offset": 18,
+                  "length": 9,
+                  "raw_hex": "09 02 19 00 01 01 00 80 32",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "9",
+                      "hex": "0x09",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "2",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CONFIGURATION"
+                    },
+                    {
+                      "name": "wTotalLength",
+                      "value": "25",
+                      "hex": "0x0019",
+                      "size": 2,
+                      "offset": 2,
+                      "note": "bytes including nested descriptors"
+                    },
+                    {
+                      "name": "bNumInterfaces",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 4,
+                      "note": ""
+                    },
+                    {
+                      "name": "bConfigurationValue",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 5,
+                      "note": ""
+                    },
+                    {
+                      "name": "iConfiguration",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "128",
+                      "hex": "0x80",
+                      "size": 1,
+                      "offset": 7,
+                      "note": "bus-powered, no remote wakeup"
+                    },
+                    {
+                      "name": "bMaxPower",
+                      "value": "100",
+                      "hex": "0x32",
+                      "size": 1,
+                      "offset": 8,
+                      "note": "50 x 2mA = 100mA"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "type_code": 4,
+                      "type_name": "INTERFACE",
+                      "offset": 27,
+                      "length": 9,
+                      "raw_hex": "09 04 00 00 01 FF 00 00 00",
+                      "fields": [
+                        {
+                          "name": "bLength",
+                          "value": "9",
+                          "hex": "0x09",
+                          "size": 1,
+                          "offset": 0,
+                          "note": ""
+                        },
+                        {
+                          "name": "bDescriptorType",
+                          "value": "4",
+                          "hex": "0x04",
+                          "size": 1,
+                          "offset": 1,
+                          "note": "INTERFACE"
+                        },
+                        {
+                          "name": "bInterfaceNumber",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 2,
+                          "note": ""
+                        },
+                        {
+                          "name": "bAlternateSetting",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 3,
+                          "note": ""
+                        },
+                        {
+                          "name": "bNumEndpoints",
+                          "value": "1",
+                          "hex": "0x01",
+                          "size": 1,
+                          "offset": 4,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceClass",
+                          "value": "255",
+                          "hex": "0xFF",
+                          "size": 1,
+                          "offset": 5,
+                          "note": "Vendor Specific"
+                        },
+                        {
+                          "name": "bInterfaceSubClass",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 6,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceProtocol",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 7,
+                          "note": ""
+                        },
+                        {
+                          "name": "iInterface",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 8,
+                          "note": "string descriptor index"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type_code": 5,
+                          "type_name": "ENDPOINT",
+                          "offset": 36,
+                          "length": 7,
+                          "raw_hex": "07 05 81 02 00 02 00",
+                          "fields": [
+                            {
+                              "name": "bLength",
+                              "value": "7",
+                              "hex": "0x07",
+                              "size": 1,
+                              "offset": 0,
+                              "note": ""
+                            },
+                            {
+                              "name": "bDescriptorType",
+                              "value": "5",
+                              "hex": "0x05",
+                              "size": 1,
+                              "offset": 1,
+                              "note": "ENDPOINT"
+                            },
+                            {
+                              "name": "bEndpointAddress",
+                              "value": "0x81",
+                              "hex": "0x81",
+                              "size": 1,
+                              "offset": 2,
+                              "note": "IN (device to host), endpoint 1"
+                            },
+                            {
+                              "name": "bmAttributes",
+                              "value": "0x02",
+                              "hex": "0x02",
+                              "size": 1,
+                              "offset": 3,
+                              "note": "Bulk"
+                            },
+                            {
+                              "name": "wMaxPacketSize",
+                              "value": "512",
+                              "hex": "0x0200",
+                              "size": 2,
+                              "offset": 4,
+                              "note": "512 bytes"
+                            },
+                            {
+                              "name": "bInterval",
+                              "value": "0",
+                              "hex": "0x00",
+                              "size": 1,
+                              "offset": 6,
+                              "note": "not used for this transfer type"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "descriptors": [
+                    {
+                      "type_code": 4,
+                      "type_name": "INTERFACE",
+                      "offset": 27,
+                      "length": 9,
+                      "raw_hex": "09 04 00 00 01 FF 00 00 00",
+                      "fields": [
+                        {
+                          "name": "bLength",
+                          "value": "9",
+                          "hex": "0x09",
+                          "size": 1,
+                          "offset": 0,
+                          "note": ""
+                        },
+                        {
+                          "name": "bDescriptorType",
+                          "value": "4",
+                          "hex": "0x04",
+                          "size": 1,
+                          "offset": 1,
+                          "note": "INTERFACE"
+                        },
+                        {
+                          "name": "bInterfaceNumber",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 2,
+                          "note": ""
+                        },
+                        {
+                          "name": "bAlternateSetting",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 3,
+                          "note": ""
+                        },
+                        {
+                          "name": "bNumEndpoints",
+                          "value": "1",
+                          "hex": "0x01",
+                          "size": 1,
+                          "offset": 4,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceClass",
+                          "value": "255",
+                          "hex": "0xFF",
+                          "size": 1,
+                          "offset": 5,
+                          "note": "Vendor Specific"
+                        },
+                        {
+                          "name": "bInterfaceSubClass",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 6,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceProtocol",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 7,
+                          "note": ""
+                        },
+                        {
+                          "name": "iInterface",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 8,
+                          "note": "string descriptor index"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type_code": 5,
+                          "type_name": "ENDPOINT",
+                          "offset": 36,
+                          "length": 7,
+                          "raw_hex": "07 05 81 02 00 02 00",
+                          "fields": [
+                            {
+                              "name": "bLength",
+                              "value": "7",
+                              "hex": "0x07",
+                              "size": 1,
+                              "offset": 0,
+                              "note": ""
+                            },
+                            {
+                              "name": "bDescriptorType",
+                              "value": "5",
+                              "hex": "0x05",
+                              "size": 1,
+                              "offset": 1,
+                              "note": "ENDPOINT"
+                            },
+                            {
+                              "name": "bEndpointAddress",
+                              "value": "0x81",
+                              "hex": "0x81",
+                              "size": 1,
+                              "offset": 2,
+                              "note": "IN (device to host), endpoint 1"
+                            },
+                            {
+                              "name": "bmAttributes",
+                              "value": "0x02",
+                              "hex": "0x02",
+                              "size": 1,
+                              "offset": 3,
+                              "note": "Bulk"
+                            },
+                            {
+                              "name": "wMaxPacketSize",
+                              "value": "512",
+                              "hex": "0x0200",
+                              "size": 2,
+                              "offset": 4,
+                              "note": "512 bytes"
+                            },
+                            {
+                              "name": "bInterval",
+                              "value": "0",
+                              "hex": "0x00",
+                              "size": 1,
+                              "offset": 6,
+                              "note": "not used for this transfer type"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyUSB1"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyUSB1"
+                          ],
+                          "descriptors": [
+                            {
+                              "type_code": 1,
+                              "type_name": "DEVICE",
+                              "offset": 0,
+                              "length": 18,
+                              "raw_hex": "12 01 00 02 FF 00 00 40 7C 2C 05 60 00 01 01 02 03 01",
+                              "fields": [
+                                {
+                                  "name": "bLength",
+                                  "value": "18",
+                                  "hex": "0x12",
+                                  "size": 1,
+                                  "offset": 0,
+                                  "note": ""
+                                },
+                                {
+                                  "name": "bDescriptorType",
+                                  "value": "1",
+                                  "hex": "0x01",
+                                  "size": 1,
+                                  "offset": 1,
+                                  "note": "DEVICE"
+                                },
+                                {
+                                  "name": "bcdUSB",
+                                  "value": "2.00",
+                                  "hex": "0x0200",
+                                  "size": 2,
+                                  "offset": 2,
+                                  "note": "BCD 2.00"
+                                },
+                                {
+                                  "name": "bDeviceClass",
+                                  "value": "255",
+                                  "hex": "0xFF",
+                                  "size": 1,
+                                  "offset": 4,
+                                  "note": "Vendor Specific"
+                                },
+                                {
+                                  "name": "bDeviceSubClass",
+                                  "value": "0",
+                                  "hex": "0x00",
+                                  "size": 1,
+                                  "offset": 5,
+                                  "note": ""
+                                },
+                                {
+                                  "name": "bDeviceProtocol",
+                                  "value": "0",
+                                  "hex": "0x00",
+                                  "size": 1,
+                                  "offset": 6,
+                                  "note": ""
+                                },
+                                {
+                                  "name": "bMaxPacketSize0",
+                                  "value": "64",
+                                  "hex": "0x40",
+                                  "size": 1,
+                                  "offset": 7,
+                                  "note": "bytes"
+                                },
+                                {
+                                  "name": "idVendor",
+                                  "value": "11388",
+                                  "hex": "0x2C7C",
+                                  "size": 2,
+                                  "offset": 8,
+                                  "note": "Vendor ID"
+                                },
+                                {
+                                  "name": "idProduct",
+                                  "value": "24581",
+                                  "hex": "0x6005",
+                                  "size": 2,
+                                  "offset": 10,
+                                  "note": "Product ID"
+                                },
+                                {
+                                  "name": "bcdDevice",
+                                  "value": "1.00",
+                                  "hex": "0x0100",
+                                  "size": 2,
+                                  "offset": 12,
+                                  "note": "BCD 1.00"
+                                },
+                                {
+                                  "name": "iManufacturer",
+                                  "value": "1",
+                                  "hex": "0x01",
+                                  "size": 1,
+                                  "offset": 14,
+                                  "note": "string descriptor index"
+                                },
+                                {
+                                  "name": "iProduct",
+                                  "value": "2",
+                                  "hex": "0x02",
+                                  "size": 1,
+                                  "offset": 15,
+                                  "note": "string descriptor index"
+                                },
+                                {
+                                  "name": "iSerialNumber",
+                                  "value": "3",
+                                  "hex": "0x03",
+                                  "size": 1,
+                                  "offset": 16,
+                                  "note": "string descriptor index"
+                                },
+                                {
+                                  "name": "bNumConfigurations",
+                                  "value": "1",
+                                  "hex": "0x01",
+                                  "size": 1,
+                                  "offset": 17,
+                                  "note": ""
+                                }
+                              ]
+                            },
+                            {
+                              "type_code": 2,
+                              "type_name": "CONFIGURATION",
+                              "offset": 18,
+                              "length": 9,
+                              "raw_hex": "09 02 19 00 01 01 00 80 32",
+                              "fields": [
+                                {
+                                  "name": "bLength",
+                                  "value": "9",
+                                  "hex": "0x09",
+                                  "size": 1,
+                                  "offset": 0,
+                                  "note": ""
+                                },
+                                {
+                                  "name": "bDescriptorType",
+                                  "value": "2",
+                                  "hex": "0x02",
+                                  "size": 1,
+                                  "offset": 1,
+                                  "note": "CONFIGURATION"
+                                },
+                                {
+                                  "name": "wTotalLength",
+                                  "value": "25",
+                                  "hex": "0x0019",
+                                  "size": 2,
+                                  "offset": 2,
+                                  "note": "bytes including nested descriptors"
+                                },
+                                {
+                                  "name": "bNumInterfaces",
+                                  "value": "1",
+                                  "hex": "0x01",
+                                  "size": 1,
+                                  "offset": 4,
+                                  "note": ""
+                                },
+                                {
+                                  "name": "bConfigurationValue",
+                                  "value": "1",
+                                  "hex": "0x01",
+                                  "size": 1,
+                                  "offset": 5,
+                                  "note": ""
+                                },
+                                {
+                                  "name": "iConfiguration",
+                                  "value": "0",
+                                  "hex": "0x00",
+                                  "size": 1,
+                                  "offset": 6,
+                                  "note": "string descriptor index"
+                                },
+                                {
+                                  "name": "bmAttributes",
+                                  "value": "128",
+                                  "hex": "0x80",
+                                  "size": 1,
+                                  "offset": 7,
+                                  "note": "bus-powered, no remote wakeup"
+                                },
+                                {
+                                  "name": "bMaxPower",
+                                  "value": "100",
+                                  "hex": "0x32",
+                                  "size": 1,
+                                  "offset": 8,
+                                  "note": "50 x 2mA = 100mA"
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "type_code": 4,
+                                  "type_name": "INTERFACE",
+                                  "offset": 27,
+                                  "length": 9,
+                                  "raw_hex": "09 04 00 00 01 FF 00 00 00",
+                                  "fields": [
+                                    {
+                                      "name": "bLength",
+                                      "value": "9",
+                                      "hex": "0x09",
+                                      "size": 1,
+                                      "offset": 0,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bDescriptorType",
+                                      "value": "4",
+                                      "hex": "0x04",
+                                      "size": 1,
+                                      "offset": 1,
+                                      "note": "INTERFACE"
+                                    },
+                                    {
+                                      "name": "bInterfaceNumber",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 2,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bAlternateSetting",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 3,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bNumEndpoints",
+                                      "value": "1",
+                                      "hex": "0x01",
+                                      "size": 1,
+                                      "offset": 4,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bInterfaceClass",
+                                      "value": "255",
+                                      "hex": "0xFF",
+                                      "size": 1,
+                                      "offset": 5,
+                                      "note": "Vendor Specific"
+                                    },
+                                    {
+                                      "name": "bInterfaceSubClass",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 6,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bInterfaceProtocol",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 7,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "iInterface",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 8,
+                                      "note": "string descriptor index"
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "type_code": 5,
+                                      "type_name": "ENDPOINT",
+                                      "offset": 36,
+                                      "length": 7,
+                                      "raw_hex": "07 05 81 02 00 02 00",
+                                      "fields": [
+                                        {
+                                          "name": "bLength",
+                                          "value": "7",
+                                          "hex": "0x07",
+                                          "size": 1,
+                                          "offset": 0,
+                                          "note": ""
+                                        },
+                                        {
+                                          "name": "bDescriptorType",
+                                          "value": "5",
+                                          "hex": "0x05",
+                                          "size": 1,
+                                          "offset": 1,
+                                          "note": "ENDPOINT"
+                                        },
+                                        {
+                                          "name": "bEndpointAddress",
+                                          "value": "0x81",
+                                          "hex": "0x81",
+                                          "size": 1,
+                                          "offset": 2,
+                                          "note": "IN (device to host), endpoint 1"
+                                        },
+                                        {
+                                          "name": "bmAttributes",
+                                          "value": "0x02",
+                                          "hex": "0x02",
+                                          "size": 1,
+                                          "offset": 3,
+                                          "note": "Bulk"
+                                        },
+                                        {
+                                          "name": "wMaxPacketSize",
+                                          "value": "512",
+                                          "hex": "0x0200",
+                                          "size": 2,
+                                          "offset": 4,
+                                          "note": "512 bytes"
+                                        },
+                                        {
+                                          "name": "bInterval",
+                                          "value": "0",
+                                          "hex": "0x00",
+                                          "size": 1,
+                                          "offset": 6,
+                                          "note": "not used for this transfer type"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB1"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ],
+                              "descriptors": [
+                                {
+                                  "type_code": 4,
+                                  "type_name": "INTERFACE",
+                                  "offset": 27,
+                                  "length": 9,
+                                  "raw_hex": "09 04 00 00 01 FF 00 00 00",
+                                  "fields": [
+                                    {
+                                      "name": "bLength",
+                                      "value": "9",
+                                      "hex": "0x09",
+                                      "size": 1,
+                                      "offset": 0,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bDescriptorType",
+                                      "value": "4",
+                                      "hex": "0x04",
+                                      "size": 1,
+                                      "offset": 1,
+                                      "note": "INTERFACE"
+                                    },
+                                    {
+                                      "name": "bInterfaceNumber",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 2,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bAlternateSetting",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 3,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bNumEndpoints",
+                                      "value": "1",
+                                      "hex": "0x01",
+                                      "size": 1,
+                                      "offset": 4,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bInterfaceClass",
+                                      "value": "255",
+                                      "hex": "0xFF",
+                                      "size": 1,
+                                      "offset": 5,
+                                      "note": "Vendor Specific"
+                                    },
+                                    {
+                                      "name": "bInterfaceSubClass",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 6,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "bInterfaceProtocol",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 7,
+                                      "note": ""
+                                    },
+                                    {
+                                      "name": "iInterface",
+                                      "value": "0",
+                                      "hex": "0x00",
+                                      "size": 1,
+                                      "offset": 8,
+                                      "note": "string descriptor index"
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "type_code": 5,
+                                      "type_name": "ENDPOINT",
+                                      "offset": 36,
+                                      "length": 7,
+                                      "raw_hex": "07 05 81 02 00 02 00",
+                                      "fields": [
+                                        {
+                                          "name": "bLength",
+                                          "value": "7",
+                                          "hex": "0x07",
+                                          "size": 1,
+                                          "offset": 0,
+                                          "note": ""
+                                        },
+                                        {
+                                          "name": "bDescriptorType",
+                                          "value": "5",
+                                          "hex": "0x05",
+                                          "size": 1,
+                                          "offset": 1,
+                                          "note": "ENDPOINT"
+                                        },
+                                        {
+                                          "name": "bEndpointAddress",
+                                          "value": "0x81",
+                                          "hex": "0x81",
+                                          "size": 1,
+                                          "offset": 2,
+                                          "note": "IN (device to host), endpoint 1"
+                                        },
+                                        {
+                                          "name": "bmAttributes",
+                                          "value": "0x02",
+                                          "hex": "0x02",
+                                          "size": 1,
+                                          "offset": 3,
+                                          "note": "Bulk"
+                                        },
+                                        {
+                                          "name": "wMaxPacketSize",
+                                          "value": "512",
+                                          "hex": "0x0200",
+                                          "size": 2,
+                                          "offset": 4,
+                                          "note": "512 bytes"
+                                        },
+                                        {
+                                          "name": "bInterval",
+                                          "value": "0",
+                                          "hex": "0x00",
+                                          "size": 1,
+                                          "offset": 6,
+                                          "note": "not used for this transfer type"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "payload": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyUSB1"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyUSB1"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB1"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "devices": [
+        {
+          "id": "1-2",
+          "label": "EC200A-CNAA",
+          "usb_path": "1-2",
+          "bus": 1,
+          "address": 5,
+          "port_number": 2,
+          "speed": "480",
+          "vid_pid": "2c7c:6005",
+          "manufacturer": "Quectel",
+          "product": "EC200A-CNAA",
+          "serial": "ABC123",
+          "location": "主机控制器 usb1 › 端口 2",
+          "tty": [
+            "ttyUSB1"
+          ],
+          "net": [],
+          "status": "serial",
+          "interfaces": [
+            {
+              "id": "1-2:1.0",
+              "number": 0,
+              "name": "Marvell DIAG",
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyUSB1"
+              ],
+              "net": [],
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    "text": "主机控制器 usb1  · 480 Mbps\n  ! PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 2  · tty=ttyUSB1\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyUSB1\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyUSB1 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+    "text_all_ports": "主机控制器 usb1  · 480 Mbps\n  ! PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 1  · not attached\n      端口 2  · tty=ttyUSB1\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyUSB1\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyUSB1 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+  },
+  "without_descriptors": {
+    "full": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyUSB1"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyUSB1"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB1"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "payload": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyUSB1"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyUSB1"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB1"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "devices": [
+        {
+          "id": "1-2",
+          "label": "EC200A-CNAA",
+          "usb_path": "1-2",
+          "bus": 1,
+          "address": 5,
+          "port_number": 2,
+          "speed": "480",
+          "vid_pid": "2c7c:6005",
+          "manufacturer": "Quectel",
+          "product": "EC200A-CNAA",
+          "serial": "ABC123",
+          "location": "主机控制器 usb1 › 端口 2",
+          "tty": [
+            "ttyUSB1"
+          ],
+          "net": [],
+          "status": "serial",
+          "interfaces": [
+            {
+              "id": "1-2:1.0",
+              "number": 0,
+              "name": "Marvell DIAG",
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyUSB1"
+              ],
+              "net": [],
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    "text": "主机控制器 usb1  · 480 Mbps\n  ! PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 2  · tty=ttyUSB1\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyUSB1\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyUSB1 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+    "text_all_ports": "主机控制器 usb1  · 480 Mbps\n  ! PCI 位置 0000:00:14.0，厂商 0x8086，设备 0x9ded，驱动 xhci_hcd\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 1  · not attached\n      端口 2  · tty=ttyUSB1\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyUSB1\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyUSB1 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+  }
+}

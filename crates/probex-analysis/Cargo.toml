@@ -1,0 +1,27 @@
+[package]
+name = "probex-analysis"
+description = "ProbeTerm analysis: purity, failure patterns, context packs, SMS PDU, observe, tracking."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+probex-domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+serde_yaml.workspace = true
+sha2.workspace = true
+hex.workspace = true
+indexmap = { version = "2", features = ["serde"] }
+pdf-extract = "0.12"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

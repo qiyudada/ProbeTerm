@@ -1,0 +1,1374 @@
+{
+  "with_descriptors": {
+    "full": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "topology",
+      "detail_note": "读不到 <ROOT>/sys/bus/usb/devices/usb10/descriptors（No such file or directory），当前仅有拓扑信息，没有原始描述符。",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "descriptors": [
+                {
+                  "type_code": 1,
+                  "type_name": "DEVICE",
+                  "offset": 0,
+                  "length": 18,
+                  "raw_hex": "12 01 00 02 FF 00 00 40 7C 2C 05 60 00 01 01 02 03 01",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "18",
+                      "hex": "0x12",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "DEVICE"
+                    },
+                    {
+                      "name": "bcdUSB",
+                      "value": "2.00",
+                      "hex": "0x0200",
+                      "size": 2,
+                      "offset": 2,
+                      "note": "BCD 2.00"
+                    },
+                    {
+                      "name": "bDeviceClass",
+                      "value": "255",
+                      "hex": "0xFF",
+                      "size": 1,
+                      "offset": 4,
+                      "note": "Vendor Specific"
+                    },
+                    {
+                      "name": "bDeviceSubClass",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 5,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDeviceProtocol",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": ""
+                    },
+                    {
+                      "name": "bMaxPacketSize0",
+                      "value": "64",
+                      "hex": "0x40",
+                      "size": 1,
+                      "offset": 7,
+                      "note": "bytes"
+                    },
+                    {
+                      "name": "idVendor",
+                      "value": "11388",
+                      "hex": "0x2C7C",
+                      "size": 2,
+                      "offset": 8,
+                      "note": "Vendor ID"
+                    },
+                    {
+                      "name": "idProduct",
+                      "value": "24581",
+                      "hex": "0x6005",
+                      "size": 2,
+                      "offset": 10,
+                      "note": "Product ID"
+                    },
+                    {
+                      "name": "bcdDevice",
+                      "value": "1.00",
+                      "hex": "0x0100",
+                      "size": 2,
+                      "offset": 12,
+                      "note": "BCD 1.00"
+                    },
+                    {
+                      "name": "iManufacturer",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 14,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "iProduct",
+                      "value": "2",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 15,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "iSerialNumber",
+                      "value": "3",
+                      "hex": "0x03",
+                      "size": 1,
+                      "offset": 16,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "bNumConfigurations",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 17,
+                      "note": ""
+                    }
+                  ]
+                },
+                {
+                  "type_code": 2,
+                  "type_name": "CONFIGURATION",
+                  "offset": 18,
+                  "length": 9,
+                  "raw_hex": "09 02 19 00 01 01 00 80 32",
+                  "fields": [
+                    {
+                      "name": "bLength",
+                      "value": "9",
+                      "hex": "0x09",
+                      "size": 1,
+                      "offset": 0,
+                      "note": ""
+                    },
+                    {
+                      "name": "bDescriptorType",
+                      "value": "2",
+                      "hex": "0x02",
+                      "size": 1,
+                      "offset": 1,
+                      "note": "CONFIGURATION"
+                    },
+                    {
+                      "name": "wTotalLength",
+                      "value": "25",
+                      "hex": "0x0019",
+                      "size": 2,
+                      "offset": 2,
+                      "note": "bytes including nested descriptors"
+                    },
+                    {
+                      "name": "bNumInterfaces",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 4,
+                      "note": ""
+                    },
+                    {
+                      "name": "bConfigurationValue",
+                      "value": "1",
+                      "hex": "0x01",
+                      "size": 1,
+                      "offset": 5,
+                      "note": ""
+                    },
+                    {
+                      "name": "iConfiguration",
+                      "value": "0",
+                      "hex": "0x00",
+                      "size": 1,
+                      "offset": 6,
+                      "note": "string descriptor index"
+                    },
+                    {
+                      "name": "bmAttributes",
+                      "value": "128",
+                      "hex": "0x80",
+                      "size": 1,
+                      "offset": 7,
+                      "note": "bus-powered, no remote wakeup"
+                    },
+                    {
+                      "name": "bMaxPower",
+                      "value": "100",
+                      "hex": "0x32",
+                      "size": 1,
+                      "offset": 8,
+                      "note": "50 x 2mA = 100mA"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "type_code": 4,
+                      "type_name": "INTERFACE",
+                      "offset": 27,
+                      "length": 9,
+                      "raw_hex": "09 04 00 00 01 FF 00 00 00",
+                      "fields": [
+                        {
+                          "name": "bLength",
+                          "value": "9",
+                          "hex": "0x09",
+                          "size": 1,
+                          "offset": 0,
+                          "note": ""
+                        },
+                        {
+                          "name": "bDescriptorType",
+                          "value": "4",
+                          "hex": "0x04",
+                          "size": 1,
+                          "offset": 1,
+                          "note": "INTERFACE"
+                        },
+                        {
+                          "name": "bInterfaceNumber",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 2,
+                          "note": ""
+                        },
+                        {
+                          "name": "bAlternateSetting",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 3,
+                          "note": ""
+                        },
+                        {
+                          "name": "bNumEndpoints",
+                          "value": "1",
+                          "hex": "0x01",
+                          "size": 1,
+                          "offset": 4,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceClass",
+                          "value": "255",
+                          "hex": "0xFF",
+                          "size": 1,
+                          "offset": 5,
+                          "note": "Vendor Specific"
+                        },
+                        {
+                          "name": "bInterfaceSubClass",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 6,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceProtocol",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 7,
+                          "note": ""
+                        },
+                        {
+                          "name": "iInterface",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 8,
+                          "note": "string descriptor index"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type_code": 5,
+                          "type_name": "ENDPOINT",
+                          "offset": 36,
+                          "length": 7,
+                          "raw_hex": "07 05 81 02 00 02 00",
+                          "fields": [
+                            {
+                              "name": "bLength",
+                              "value": "7",
+                              "hex": "0x07",
+                              "size": 1,
+                              "offset": 0,
+                              "note": ""
+                            },
+                            {
+                              "name": "bDescriptorType",
+                              "value": "5",
+                              "hex": "0x05",
+                              "size": 1,
+                              "offset": 1,
+                              "note": "ENDPOINT"
+                            },
+                            {
+                              "name": "bEndpointAddress",
+                              "value": "0x81",
+                              "hex": "0x81",
+                              "size": 1,
+                              "offset": 2,
+                              "note": "IN (device to host), endpoint 1"
+                            },
+                            {
+                              "name": "bmAttributes",
+                              "value": "0x02",
+                              "hex": "0x02",
+                              "size": 1,
+                              "offset": 3,
+                              "note": "Bulk"
+                            },
+                            {
+                              "name": "wMaxPacketSize",
+                              "value": "512",
+                              "hex": "0x0200",
+                              "size": 2,
+                              "offset": 4,
+                              "note": "512 bytes"
+                            },
+                            {
+                              "name": "bInterval",
+                              "value": "0",
+                              "hex": "0x00",
+                              "size": 1,
+                              "offset": 6,
+                              "note": "not used for this transfer type"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "descriptors": [
+                    {
+                      "type_code": 4,
+                      "type_name": "INTERFACE",
+                      "offset": 27,
+                      "length": 9,
+                      "raw_hex": "09 04 00 00 01 FF 00 00 00",
+                      "fields": [
+                        {
+                          "name": "bLength",
+                          "value": "9",
+                          "hex": "0x09",
+                          "size": 1,
+                          "offset": 0,
+                          "note": ""
+                        },
+                        {
+                          "name": "bDescriptorType",
+                          "value": "4",
+                          "hex": "0x04",
+                          "size": 1,
+                          "offset": 1,
+                          "note": "INTERFACE"
+                        },
+                        {
+                          "name": "bInterfaceNumber",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 2,
+                          "note": ""
+                        },
+                        {
+                          "name": "bAlternateSetting",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 3,
+                          "note": ""
+                        },
+                        {
+                          "name": "bNumEndpoints",
+                          "value": "1",
+                          "hex": "0x01",
+                          "size": 1,
+                          "offset": 4,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceClass",
+                          "value": "255",
+                          "hex": "0xFF",
+                          "size": 1,
+                          "offset": 5,
+                          "note": "Vendor Specific"
+                        },
+                        {
+                          "name": "bInterfaceSubClass",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 6,
+                          "note": ""
+                        },
+                        {
+                          "name": "bInterfaceProtocol",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 7,
+                          "note": ""
+                        },
+                        {
+                          "name": "iInterface",
+                          "value": "0",
+                          "hex": "0x00",
+                          "size": 1,
+                          "offset": 8,
+                          "note": "string descriptor index"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type_code": 5,
+                          "type_name": "ENDPOINT",
+                          "offset": 36,
+                          "length": 7,
+                          "raw_hex": "07 05 81 02 00 02 00",
+                          "fields": [
+                            {
+                              "name": "bLength",
+                              "value": "7",
+                              "hex": "0x07",
+                              "size": 1,
+                              "offset": 0,
+                              "note": ""
+                            },
+                            {
+                              "name": "bDescriptorType",
+                              "value": "5",
+                              "hex": "0x05",
+                              "size": 1,
+                              "offset": 1,
+                              "note": "ENDPOINT"
+                            },
+                            {
+                              "name": "bEndpointAddress",
+                              "value": "0x81",
+                              "hex": "0x81",
+                              "size": 1,
+                              "offset": 2,
+                              "note": "IN (device to host), endpoint 1"
+                            },
+                            {
+                              "name": "bmAttributes",
+                              "value": "0x02",
+                              "hex": "0x02",
+                              "size": 1,
+                              "offset": 3,
+                              "note": "Bulk"
+                            },
+                            {
+                              "name": "wMaxPacketSize",
+                              "value": "512",
+                              "hex": "0x0200",
+                              "size": 2,
+                              "offset": 4,
+                              "note": "512 bytes"
+                            },
+                            {
+                              "name": "bInterval",
+                              "value": "0",
+                              "hex": "0x00",
+                              "size": 1,
+                              "offset": 6,
+                              "note": "not used for this transfer type"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyACM0"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyACM0"
+                          ],
+                          "notes": [
+                            "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyACM0"
+                              ],
+                              "net": [
+                                "wwan0"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "usb1-port3",
+                      "kind": "port",
+                      "label": "端口 3",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "host:usb2",
+          "kind": "host",
+          "label": "主机控制器 usb2",
+          "usb_path": "usb2",
+          "bus": 2,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb2",
+              "kind": "hub",
+              "label": "根集线器 usb2",
+              "usb_path": "usb2",
+              "bus": 2
+            }
+          ]
+        },
+        {
+          "id": "host:usb10",
+          "kind": "host",
+          "label": "主机控制器 usb10",
+          "usb_path": "usb10",
+          "bus": 10,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb10",
+              "kind": "hub",
+              "label": "根集线器 usb10",
+              "usb_path": "usb10",
+              "bus": 10
+            }
+          ]
+        }
+      ],
+      "configuration_note": "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。",
+      "warnings": [
+        "1-2: 描述符文件为空。",
+        "usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。",
+        "usb2: 描述符不可读（No such file or directory）。",
+        "usb10: 描述符不可读（No such file or directory）。",
+        "usb11: 读不到 busnum，跳过该根集线器。"
+      ]
+    },
+    "payload": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "topology",
+      "detail_note": "读不到 <ROOT>/sys/bus/usb/devices/usb10/descriptors（No such file or directory），当前仅有拓扑信息，没有原始描述符。",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyACM0"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyACM0"
+                          ],
+                          "notes": [
+                            "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyACM0"
+                              ],
+                              "net": [
+                                "wwan0"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "usb1-port3",
+                      "kind": "port",
+                      "label": "端口 3",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "host:usb2",
+          "kind": "host",
+          "label": "主机控制器 usb2",
+          "usb_path": "usb2",
+          "bus": 2,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb2",
+              "kind": "hub",
+              "label": "根集线器 usb2",
+              "usb_path": "usb2",
+              "bus": 2
+            }
+          ]
+        },
+        {
+          "id": "host:usb10",
+          "kind": "host",
+          "label": "主机控制器 usb10",
+          "usb_path": "usb10",
+          "bus": 10,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb10",
+              "kind": "hub",
+              "label": "根集线器 usb10",
+              "usb_path": "usb10",
+              "bus": 10
+            }
+          ]
+        }
+      ],
+      "configuration_note": "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。",
+      "warnings": [
+        "1-2: 描述符文件为空。",
+        "usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。",
+        "usb2: 描述符不可读（No such file or directory）。",
+        "usb10: 描述符不可读（No such file or directory）。",
+        "usb11: 读不到 busnum，跳过该根集线器。"
+      ],
+      "devices": [
+        {
+          "id": "1-2",
+          "label": "EC200A-CNAA",
+          "usb_path": "1-2",
+          "bus": 1,
+          "address": 5,
+          "port_number": 2,
+          "speed": "480",
+          "vid_pid": "2c7c:6005",
+          "manufacturer": "Quectel",
+          "product": "EC200A-CNAA",
+          "serial": "ABC123",
+          "location": "主机控制器 usb1 › 端口 2",
+          "tty": [
+            "ttyACM0"
+          ],
+          "net": [
+            "wwan0"
+          ],
+          "status": "serial",
+          "interfaces": [
+            {
+              "id": "1-2:1.0",
+              "number": 0,
+              "name": "Marvell DIAG",
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyACM0"
+              ],
+              "net": [
+                "wwan0"
+              ],
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    "text": "主机控制器 usb1  · 480 Mbps\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 2  · tty=ttyACM0\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyACM0\n          ! 设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyACM0 · net=wwan0 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n主机控制器 usb2\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb2\n主机控制器 usb10\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb10\n\n读不到 <ROOT>/sys/bus/usb/devices/usb10/descriptors（No such file or directory），当前仅有拓扑信息，没有原始描述符。\n设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n枚举警告：1-2: 描述符文件为空。\n枚举警告：usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。\n枚举警告：usb2: 描述符不可读（No such file or directory）。\n枚举警告：usb10: 描述符不可读（No such file or directory）。\n枚举警告：usb11: 读不到 busnum，跳过该根集线器。",
+    "text_all_ports": "主机控制器 usb1  · 480 Mbps\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 1  · not attached\n      端口 2  · tty=ttyACM0\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyACM0\n          ! 设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyACM0 · net=wwan0 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n      端口 3\n主机控制器 usb2\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb2\n主机控制器 usb10\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb10\n\n读不到 <ROOT>/sys/bus/usb/devices/usb10/descriptors（No such file or directory），当前仅有拓扑信息，没有原始描述符。\n设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n枚举警告：1-2: 描述符文件为空。\n枚举警告：usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。\n枚举警告：usb2: 描述符不可读（No such file or directory）。\n枚举警告：usb10: 描述符不可读（No such file or directory）。\n枚举警告：usb11: 读不到 busnum，跳过该根集线器。"
+  },
+  "without_descriptors": {
+    "full": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyACM0"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyACM0"
+                          ],
+                          "notes": [
+                            "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyACM0"
+                              ],
+                              "net": [
+                                "wwan0"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "usb1-port3",
+                      "kind": "port",
+                      "label": "端口 3",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "host:usb2",
+          "kind": "host",
+          "label": "主机控制器 usb2",
+          "usb_path": "usb2",
+          "bus": 2,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb2",
+              "kind": "hub",
+              "label": "根集线器 usb2",
+              "usb_path": "usb2",
+              "bus": 2
+            }
+          ]
+        },
+        {
+          "id": "host:usb10",
+          "kind": "host",
+          "label": "主机控制器 usb10",
+          "usb_path": "usb10",
+          "bus": 10,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb10",
+              "kind": "hub",
+              "label": "根集线器 usb10",
+              "usb_path": "usb10",
+              "bus": 10
+            }
+          ]
+        }
+      ],
+      "configuration_note": "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。",
+      "warnings": [
+        "usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。",
+        "usb11: 读不到 busnum，跳过该根集线器。"
+      ]
+    },
+    "payload": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "not attached"
+                    },
+                    {
+                      "id": "usb1-port2",
+                      "kind": "port",
+                      "label": "端口 2",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 2,
+                      "state": "configured",
+                      "tty": [
+                        "ttyACM0"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 2,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyACM0"
+                          ],
+                          "notes": [
+                            "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyACM0"
+                              ],
+                              "net": [
+                                "wwan0"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "usb1-port3",
+                      "kind": "port",
+                      "label": "端口 3",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "host:usb2",
+          "kind": "host",
+          "label": "主机控制器 usb2",
+          "usb_path": "usb2",
+          "bus": 2,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb2",
+              "kind": "hub",
+              "label": "根集线器 usb2",
+              "usb_path": "usb2",
+              "bus": 2
+            }
+          ]
+        },
+        {
+          "id": "host:usb10",
+          "kind": "host",
+          "label": "主机控制器 usb10",
+          "usb_path": "usb10",
+          "bus": 10,
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb10",
+              "kind": "hub",
+              "label": "根集线器 usb10",
+              "usb_path": "usb10",
+              "bus": 10
+            }
+          ]
+        }
+      ],
+      "configuration_note": "设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。",
+      "warnings": [
+        "usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。",
+        "usb11: 读不到 busnum，跳过该根集线器。"
+      ],
+      "devices": [
+        {
+          "id": "1-2",
+          "label": "EC200A-CNAA",
+          "usb_path": "1-2",
+          "bus": 1,
+          "address": 5,
+          "port_number": 2,
+          "speed": "480",
+          "vid_pid": "2c7c:6005",
+          "manufacturer": "Quectel",
+          "product": "EC200A-CNAA",
+          "serial": "ABC123",
+          "location": "主机控制器 usb1 › 端口 2",
+          "tty": [
+            "ttyACM0"
+          ],
+          "net": [
+            "wwan0"
+          ],
+          "status": "serial",
+          "interfaces": [
+            {
+              "id": "1-2:1.0",
+              "number": 0,
+              "name": "Marvell DIAG",
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyACM0"
+              ],
+              "net": [
+                "wwan0"
+              ],
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    "text": "主机控制器 usb1  · 480 Mbps\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 2  · tty=ttyACM0\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyACM0\n          ! 设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyACM0 · net=wwan0 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n主机控制器 usb2\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb2\n主机控制器 usb10\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb10\n\n设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n枚举警告：usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。\n枚举警告：usb11: 读不到 busnum，跳过该根集线器。",
+    "text_all_ports": "主机控制器 usb1  · 480 Mbps\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 2 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 1  · not attached\n      端口 2  · tty=ttyACM0\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyACM0\n          ! 设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyACM0 · net=wwan0 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n      端口 3\n主机控制器 usb2\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb2\n主机控制器 usb10\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb10\n\n设备 1-2 报告 3 个配置，sysfs 只缓存当前生效配置的描述符，因此描述符部分仅代表该配置。\n枚举警告：usb1-port3: 端口指向的设备 1-9 在 <ROOT>/sys/bus/usb/devices 中不存在。\n枚举警告：usb11: 读不到 busnum，跳过该根集线器。"
+  }
+}

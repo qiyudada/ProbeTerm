@@ -1,0 +1,25 @@
+Connecting to host 127.0.0.1, port 45211
+[  5] local 127.0.0.1 port 59058 connected to 127.0.0.1 port 45211
+[  7] local 127.0.0.1 port 59060 connected to 127.0.0.1 port 45211
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec   868 MBytes  7.28 Gbits/sec    0   1.56 MBytes       
+[  7]   0.00-1.00   sec   869 MBytes  7.29 Gbits/sec    0   1.06 MBytes       
+[SUM]   0.00-1.00   sec  1.70 GBytes  14.6 Gbits/sec    0             
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   1.00-2.00   sec   846 MBytes  7.10 Gbits/sec    0   1.56 MBytes       
+[  7]   1.00-2.00   sec   845 MBytes  7.09 Gbits/sec    0   1.06 MBytes       
+[SUM]   1.00-2.00   sec  1.65 GBytes  14.2 Gbits/sec    0             
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   2.00-3.00   sec   890 MBytes  7.45 Gbits/sec    0   1.56 MBytes       
+[  7]   2.00-3.00   sec   891 MBytes  7.46 Gbits/sec    0   1.06 MBytes       
+[SUM]   2.00-3.00   sec  1.74 GBytes  14.9 Gbits/sec    0             
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-3.00   sec  2.54 GBytes  7.28 Gbits/sec    0             sender
+[  5]   0.00-3.04   sec  2.54 GBytes  7.17 Gbits/sec                  receiver
+[  7]   0.00-3.00   sec  2.54 GBytes  7.28 Gbits/sec    0             sender
+[  7]   0.00-3.04   sec  2.54 GBytes  7.17 Gbits/sec                  receiver
+[SUM]   0.00-3.00   sec  5.09 GBytes  14.6 Gbits/sec    0             sender
+[SUM]   0.00-3.04   sec  5.07 GBytes  14.3 Gbits/sec                  receiver
+
+iperf Done.

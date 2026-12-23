@@ -1,0 +1,28 @@
+[package]
+name = "probex-storage"
+description = "ProbeTerm storage: workspace paths, profile, recent sessions, config bundles, captures."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+probex-domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+base64.workspace = true
+rand.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+dirs.workspace = true
+flate2.workspace = true
+url = "2"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

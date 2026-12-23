@@ -1,0 +1,703 @@
+{
+ "scan": {
+  "sessionId": "s1",
+  "scannedLines": 40,
+  "events": [
+   {
+    "patternId": "kernel_panic",
+    "name": "Kernel Panic",
+    "severity": "Critical",
+    "lineNumber": 2,
+    "line": "[10.123] Kernel panic - not syncing",
+    "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+   },
+   {
+    "patternId": "reboot_loop",
+    "name": "Reboot Loop",
+    "severity": "High",
+    "lineNumber": 3,
+    "line": "watchdog: rebooting now",
+    "hint": "检查供电、看门狗、启动阶段重复位置，并截取连续两次重启日志。"
+   },
+   {
+    "patternId": "registration_fail",
+    "name": "Network Registration Failure",
+    "severity": "Medium",
+    "lineNumber": 4,
+    "line": "+CREG: 0,2",
+    "hint": "检查 SIM、天线、信号强度、运营商和 APN 配置。"
+   },
+   {
+    "patternId": "registration_fail",
+    "name": "Network Registration Failure",
+    "severity": "Medium",
+    "lineNumber": 5,
+    "line": "+CGREG: 1, 3",
+    "hint": "检查 SIM、天线、信号强度、运营商和 APN 配置。"
+   },
+   {
+    "patternId": "at_timeout",
+    "name": "AT Timeout",
+    "severity": "Medium",
+    "lineNumber": 6,
+    "line": "AT+CSQ timeout",
+    "hint": "确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。"
+   },
+   {
+    "patternId": "ftp_permission_denied",
+    "name": "FTP Permission Denied",
+    "severity": "Medium",
+    "lineNumber": 7,
+    "line": "retry 550 times",
+    "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。"
+   },
+   {
+    "patternId": "ftp_permission_denied",
+    "name": "FTP Permission Denied",
+    "severity": "Medium",
+    "lineNumber": 8,
+    "line": "550 Permission denied",
+    "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。"
+   },
+   {
+    "patternId": "telnet_login_failed",
+    "name": "Telnet Login Failed",
+    "severity": "High",
+    "lineNumber": 9,
+    "line": "sftp login incorrect",
+    "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。"
+   },
+   {
+    "patternId": "ftp_permission_denied",
+    "name": "FTP Permission Denied",
+    "severity": "Medium",
+    "lineNumber": 9,
+    "line": "sftp login incorrect",
+    "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。"
+   },
+   {
+    "patternId": "rdp_connection_failed",
+    "name": "RDP Connection Failed",
+    "severity": "High",
+    "lineNumber": 10,
+    "line": "credssp required",
+    "hint": "确认 RDP 端口连通性、NLA/CredSSP 配置、账号权限以及本地客户端是否已安装。"
+   },
+   {
+    "patternId": "rdp_connection_failed",
+    "name": "RDP Connection Failed",
+    "severity": "High",
+    "lineNumber": 12,
+    "line": "rdp connect failed",
+    "hint": "确认 RDP 端口连通性、NLA/CredSSP 配置、账号权限以及本地客户端是否已安装。"
+   },
+   {
+    "patternId": "ssh_auth_failed",
+    "name": "SSH Authentication Failed",
+    "severity": "High",
+    "lineNumber": 13,
+    "line": "ssh: Permission denied (publickey).",
+    "hint": "确认 SSH 用户名、密码/私钥、目标主机开放端口，以及主机指纹策略。"
+   },
+   {
+    "patternId": "telnet_login_failed",
+    "name": "Telnet Login Failed",
+    "severity": "High",
+    "lineNumber": 14,
+    "line": "telnet session timeout",
+    "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。"
+   },
+   {
+    "patternId": "out_of_memory",
+    "name": "Out Of Memory",
+    "severity": "High",
+    "lineNumber": 15,
+    "line": "out of memory: kill process",
+    "hint": "记录内存水位、进程列表和触发操作，必要时扩大问题时间窗。"
+   },
+   {
+    "patternId": "out_of_memory",
+    "name": "Out Of Memory",
+    "severity": "High",
+    "lineNumber": 16,
+    "line": "oom-killer invoked",
+    "hint": "记录内存水位、进程列表和触发操作，必要时扩大问题时间窗。"
+   },
+   {
+    "patternId": "modem_crash",
+    "name": "MODEM Crash",
+    "severity": "Critical",
+    "lineNumber": 17,
+    "line": "modem crash detected",
+    "hint": "保留 crash 前后日志，确认 SIM/网络状态和最近 AT/API 操作。"
+   },
+   {
+    "patternId": "modem_crash",
+    "name": "MODEM Crash",
+    "severity": "Critical",
+    "lineNumber": 18,
+    "line": "subsys modem restart",
+    "hint": "保留 crash 前后日志，确认 SIM/网络状态和最近 AT/API 操作。"
+   },
+   {
+    "patternId": "at_timeout",
+    "name": "AT Timeout",
+    "severity": "Medium",
+    "lineNumber": 19,
+    "line": "no response from module",
+    "hint": "确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。"
+   },
+   {
+    "patternId": "telnet_login_failed",
+    "name": "Telnet Login Failed",
+    "severity": "High",
+    "lineNumber": 20,
+    "line": "Login incorrect",
+    "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。"
+   }
+  ]
+ },
+ "scanContext": {
+  "sessionId": "",
+  "scannedLines": 3,
+  "events": [
+   {
+    "patternId": "reboot_loop",
+    "name": "Reboot Loop",
+    "severity": "High",
+    "lineNumber": 2,
+    "line": "watchdog",
+    "hint": "检查供电、看门狗、启动阶段重复位置，并截取连续两次重启日志。"
+   }
+  ]
+ },
+ "scanEmpty": {
+  "sessionId": "",
+  "scannedLines": 1,
+  "events": []
+ },
+ "problems": [
+  [],
+  [
+   {
+    "patternId": "kernel_panic",
+    "name": "Kernel Panic",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。",
+    "line": "[10.123] Kernel panic - not syncing"
+   }
+  ],
+  [
+   {
+    "patternId": "reboot_loop",
+    "name": "Reboot Loop",
+    "severity": "High",
+    "kind": "error",
+    "hint": "检查供电、看门狗、启动阶段重复位置，并截取连续两次重启日志。",
+    "line": "watchdog: rebooting now"
+   }
+  ],
+  [
+   {
+    "patternId": "registration_fail",
+    "name": "Network Registration Failure",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "检查 SIM、天线、信号强度、运营商和 APN 配置。",
+    "line": "+CREG: 0,2"
+   }
+  ],
+  [
+   {
+    "patternId": "registration_fail",
+    "name": "Network Registration Failure",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "检查 SIM、天线、信号强度、运营商和 APN 配置。",
+    "line": "+CGREG: 1, 3"
+   }
+  ],
+  [
+   {
+    "patternId": "at_timeout",
+    "name": "AT Timeout",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。",
+    "line": "AT+CSQ timeout"
+   }
+  ],
+  [
+   {
+    "patternId": "ftp_permission_denied",
+    "name": "FTP Permission Denied",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。",
+    "line": "retry 550 times"
+   }
+  ],
+  [
+   {
+    "patternId": "ftp_permission_denied",
+    "name": "FTP Permission Denied",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。",
+    "line": "550 Permission denied"
+   }
+  ],
+  [
+   {
+    "patternId": "telnet_login_failed",
+    "name": "Telnet Login Failed",
+    "severity": "High",
+    "kind": "error",
+    "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。",
+    "line": "sftp login incorrect"
+   },
+   {
+    "patternId": "ftp_permission_denied",
+    "name": "FTP Permission Denied",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。",
+    "line": "sftp login incorrect"
+   }
+  ],
+  [
+   {
+    "patternId": "rdp_connection_failed",
+    "name": "RDP Connection Failed",
+    "severity": "High",
+    "kind": "error",
+    "hint": "确认 RDP 端口连通性、NLA/CredSSP 配置、账号权限以及本地客户端是否已安装。",
+    "line": "credssp required"
+   }
+  ],
+  [],
+  [
+   {
+    "patternId": "rdp_connection_failed",
+    "name": "RDP Connection Failed",
+    "severity": "High",
+    "kind": "error",
+    "hint": "确认 RDP 端口连通性、NLA/CredSSP 配置、账号权限以及本地客户端是否已安装。",
+    "line": "rdp connect failed"
+   }
+  ],
+  [
+   {
+    "patternId": "ssh_auth_failed",
+    "name": "SSH Authentication Failed",
+    "severity": "High",
+    "kind": "error",
+    "hint": "确认 SSH 用户名、密码/私钥、目标主机开放端口，以及主机指纹策略。",
+    "line": "ssh: Permission denied (publickey)."
+   }
+  ],
+  [
+   {
+    "patternId": "telnet_login_failed",
+    "name": "Telnet Login Failed",
+    "severity": "High",
+    "kind": "error",
+    "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。",
+    "line": "telnet session timeout"
+   }
+  ],
+  [
+   {
+    "patternId": "out_of_memory",
+    "name": "Out Of Memory",
+    "severity": "High",
+    "kind": "error",
+    "hint": "记录内存水位、进程列表和触发操作，必要时扩大问题时间窗。",
+    "line": "out of memory: kill process"
+   }
+  ],
+  [
+   {
+    "patternId": "out_of_memory",
+    "name": "Out Of Memory",
+    "severity": "High",
+    "kind": "error",
+    "hint": "记录内存水位、进程列表和触发操作，必要时扩大问题时间窗。",
+    "line": "oom-killer invoked"
+   }
+  ],
+  [
+   {
+    "patternId": "modem_crash",
+    "name": "MODEM Crash",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "保留 crash 前后日志，确认 SIM/网络状态和最近 AT/API 操作。",
+    "line": "modem crash detected"
+   }
+  ],
+  [
+   {
+    "patternId": "modem_crash",
+    "name": "MODEM Crash",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "保留 crash 前后日志，确认 SIM/网络状态和最近 AT/API 操作。",
+    "line": "subsys modem restart"
+   }
+  ],
+  [
+   {
+    "patternId": "at_timeout",
+    "name": "AT Timeout",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。",
+    "line": "no response from module"
+   }
+  ],
+  [
+   {
+    "patternId": "telnet_login_failed",
+    "name": "Telnet Login Failed",
+    "severity": "High",
+    "kind": "error",
+    "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。",
+    "line": "Login incorrect"
+   }
+  ],
+  [],
+  [
+   {
+    "patternId": "level_fatal",
+    "name": "Fatal",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "",
+    "line": "FATAL error here"
+   }
+  ],
+  [
+   {
+    "patternId": "level_fatal",
+    "name": "Fatal",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "",
+    "line": "Segmentation fault"
+   }
+  ],
+  [
+   {
+    "patternId": "level_warning",
+    "name": "Warning",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "",
+    "line": "warning: deprecated api"
+   }
+  ],
+  [
+   {
+    "patternId": "level_timeout",
+    "name": "Timeout",
+    "severity": "Medium",
+    "kind": "warning",
+    "hint": "",
+    "line": "connection timed out"
+   }
+  ],
+  [
+   {
+    "patternId": "level_fatal",
+    "name": "Fatal",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "",
+    "line": "BUG: soft lockup"
+   }
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   {
+    "patternId": "level_error",
+    "name": "Error",
+    "severity": "High",
+    "kind": "error",
+    "hint": "",
+    "line": "errors-galore"
+   }
+  ],
+  [
+   {
+    "patternId": "level_fatal",
+    "name": "Fatal",
+    "severity": "Critical",
+    "kind": "error",
+    "hint": "",
+    "line": "unable to handle kernel paging request"
+   }
+  ]
+ ],
+ "markers": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   {
+    "patternId": "spl",
+    "name": "U-Boot SPL",
+    "phase": "spl",
+    "line": "U-Boot SPL 2020.01"
+   }
+  ],
+  [
+   {
+    "patternId": "uboot_banner",
+    "name": "U-Boot banner",
+    "phase": "uboot",
+    "line": "U-Boot 2020.01 (Jan 01 2020)"
+   }
+  ],
+  [
+   {
+    "patternId": "uboot_dram",
+    "name": "DRAM initialised",
+    "phase": "uboot",
+    "line": "DRAM:  512 MiB"
+   }
+  ],
+  [
+   {
+    "patternId": "uboot_autoboot",
+    "name": "Autoboot prompt",
+    "phase": "uboot",
+    "line": "Hit any key to stop autoboot:  0"
+   }
+  ],
+  [
+   {
+    "patternId": "uboot_kernel_image",
+    "name": "Kernel image loaded",
+    "phase": "uboot",
+    "line": "## Booting kernel from Legacy Image"
+   }
+  ],
+  [
+   {
+    "patternId": "kernel_handoff",
+    "name": "Kernel handoff",
+    "phase": "kernel",
+    "line": "Starting kernel ..."
+   }
+  ],
+  [
+   {
+    "patternId": "kernel_version",
+    "name": "Linux version",
+    "phase": "kernel",
+    "line": "Linux version 5.10.0"
+   }
+  ],
+  [
+   {
+    "patternId": "kernel_memory",
+    "name": "Memory layout",
+    "phase": "kernel",
+    "line": "Memory: 123456K/262144K available"
+   }
+  ],
+  [
+   {
+    "patternId": "userspace_init",
+    "name": "init started",
+    "phase": "userspace",
+    "line": "Run /sbin/init as init process"
+   }
+  ],
+  [
+   {
+    "patternId": "userspace_login",
+    "name": "Login prompt",
+    "phase": "userspace",
+    "line": "mdm9607 login: "
+   }
+  ],
+  [],
+  [],
+  []
+ ],
+ "live": {
+  "chunks": [
+   "watchdog reset\n",
+   "filler line 0 with some padding text\nfiller line 1 with some padding text\nfiller line 2 with some padding text\nfiller line 3 with some padding text\nfiller line 4 with some padding text\nfiller line 5 with some padding text\nfiller line 6 with some padding text\nfiller line 7 with some padding text\nfiller line 8 with some padding text\nfiller line 9 with some padding text\nfiller line 10 with some padding text\nfiller line 11 with some padding text\nfiller line 12 with some padding text\nfiller line 13 with some padding text\nfiller line 14 with some padding text\nfiller line 15 with some padding text\nfiller line 16 with some padding text\nfiller line 17 with some padding text\nfiller line 18 with some padding text\nfiller line 19 with some padding text\nfiller line 20 with some padding text\nfiller line 21 with some padding text\nfiller line 22 with some padding text\nfiller line 23 with some padding text\nfiller line 24 with some padding text\nfiller line 25 with some padding text\nfiller line 26 with some padding text\nfiller line 27 with some padding text\nfiller line 28 with some padding text\nfiller line 29 with some padding text\nfiller line 30 with some padding text\nfiller line 31 with some padding text\nfiller line 32 with some padding text\nfiller line 33 with some padding text\nfiller line 34 with some padding text\nfiller line 35 with some padding text\nfiller line 36 with some padding text\nfiller line 37 with some padding text\nfiller line 38 with some padding text\nfiller line 39 with some padding text\nfiller line 40 with some padding text\nfiller line 41 with some padding text\nfiller line 42 with some padding text\nfiller line 43 with some padding text\nfiller line 44 with some padding text\nfiller line 45 with some padding text\nfiller line 46 with some padding text\nfiller line 47 with some padding text\nfiller line 48 with some padding text\nfiller line 49 with some padding text\nfiller line 50 with some padding text\nfiller line 51 with some padding text\nfiller line 52 with some padding text\nfiller line 53 with some padding text\nfiller line 54 with some padding text\nfiller line 55 with some padding text\nfiller line 56 with some padding text\nfiller line 57 with some padding text\nfiller line 58 with some padding text\nfiller line 59 with some padding text\n",
+   "boot ok\r\n[10.123] Kernel panic - not syncing\r\nwatchdog: rebooting now\r\n+CREG: 0,2\r\n+CGREG: 1, 3\r\nAT+CSQ timeout\r\nretry 550 times\r\n550 Permission denied\r\nsftp login incorrect\r\ncredssp required\r\npassword required\r\nrdp connect failed\r\nssh: Permission denied (publickey).\r\ntelnet session timeout\r\nout of memory: kill process\r\noom-killer invoked\r\nmodem crash detected\r\nsubsys modem restart\r\nno response from module\r\nLogin incorrect\r\nx550y\r\nFATAL error here\r\nSegmentation fault\r\nwarning: deprecated api\r\nconnection timed out\r\nBUG: soft lockup\r\nU-Boot SPL 2020.01\r\nU-Boot 2020.01 (Jan 01 2020)\r\nDRAM:  512 MiB\r\nHit any key to stop autoboot:  0\r\n## Booting kernel from Legacy Image\r\nStarting kernel ...\r\nLinux version 5.10.0\r\nMemory: 123456K/262144K available\r\nRun /sbin/init as init process\r\nmdm9607 login: \r\n\r\nerrors-galore\r\nunable to handle kernel paging request\n",
+   "filler line 0 with some padding text\nfiller line 1 with some padding text\nfiller line 2 with some padding text\nfiller line 3 with some padding text\nfiller line 4 with some padding text\nfiller line 5 with some padding text\nfiller line 6 with some padding text\nfiller line 7 with some padding text\nfiller line 8 with some padding text\nfiller line 9 with some padding text\nfiller line 10 with some padding text\nfiller line 11 with some padding text\nfiller line 12 with some padding text\nfiller line 13 with some padding text\nfiller line 14 with some padding text\nfiller line 15 with some padding text\nfiller line 16 with some padding text\nfiller line 17 with some padding text\nfiller line 18 with some padding text\nfiller line 19 with some padding text\nfiller line 20 with some padding text\nfiller line 21 with some padding text\nfiller line 22 with some padding text\nfiller line 23 with some padding text\nfiller line 24 with some padding text\nfiller line 25 with some padding text\nfiller line 26 with some padding text\nfiller line 27 with some padding text\nfiller line 28 with some padding text\nfiller line 29 with some padding text\nfiller line 30 with some padding text\nfiller line 31 with some padding text\nfiller line 32 with some padding text\nfiller line 33 with some padding text\nfiller line 34 with some padding text\nfiller line 35 with some padding text\nfiller line 36 with some padding text\nfiller line 37 with some padding text\nfiller line 38 with some padding text\nfiller line 39 with some padding text\nfiller line 40 with some padding text\nfiller line 41 with some padding text\nfiller line 42 with some padding text\nfiller line 43 with some padding text\nfiller line 44 with some padding text\nfiller line 45 with some padding text\nfiller line 46 with some padding text\nfiller line 47 with some padding text\nfiller line 48 with some padding text\nfiller line 49 with some padding text\nfiller line 50 with some padding text\nfiller line 51 with some padding text\nfiller line 52 with some padding text\nfiller line 53 with some padding text\nfiller line 54 with some padding text\nfiller line 55 with some padding text\nfiller line 56 with some padding text\nfiller line 57 with some padding text\nfiller line 58 with some padding text\nfiller line 59 with some padding text\nKernel panic again\nwatchdog again\nout of memory\n",
+   "short\n"
+  ],
+  "perChunk": [
+   [],
+   [
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "reboot_loop",
+      "name": "Reboot Loop",
+      "severity": "High",
+      "lineNumber": 1,
+      "line": "watchdog reset",
+      "hint": "检查供电、看门狗、启动阶段重复位置，并截取连续两次重启日志。"
+     }
+    }
+   ],
+   [],
+   [
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "kernel_panic",
+      "name": "Kernel Panic",
+      "severity": "Critical",
+      "lineNumber": 2,
+      "line": "[10.123] Kernel panic - not syncing",
+      "hint": "保留 panic 前后日志、确认复现步骤，并提交完整串口日志。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "registration_fail",
+      "name": "Network Registration Failure",
+      "severity": "Medium",
+      "lineNumber": 4,
+      "line": "+CREG: 0,2",
+      "hint": "检查 SIM、天线、信号强度、运营商和 APN 配置。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "at_timeout",
+      "name": "AT Timeout",
+      "severity": "Medium",
+      "lineNumber": 6,
+      "line": "AT+CSQ timeout",
+      "hint": "确认命令发送换行、端口是否正确、模块是否忙或处于异常状态。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "ftp_permission_denied",
+      "name": "FTP Permission Denied",
+      "severity": "Medium",
+      "lineNumber": 7,
+      "line": "retry 550 times",
+      "hint": "确认 FTP/SFTP 账号目录权限、目标路径是否存在，以及服务端是否允许对应操作。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "telnet_login_failed",
+      "name": "Telnet Login Failed",
+      "severity": "High",
+      "lineNumber": 9,
+      "line": "sftp login incorrect",
+      "hint": "确认 Telnet 账号密码、提示符配置以及服务端是否启用 Telnet 登录。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "rdp_connection_failed",
+      "name": "RDP Connection Failed",
+      "severity": "High",
+      "lineNumber": 10,
+      "line": "credssp required",
+      "hint": "确认 RDP 端口连通性、NLA/CredSSP 配置、账号权限以及本地客户端是否已安装。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "ssh_auth_failed",
+      "name": "SSH Authentication Failed",
+      "severity": "High",
+      "lineNumber": 13,
+      "line": "ssh: Permission denied (publickey).",
+      "hint": "确认 SSH 用户名、密码/私钥、目标主机开放端口，以及主机指纹策略。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "out_of_memory",
+      "name": "Out Of Memory",
+      "severity": "High",
+      "lineNumber": 15,
+      "line": "out of memory: kill process",
+      "hint": "记录内存水位、进程列表和触发操作，必要时扩大问题时间窗。"
+     }
+    },
+    {
+     "type": "failure.detected",
+     "sessionId": "sess-1",
+     "pattern": {
+      "patternId": "modem_crash",
+      "name": "MODEM Crash",
+      "severity": "Critical",
+      "lineNumber": 17,
+      "line": "modem crash detected",
+      "hint": "保留 crash 前后日志，确认 SIM/网络状态和最近 AT/API 操作。"
+     }
+    }
+   ],
+   []
+  ],
+  "pending": "short\n"
+ }
+}

@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/probex-domain",
+  "crates/probex-device",
+  "crates/probex-storage",
+  "crates/probex-analysis",
+  "crates/probex-iperf",
+  "crates/probex-runtime",
+  "crates/probex-api",
+  "crates/probex-mcp",
+  "crates/probex-cli",
+  "app/desktop-tauri/src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+probex-domain = { path = "crates/probex-domain" }
+probex-device = { path = "crates/probex-device" }
+probex-storage = { path = "crates/probex-storage" }
+probex-analysis = { path = "crates/probex-analysis" }
+probex-iperf = { path = "crates/probex-iperf" }
+probex-runtime = { path = "crates/probex-runtime" }
+probex-api = { path = "crates/probex-api" }
+probex-mcp = { path = "crates/probex-mcp" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+regex = "1"
+once_cell = "1"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+toml = "0.8"
+serde_yaml = "0.9"
+tempfile = "3"
+dirs = "5"
+flate2 = "1"
+
+[workspace.lints.clippy]
+# ProbeXError carries structured details by design and crosses every boundary.
+result_large_err = "allow"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3

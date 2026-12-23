@@ -1,0 +1,11 @@
+# Shipped with the tool. Read-only: edit .probeX/tools/sz.toml to override.
+#
+# ZMODEM is the only transfer protocol here that is not implemented in-process:
+# XMODEM and YMODEM are handled in serial_transfer.py, ZMODEM delegates to lrzsz.
+name = "sz"
+description = "ZMODEM sender from lrzsz, the only transfer protocol not implemented in-process"
+provides = ["zmodem.send"]
+feature = "transfer-file --protocol zmodem"
+command = "sz"
+platforms = []
+install_hint = "Debian/Ubuntu: sudo apt install lrzsz. macOS: brew install lrzsz"

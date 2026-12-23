@@ -1,0 +1,652 @@
+{
+  "tree": {
+    "full": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 1 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "configured",
+                      "tty": [
+                        "ttyUSB1",
+                        "ttyUSB2",
+                        "ttyUSB3"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 1,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyUSB1",
+                            "ttyUSB2",
+                            "ttyUSB3"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB1"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "1-2:1.1",
+                              "kind": "interface",
+                              "label": "接口 1",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 1,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB2"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "unknown",
+                                  "label": "厂商自定义串口（功能未知）",
+                                  "confidence": "low",
+                                  "basis": [
+                                    "接口号 1",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ],
+                                  "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "1-2:1.3",
+                              "kind": "interface",
+                              "label": "接口 3（Quectel AT Port）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 3,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Quectel AT Port",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB3"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "at",
+                                  "label": "AT 命令口",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 3",
+                                    "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "payload": {
+      "platform": "linux",
+      "source": "sysfs",
+      "detail_level": "full",
+      "detail_note": "",
+      "hosts": [
+        {
+          "id": "host:usb1",
+          "kind": "host",
+          "label": "主机控制器 usb1",
+          "usb_path": "usb1",
+          "bus": 1,
+          "speed": "480",
+          "notes": [
+            "未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。"
+          ],
+          "children": [
+            {
+              "id": "usb1",
+              "kind": "hub",
+              "label": "根集线器 usb1",
+              "usb_path": "usb1",
+              "bus": 1,
+              "address": 1,
+              "speed": "480",
+              "vid": 7531,
+              "pid": 1,
+              "vid_pid": "1d6b:0001",
+              "class_triple": "09/00/01",
+              "product": "xHCI Host Controller",
+              "notes": [
+                "端口数 1 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。"
+              ],
+              "children": [
+                {
+                  "id": "1-0:1.0",
+                  "kind": "interface",
+                  "label": "接口 0",
+                  "usb_path": "usb1",
+                  "bus": 1,
+                  "interface_number": 0,
+                  "vid": 7531,
+                  "pid": 1,
+                  "vid_pid": "1d6b:0001",
+                  "class_triple": "09/00/01",
+                  "driver": "hub",
+                  "roles": [
+                    {
+                      "kind": "hub",
+                      "label": "集线器",
+                      "confidence": "high",
+                      "basis": [
+                        "接口号 0",
+                        "接口类别 09/00/01（USB 集线器）",
+                        "驱动 hub"
+                      ]
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "usb1-port1",
+                      "kind": "port",
+                      "label": "端口 1",
+                      "usb_path": "usb1",
+                      "bus": 1,
+                      "port_number": 1,
+                      "state": "configured",
+                      "tty": [
+                        "ttyUSB1",
+                        "ttyUSB2",
+                        "ttyUSB3"
+                      ],
+                      "children": [
+                        {
+                          "id": "1-2",
+                          "kind": "device",
+                          "label": "EC200A-CNAA",
+                          "usb_path": "1-2",
+                          "bus": 1,
+                          "address": 5,
+                          "port_number": 1,
+                          "speed": "480",
+                          "vid": 11388,
+                          "pid": 24581,
+                          "vid_pid": "2c7c:6005",
+                          "class_triple": "FF/00/00",
+                          "manufacturer": "Quectel",
+                          "product": "EC200A-CNAA",
+                          "serial": "ABC123",
+                          "tty": [
+                            "ttyUSB1",
+                            "ttyUSB2",
+                            "ttyUSB3"
+                          ],
+                          "children": [
+                            {
+                              "id": "1-2:1.0",
+                              "kind": "interface",
+                              "label": "接口 0（Marvell DIAG）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 0,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Marvell DIAG",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB1"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "diag",
+                                  "label": "诊断口（DM）",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 0",
+                                    "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "1-2:1.1",
+                              "kind": "interface",
+                              "label": "接口 1",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 1,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB2"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "unknown",
+                                  "label": "厂商自定义串口（功能未知）",
+                                  "confidence": "low",
+                                  "basis": [
+                                    "接口号 1",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ],
+                                  "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "1-2:1.3",
+                              "kind": "interface",
+                              "label": "接口 3（Quectel AT Port）",
+                              "usb_path": "1-2",
+                              "bus": 1,
+                              "interface_number": 3,
+                              "vid": 11388,
+                              "pid": 24581,
+                              "vid_pid": "2c7c:6005",
+                              "class_triple": "FF/00/00",
+                              "product": "Quectel AT Port",
+                              "driver": "option",
+                              "tty": [
+                                "ttyUSB3"
+                              ],
+                              "roles": [
+                                {
+                                  "kind": "at",
+                                  "label": "AT 命令口",
+                                  "confidence": "high",
+                                  "basis": [
+                                    "接口号 3",
+                                    "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+                                    "接口类别 FF/00/00（厂商自定义，未声明功能）",
+                                    "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "devices": [
+        {
+          "id": "1-2",
+          "label": "EC200A-CNAA",
+          "usb_path": "1-2",
+          "bus": 1,
+          "address": 5,
+          "port_number": 1,
+          "speed": "480",
+          "vid_pid": "2c7c:6005",
+          "manufacturer": "Quectel",
+          "product": "EC200A-CNAA",
+          "serial": "ABC123",
+          "location": "主机控制器 usb1 › 端口 1",
+          "tty": [
+            "ttyUSB1",
+            "ttyUSB2",
+            "ttyUSB3"
+          ],
+          "net": [],
+          "status": "serial",
+          "interfaces": [
+            {
+              "id": "1-2:1.0",
+              "number": 0,
+              "name": "Marvell DIAG",
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyUSB1"
+              ],
+              "net": [],
+              "role": "diag",
+              "role_label": "诊断口（DM）",
+              "role_confidence": "high"
+            },
+            {
+              "id": "1-2:1.1",
+              "number": 1,
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyUSB2"
+              ],
+              "net": [],
+              "role": "unknown",
+              "role_label": "厂商自定义串口（功能未知）",
+              "role_confidence": "low"
+            },
+            {
+              "id": "1-2:1.3",
+              "number": 3,
+              "name": "Quectel AT Port",
+              "class_triple": "FF/00/00",
+              "driver": "option",
+              "tty": [
+                "ttyUSB3"
+              ],
+              "net": [],
+              "role": "at",
+              "role_label": "AT 命令口",
+              "role_confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    "text": "主机控制器 usb1  · 480 Mbps\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 1 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 1  · tty=ttyUSB1,ttyUSB2,ttyUSB3\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyUSB1,ttyUSB2,ttyUSB3\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyUSB1 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n          接口 1  · FF/00/00 · driver=option · tty=ttyUSB2 · [厂商自定义串口（功能未知）·低]\n            依据: 接口号 1; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n            ! 没有任何一方声明该接口的功能；以上为全部已观测到的证据。\n          接口 3（Quectel AT Port）  · FF/00/00 · driver=option · tty=ttyUSB3 · [AT 命令口·高]\n            依据: 接口号 3; iInterface=\"Quectel AT Port\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+    "text_all_ports": "主机控制器 usb1  · 480 Mbps\n  ! 未能找到该主机控制器对应的 PCI 设备，主机控制器信息不完整。\n  根集线器 usb1  · 1d6b:0001 · 09/00/01 · 480 Mbps\n    ! 端口数 1 取自 sysfs maxchild 属性；hub 类描述符（0x29）不在 sysfs 缓存的描述符字节流里。\n    接口 0  · 09/00/01 · driver=hub · [集线器·高]\n      依据: 接口号 0; 接口类别 09/00/01（USB 集线器）; 驱动 hub\n      端口 1  · tty=ttyUSB1,ttyUSB2,ttyUSB3\n        EC200A-CNAA  · 2c7c:6005 · FF/00/00 · 480 Mbps · tty=ttyUSB1,ttyUSB2,ttyUSB3\n          接口 0（Marvell DIAG）  · FF/00/00 · driver=option · tty=ttyUSB1 · [诊断口（DM）·高]\n            依据: 接口号 0; iInterface=\"Marvell DIAG\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n          接口 1  · FF/00/00 · driver=option · tty=ttyUSB2 · [厂商自定义串口（功能未知）·低]\n            依据: 接口号 1; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）\n            ! 没有任何一方声明该接口的功能；以上为全部已观测到的证据。\n          接口 3（Quectel AT Port）  · FF/00/00 · driver=option · tty=ttyUSB3 · [AT 命令口·高]\n            依据: 接口号 3; iInterface=\"Quectel AT Port\"（设备自述的接口功能）; 接口类别 FF/00/00（厂商自定义，未声明功能）; 驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+  },
+  "port_usb_info": {
+    "ttyUSB1": {
+      "node_id": "1-2:1.0",
+      "kind": "interface",
+      "label": "接口 0（Marvell DIAG）",
+      "usb_path": "1-2",
+      "bus": 1,
+      "address": 5,
+      "port_number": 1,
+      "interface_number": 0,
+      "vid": 11388,
+      "pid": 24581,
+      "vid_pid": "2c7c:6005",
+      "manufacturer": "Quectel",
+      "product": "EC200A-CNAA",
+      "serial": "ABC123",
+      "driver": "option",
+      "detail_level": "full",
+      "device_node_id": "1-2",
+      "role": "diag",
+      "role_label": "诊断口（DM）",
+      "role_confidence": "high",
+      "role_basis": [
+        "接口号 0",
+        "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+        "接口类别 FF/00/00（厂商自定义，未声明功能）",
+        "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+      ],
+      "sibling_ports": [
+        {
+          "device": "ttyUSB2",
+          "interface_number": "1",
+          "role": "unknown",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low"
+        },
+        {
+          "device": "ttyUSB3",
+          "interface_number": "3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high"
+        }
+      ]
+    },
+    "/dev/ttyUSB2": {
+      "node_id": "1-2:1.1",
+      "kind": "interface",
+      "label": "接口 1",
+      "usb_path": "1-2",
+      "bus": 1,
+      "address": 5,
+      "port_number": 1,
+      "interface_number": 1,
+      "vid": 11388,
+      "pid": 24581,
+      "vid_pid": "2c7c:6005",
+      "manufacturer": "Quectel",
+      "product": "EC200A-CNAA",
+      "serial": "ABC123",
+      "driver": "option",
+      "detail_level": "full",
+      "device_node_id": "1-2",
+      "role": "unknown",
+      "role_label": "厂商自定义串口（功能未知）",
+      "role_confidence": "low",
+      "role_basis": [
+        "接口号 1",
+        "接口类别 FF/00/00（厂商自定义，未声明功能）",
+        "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+      ],
+      "sibling_ports": [
+        {
+          "device": "ttyUSB1",
+          "interface_number": "0",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high"
+        },
+        {
+          "device": "ttyUSB3",
+          "interface_number": "3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high"
+        }
+      ]
+    },
+    "ttyUSB3": {
+      "node_id": "1-2:1.3",
+      "kind": "interface",
+      "label": "接口 3（Quectel AT Port）",
+      "usb_path": "1-2",
+      "bus": 1,
+      "address": 5,
+      "port_number": 1,
+      "interface_number": 3,
+      "vid": 11388,
+      "pid": 24581,
+      "vid_pid": "2c7c:6005",
+      "manufacturer": "Quectel",
+      "product": "EC200A-CNAA",
+      "serial": "ABC123",
+      "driver": "option",
+      "detail_level": "full",
+      "device_node_id": "1-2",
+      "role": "at",
+      "role_label": "AT 命令口",
+      "role_confidence": "high",
+      "role_basis": [
+        "接口号 3",
+        "iInterface=\"Quectel AT Port\"（设备自述的接口功能）",
+        "接口类别 FF/00/00（厂商自定义，未声明功能）",
+        "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+      ],
+      "sibling_ports": [
+        {
+          "device": "ttyUSB1",
+          "interface_number": "0",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high"
+        },
+        {
+          "device": "ttyUSB2",
+          "interface_number": "1",
+          "role": "unknown",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low"
+        }
+      ]
+    },
+    "ttyACM7": {
+      "node_id": "1-2:1.0",
+      "kind": "interface",
+      "label": "接口 0（Marvell DIAG）",
+      "usb_path": "1-2",
+      "bus": 1,
+      "address": 5,
+      "port_number": 1,
+      "interface_number": 0,
+      "vid": 11388,
+      "pid": 24581,
+      "vid_pid": "2c7c:6005",
+      "manufacturer": "Quectel",
+      "product": "EC200A-CNAA",
+      "serial": "ABC123",
+      "driver": "option",
+      "detail_level": "full",
+      "device_node_id": "1-2",
+      "role": "diag",
+      "role_label": "诊断口（DM）",
+      "role_confidence": "high",
+      "role_basis": [
+        "接口号 0",
+        "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+        "接口类别 FF/00/00（厂商自定义，未声明功能）",
+        "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+      ],
+      "sibling_ports": [
+        {
+          "device": "ttyUSB1",
+          "interface_number": "0",
+          "role": "diag",
+          "role_label": "诊断口（DM）",
+          "role_confidence": "high"
+        },
+        {
+          "device": "ttyUSB2",
+          "interface_number": "1",
+          "role": "unknown",
+          "role_label": "厂商自定义串口（功能未知）",
+          "role_confidence": "low"
+        },
+        {
+          "device": "ttyUSB3",
+          "interface_number": "3",
+          "role": "at",
+          "role_label": "AT 命令口",
+          "role_confidence": "high"
+        }
+      ]
+    },
+    "ttyS0": null,
+    "ttyUSB9": null,
+    "": null,
+    "   ": null
+  }
+}

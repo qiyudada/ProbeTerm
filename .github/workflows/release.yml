@@ -1,0 +1,146 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    name: Linux x64
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/desktop-tauri/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Tauri dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: Build desktop bundles
+        working-directory: app/desktop-tauri
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-bundles
+          path: |
+            target/release/bundle/appimage/*.AppImage
+            target/release/bundle/appimage/*.AppImage.sig
+            target/release/bundle/deb/*.deb
+            target/release/bundle/deb/*.deb.sig
+          if-no-files-found: error
+
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/desktop-tauri/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Build desktop app and installer
+        working-directory: app/desktop-tauri
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          npm ci
+          npm run build
+      - name: Package portable app
+        shell: pwsh
+        run: |
+          $stage = "dist/windows"
+          Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          # ProbeTerm.exe is also the CLI entry point. Never add the standalone
+          # probeterm.exe: Windows treats both names as the same file.
+          Copy-Item target/release/ProbeTerm.exe (Join-Path $stage "ProbeTerm.exe")
+          $loader = Get-ChildItem -Path target -Filter WebView2Loader.dll -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($loader) { Copy-Item $loader.FullName (Join-Path $stage "WebView2Loader.dll") }
+          $stageRoot = (Resolve-Path $stage).Path
+          $entries = Get-ChildItem -Recurse -File -Force $stage | ForEach-Object {
+            $_.FullName.Substring($stageRoot.Length + 1)
+          }
+          $duplicates = $entries | Group-Object { $_.ToLowerInvariant() } | Where-Object { $_.Count -gt 1 }
+          if ($duplicates) {
+            $detail = ($duplicates | ForEach-Object { $_.Group -join " / " }) -join "; "
+            throw "Portable package contains case-insensitive duplicate paths: $detail"
+          }
+          Compress-Archive -Path "$stage/*" -DestinationPath ProbeTerm-windows-x64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable
+          path: ProbeTerm-windows-x64.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            target/release/bundle/nsis/*-setup.exe
+            target/release/bundle/nsis/*-setup.exe.sig
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [linux, windows]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+      - name: Assemble assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-upload
+          find release-assets/linux-bundles -type f \
+            \( -name '*.AppImage' -o -name '*.AppImage.sig' -o -name '*.deb' -o -name '*.deb.sig' \) \
+            -exec cp {} release-upload/ \;
+          find release-assets/windows-installer -type f \
+            \( -name '*-setup.exe' -o -name '*-setup.exe.sig' \) \
+            -exec cp {} release-upload/ \;
+          cp release-assets/windows-portable/ProbeTerm-windows-x64.zip release-upload/
+          python3 .github/scripts/generate-latest-json.py \
+            release-upload "$GITHUB_REF_NAME" \
+            ".github/release-notes/${GITHUB_REF_NAME}.md" "$GITHUB_REPOSITORY"
+          cd release-upload
+          sha256sum * > "ProbeTerm-${GITHUB_REF_NAME}-SHA256SUMS"
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          notes=".github/release-notes/${tag}.md"
+          assets=(release-upload/*)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+            gh release edit "$tag" --title "ProbeTerm ${tag}" --notes-file "$notes"
+          else
+            gh release create "$tag" "${assets[@]}" \
+              --title "ProbeTerm ${tag}" \
+              --notes-file "$notes" \
+              --verify-tag
+          fi

@@ -1,0 +1,720 @@
+{
+  "ports": [
+    {
+      "device": "/dev/ttyUSB1",
+      "role": "diag",
+      "role_label": "诊断口（DM）",
+      "role_confidence": "high",
+      "role_basis": [
+        "接口号 0"
+      ],
+      "friendly_name": "EC200A-CNAA",
+      "aliases": "/dev/serial/by-id/usb-Q-if00|/dev/x"
+    },
+    {
+      "device": "  /dev/ttyUSB2 ",
+      "role": "unknown",
+      "role_confidence": "low",
+      "product": "EC200A-CNAA"
+    },
+    {
+      "device": "/dev/ttyUSB3",
+      "role": "storage",
+      "description": "Quectel AT Port"
+    },
+    {
+      "device": "/dev/ttyUSB4",
+      "role": "Weird-Kind",
+      "role_confidence": "medium",
+      "role_basis": "not a list"
+    },
+    {
+      "device": "/dev/ttyUSB5",
+      "description": "Linux console",
+      "aliases": "/dev/serial/by-path/pci-0:1|"
+    },
+    {
+      "device": "/dev/ttyUSB6",
+      "hwid": "USB VID:PID=1234:5678 qdloader"
+    },
+    {
+      "device": "/dev/ttyUSB7",
+      "friendly_name": "GNSS receiver",
+      "manufacturer": "Acme",
+      "location_path": "1-2",
+      "serial_number": "S1",
+      "driver": "option"
+    },
+    {
+      "device": "/dev/ttyUSB8",
+      "description": "data port"
+    },
+    {
+      "device": "/dev/ttyUSB9",
+      "friendly_name": "  ",
+      "product": "",
+      "description": "",
+      "aliases": ""
+    },
+    {
+      "device": "/dev/ttyUSB10",
+      "description": "BAT PORT"
+    },
+    {
+      "device": "/dev/ttyUSB11",
+      "description": "Quectel USB AT Port 中文"
+    },
+    {
+      "device": ""
+    },
+    {
+      "device": null
+    },
+    {
+      "device": 0
+    },
+    {
+      "device": "/dev/ttyACM0",
+      "role": "cdc-acm",
+      "tree_group": "G1"
+    },
+    {
+      "device": "/dev/ttyACM1",
+      "role": "nmea",
+      "tree_group": "  "
+    },
+    {
+      "device": "COM5",
+      "role": "at",
+      "role_basis": [
+        "a",
+        "b"
+      ],
+      "role_confidence": null
+    }
+  ],
+  "enrich": [
+    {
+      "device": "/dev/ttyUSB1",
+      "role": "diag",
+      "role_label": "诊断口（DM）",
+      "role_confidence": "high",
+      "role_basis": [
+        "接口号 0"
+      ],
+      "friendly_name": "EC200A-CNAA",
+      "aliases": "/dev/serial/by-id/usb-Q-if00|/dev/x",
+      "roleLabel": "DIAG",
+      "roleConfidence": "high",
+      "roleBasis": [
+        "接口号 0"
+      ],
+      "displayName": "EC200A-CNAA",
+      "details": "usb-Q-if00"
+    },
+    {
+      "device": "/dev/ttyUSB2",
+      "role": "serial",
+      "role_confidence": "low",
+      "product": "EC200A-CNAA",
+      "roleLabel": "UNKNOWN",
+      "roleConfidence": "low",
+      "roleBasis": [],
+      "displayName": "EC200A-CNAA",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB3",
+      "role": "at",
+      "description": "Quectel AT Port",
+      "roleLabel": "AT",
+      "displayName": "Quectel AT Port",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB4",
+      "role": "serial",
+      "role_confidence": "medium",
+      "role_basis": "not a list",
+      "roleLabel": "WEIRD-KIND",
+      "roleConfidence": "medium",
+      "roleBasis": [],
+      "displayName": "/dev/ttyUSB4",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB5",
+      "description": "Linux console",
+      "aliases": "/dev/serial/by-path/pci-0:1|",
+      "role": "debug",
+      "roleLabel": "DEBUG",
+      "displayName": "Linux console",
+      "details": "pci-0:1"
+    },
+    {
+      "device": "/dev/ttyUSB6",
+      "hwid": "USB VID:PID=1234:5678 qdloader",
+      "role": "diag",
+      "roleLabel": "DIAG",
+      "displayName": "/dev/ttyUSB6",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB7",
+      "friendly_name": "GNSS receiver",
+      "manufacturer": "Acme",
+      "location_path": "1-2",
+      "serial_number": "S1",
+      "driver": "option",
+      "role": "modem",
+      "roleLabel": "MODEM",
+      "displayName": "GNSS receiver",
+      "details": "option · Acme · 1-2 · S1"
+    },
+    {
+      "device": "/dev/ttyUSB8",
+      "description": "data port",
+      "role": "serial",
+      "roleLabel": "SERIAL",
+      "displayName": "data port",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB9",
+      "friendly_name": "  ",
+      "product": "",
+      "description": "",
+      "aliases": "",
+      "role": "serial",
+      "roleLabel": "SERIAL",
+      "displayName": "/dev/ttyUSB9",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB10",
+      "description": "BAT PORT",
+      "role": "at",
+      "roleLabel": "AT",
+      "displayName": "BAT PORT",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyUSB11",
+      "description": "Quectel USB AT Port 中文",
+      "role": "at",
+      "roleLabel": "AT",
+      "displayName": "Quectel USB AT Port 中文",
+      "details": ""
+    },
+    {
+      "device": ""
+    },
+    {
+      "device": ""
+    },
+    {
+      "device": ""
+    },
+    {
+      "device": "/dev/ttyACM0",
+      "role": "serial",
+      "tree_group": "G1",
+      "roleLabel": "SERIAL",
+      "roleConfidence": "",
+      "roleBasis": [],
+      "displayName": "/dev/ttyACM0",
+      "details": ""
+    },
+    {
+      "device": "/dev/ttyACM1",
+      "role": "modem",
+      "tree_group": "  ",
+      "roleLabel": "NMEA",
+      "roleConfidence": "",
+      "roleBasis": [],
+      "displayName": "/dev/ttyACM1",
+      "details": ""
+    },
+    {
+      "device": "COM5",
+      "role": "at",
+      "role_basis": [
+        "a",
+        "b"
+      ],
+      "role_confidence": null,
+      "roleLabel": "AT",
+      "roleConfidence": "",
+      "roleBasis": [
+        "a",
+        "b"
+      ],
+      "displayName": "COM5",
+      "details": ""
+    }
+  ],
+  "normalize_array": {
+    "ports": [
+      {
+        "device": "/dev/ttyUSB1",
+        "role": "diag",
+        "role_label": "诊断口（DM）",
+        "role_confidence": "high",
+        "role_basis": [
+          "接口号 0"
+        ],
+        "friendly_name": "EC200A-CNAA",
+        "aliases": "/dev/serial/by-id/usb-Q-if00|/dev/x",
+        "roleLabel": "DIAG",
+        "roleConfidence": "high",
+        "roleBasis": [
+          "接口号 0"
+        ],
+        "displayName": "EC200A-CNAA",
+        "details": "usb-Q-if00"
+      },
+      {
+        "device": "/dev/ttyUSB2",
+        "role": "serial",
+        "role_confidence": "low",
+        "product": "EC200A-CNAA",
+        "roleLabel": "UNKNOWN",
+        "roleConfidence": "low",
+        "roleBasis": [],
+        "displayName": "EC200A-CNAA",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB3",
+        "role": "at",
+        "description": "Quectel AT Port",
+        "roleLabel": "AT",
+        "displayName": "Quectel AT Port",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB4",
+        "role": "serial",
+        "role_confidence": "medium",
+        "role_basis": "not a list",
+        "roleLabel": "WEIRD-KIND",
+        "roleConfidence": "medium",
+        "roleBasis": [],
+        "displayName": "/dev/ttyUSB4",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB5",
+        "description": "Linux console",
+        "aliases": "/dev/serial/by-path/pci-0:1|",
+        "role": "debug",
+        "roleLabel": "DEBUG",
+        "displayName": "Linux console",
+        "details": "pci-0:1"
+      },
+      {
+        "device": "/dev/ttyUSB6",
+        "hwid": "USB VID:PID=1234:5678 qdloader",
+        "role": "diag",
+        "roleLabel": "DIAG",
+        "displayName": "/dev/ttyUSB6",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB7",
+        "friendly_name": "GNSS receiver",
+        "manufacturer": "Acme",
+        "location_path": "1-2",
+        "serial_number": "S1",
+        "driver": "option",
+        "role": "modem",
+        "roleLabel": "MODEM",
+        "displayName": "GNSS receiver",
+        "details": "option · Acme · 1-2 · S1"
+      },
+      {
+        "device": "/dev/ttyUSB8",
+        "description": "data port",
+        "role": "serial",
+        "roleLabel": "SERIAL",
+        "displayName": "data port",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB9",
+        "friendly_name": "  ",
+        "product": "",
+        "description": "",
+        "aliases": "",
+        "role": "serial",
+        "roleLabel": "SERIAL",
+        "displayName": "/dev/ttyUSB9",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB10",
+        "description": "BAT PORT",
+        "role": "at",
+        "roleLabel": "AT",
+        "displayName": "BAT PORT",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB11",
+        "description": "Quectel USB AT Port 中文",
+        "role": "at",
+        "roleLabel": "AT",
+        "displayName": "Quectel USB AT Port 中文",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyACM0",
+        "role": "serial",
+        "tree_group": "G1",
+        "roleLabel": "SERIAL",
+        "roleConfidence": "",
+        "roleBasis": [],
+        "displayName": "/dev/ttyACM0",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyACM1",
+        "role": "modem",
+        "tree_group": "  ",
+        "roleLabel": "NMEA",
+        "roleConfidence": "",
+        "roleBasis": [],
+        "displayName": "/dev/ttyACM1",
+        "details": ""
+      },
+      {
+        "device": "COM5",
+        "role": "at",
+        "role_basis": [
+          "a",
+          "b"
+        ],
+        "role_confidence": null,
+        "roleLabel": "AT",
+        "roleConfidence": "",
+        "roleBasis": [
+          "a",
+          "b"
+        ],
+        "displayName": "COM5",
+        "details": ""
+      }
+    ],
+    "groups": [
+      {
+        "name": "EC200A-CNAA",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB1",
+            "role": "diag",
+            "role_label": "诊断口（DM）",
+            "role_confidence": "high",
+            "role_basis": [
+              "接口号 0"
+            ],
+            "friendly_name": "EC200A-CNAA",
+            "aliases": "/dev/serial/by-id/usb-Q-if00|/dev/x",
+            "roleLabel": "DIAG",
+            "roleConfidence": "high",
+            "roleBasis": [
+              "接口号 0"
+            ],
+            "displayName": "EC200A-CNAA",
+            "details": "usb-Q-if00"
+          },
+          {
+            "device": "/dev/ttyUSB2",
+            "role": "serial",
+            "role_confidence": "low",
+            "product": "EC200A-CNAA",
+            "roleLabel": "UNKNOWN",
+            "roleConfidence": "low",
+            "roleBasis": [],
+            "displayName": "EC200A-CNAA",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "Quectel AT Port",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB3",
+            "role": "at",
+            "description": "Quectel AT Port",
+            "roleLabel": "AT",
+            "displayName": "Quectel AT Port",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "/dev/ttyUSB4",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB4",
+            "role": "serial",
+            "role_confidence": "medium",
+            "role_basis": "not a list",
+            "roleLabel": "WEIRD-KIND",
+            "roleConfidence": "medium",
+            "roleBasis": [],
+            "displayName": "/dev/ttyUSB4",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "Linux console",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB5",
+            "description": "Linux console",
+            "aliases": "/dev/serial/by-path/pci-0:1|",
+            "role": "debug",
+            "roleLabel": "DEBUG",
+            "displayName": "Linux console",
+            "details": "pci-0:1"
+          }
+        ]
+      },
+      {
+        "name": "/dev/ttyUSB6",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB6",
+            "hwid": "USB VID:PID=1234:5678 qdloader",
+            "role": "diag",
+            "roleLabel": "DIAG",
+            "displayName": "/dev/ttyUSB6",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "GNSS receiver",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB7",
+            "friendly_name": "GNSS receiver",
+            "manufacturer": "Acme",
+            "location_path": "1-2",
+            "serial_number": "S1",
+            "driver": "option",
+            "role": "modem",
+            "roleLabel": "MODEM",
+            "displayName": "GNSS receiver",
+            "details": "option · Acme · 1-2 · S1"
+          }
+        ]
+      },
+      {
+        "name": "data port",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB8",
+            "description": "data port",
+            "role": "serial",
+            "roleLabel": "SERIAL",
+            "displayName": "data port",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "/dev/ttyUSB9",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB9",
+            "friendly_name": "  ",
+            "product": "",
+            "description": "",
+            "aliases": "",
+            "role": "serial",
+            "roleLabel": "SERIAL",
+            "displayName": "/dev/ttyUSB9",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "BAT PORT",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB10",
+            "description": "BAT PORT",
+            "role": "at",
+            "roleLabel": "AT",
+            "displayName": "BAT PORT",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "Quectel USB AT Port 中文",
+        "ports": [
+          {
+            "device": "/dev/ttyUSB11",
+            "description": "Quectel USB AT Port 中文",
+            "role": "at",
+            "roleLabel": "AT",
+            "displayName": "Quectel USB AT Port 中文",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "G1",
+        "ports": [
+          {
+            "device": "/dev/ttyACM0",
+            "role": "serial",
+            "tree_group": "G1",
+            "roleLabel": "SERIAL",
+            "roleConfidence": "",
+            "roleBasis": [],
+            "displayName": "/dev/ttyACM0",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "Serial Ports",
+        "ports": [
+          {
+            "device": "/dev/ttyACM1",
+            "role": "modem",
+            "tree_group": "  ",
+            "roleLabel": "NMEA",
+            "roleConfidence": "",
+            "roleBasis": [],
+            "displayName": "/dev/ttyACM1",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "name": "COM5",
+        "ports": [
+          {
+            "device": "COM5",
+            "role": "at",
+            "role_basis": [
+              "a",
+              "b"
+            ],
+            "role_confidence": null,
+            "roleLabel": "AT",
+            "roleConfidence": "",
+            "roleBasis": [
+              "a",
+              "b"
+            ],
+            "displayName": "COM5",
+            "details": ""
+          }
+        ]
+      }
+    ],
+    "devicesWithoutPorts": []
+  },
+  "normalize_groups": {
+    "ports": [
+      {
+        "device": "/dev/ttyUSB1",
+        "role": "diag",
+        "role_label": "诊断口（DM）",
+        "role_confidence": "high",
+        "role_basis": [
+          "接口号 0"
+        ],
+        "friendly_name": "EC200A-CNAA",
+        "aliases": "/dev/serial/by-id/usb-Q-if00|/dev/x",
+        "roleLabel": "DIAG",
+        "roleConfidence": "high",
+        "roleBasis": [
+          "接口号 0"
+        ],
+        "displayName": "EC200A-CNAA",
+        "details": "usb-Q-if00"
+      },
+      {
+        "device": "/dev/ttyUSB2",
+        "role": "serial",
+        "role_confidence": "low",
+        "product": "EC200A-CNAA",
+        "roleLabel": "UNKNOWN",
+        "roleConfidence": "low",
+        "roleBasis": [],
+        "displayName": "EC200A-CNAA",
+        "details": ""
+      },
+      {
+        "device": "/dev/ttyUSB3",
+        "role": "at",
+        "description": "Quectel AT Port",
+        "roleLabel": "AT",
+        "displayName": "Quectel AT Port",
+        "details": ""
+      }
+    ],
+    "groups": [
+      {
+        "name": "A",
+        "extra": 1,
+        "ports": [
+          {
+            "device": "/dev/ttyUSB1",
+            "role": "diag",
+            "role_label": "诊断口（DM）",
+            "role_confidence": "high",
+            "role_basis": [
+              "接口号 0"
+            ],
+            "friendly_name": "EC200A-CNAA",
+            "aliases": "/dev/serial/by-id/usb-Q-if00|/dev/x",
+            "roleLabel": "DIAG",
+            "roleConfidence": "high",
+            "roleBasis": [
+              "接口号 0"
+            ],
+            "displayName": "EC200A-CNAA",
+            "details": "usb-Q-if00"
+          },
+          {
+            "device": "/dev/missing",
+            "description": "AT",
+            "role": "at",
+            "roleLabel": "AT",
+            "displayName": "AT",
+            "details": ""
+          }
+        ]
+      }
+    ],
+    "devicesWithoutPorts": [
+      {
+        "id": "3-4"
+      }
+    ]
+  },
+  "normalize_empty": {
+    "ports": [],
+    "groups": [],
+    "devicesWithoutPorts": []
+  },
+  "alias_summary": {
+    "": "",
+    "/dev/a/b|/dev/serial/by-id/x-y": "x-y",
+    " /dev/c/ | ": "c",
+    "|": "",
+    "plain": "plain",
+    "/dev/serial/by-path/p|/x/y": "p"
+  },
+  "port_device_set": ",a,b|y,z"
+}

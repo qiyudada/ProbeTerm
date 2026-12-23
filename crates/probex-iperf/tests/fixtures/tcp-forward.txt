@@ -1,0 +1,12 @@
+Connecting to host 127.0.0.1, port 45211
+[  5] local 127.0.0.1 port 40470 connected to 127.0.0.1 port 45211
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  1.47 GBytes  12.6 Gbits/sec    0   1.69 MBytes       
+[  5]   1.00-2.00   sec  1.54 GBytes  13.3 Gbits/sec    0   1.75 MBytes       
+[  5]   2.00-3.00   sec  1.33 GBytes  11.4 Gbits/sec    0   1.75 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-3.00   sec  4.34 GBytes  12.4 Gbits/sec    0             sender
+[  5]   0.00-3.04   sec  4.33 GBytes  12.2 Gbits/sec                  receiver
+
+iperf Done.

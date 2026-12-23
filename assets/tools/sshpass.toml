@@ -1,0 +1,11 @@
+# Shipped with the tool. Read-only: edit .probeX/tools/sshpass.toml to override.
+#
+# Only needed for unattended password login. Without it, omit --password and let
+# ssh or sftp prompt interactively, or use a key file.
+name = "sshpass"
+description = "Feeds a password to ssh/sftp non-interactively; only required when a password is passed on the command line"
+provides = ["ssh.password"]
+feature = "tool ssh --password, tool sftp --password"
+command = "sshpass"
+platforms = []
+install_hint = "Debian/Ubuntu: sudo apt install sshpass. macOS: brew install hudochenkov/sshpass/sshpass. Not available on Windows."

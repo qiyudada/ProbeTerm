@@ -1,0 +1,10 @@
+{
+  "smsc": "+8613012345000",
+  "sender": "+8613800138000",
+  "sender_ton_npi": 145,
+  "scts": "2026-07-10T06:30:00+00:00",
+  "tp_dcs": 0,
+  "tp_dcs_label": "GSM 7-bit default alphabet",
+  "text": "Hello",
+  "raw_hex": "0D91683110325400F0000D91683108108300F000002607101430004005C8329BFD06"
+}

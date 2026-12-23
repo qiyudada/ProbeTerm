@@ -1,0 +1,1352 @@
+{
+  "composition": {
+    "vid_pid": "2c7c:6005",
+    "name": "Quectel EC200A",
+    "source": "用户提供的模块手册 2026-09",
+    "interfaces": {
+      "3": [
+        "diag",
+        "诊断口（DM）",
+        "手册第 3 章"
+      ],
+      "2": [
+        "nmea",
+        "定位口",
+        ""
+      ],
+      "5": [
+        "weird",
+        "",
+        ""
+      ],
+      "6": [
+        "at",
+        "",
+        ""
+      ]
+    }
+  },
+  "vectors": [
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Marvell DIAG",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "DM Port",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"DM Port\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "AT Port",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "at",
+        "label": "AT 命令口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"AT Port\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "NMEA",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "nmea",
+        "label": "定位口（NMEA/GNSS）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"NMEA\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "GNSS Receiver",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "nmea",
+        "label": "定位口（NMEA/GNSS）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"GNSS Receiver\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Modem",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "modem",
+        "label": "拨号口（PPP/Modem）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Modem\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "ADB Interface",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "adb",
+        "label": "ADB 口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"ADB Interface\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Bluetooth",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "bluetooth",
+        "label": "蓝牙口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Bluetooth\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Audio",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "audio",
+        "label": "音频口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Audio\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Mass Storage",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "storage",
+        "label": "存储",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Mass Storage\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「存储」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "HID Keyboard",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "hid",
+        "label": "HID 设备",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"HID Keyboard\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「HID 设备」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "RNDIS Ethernet Data",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"RNDIS Ethernet Data\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「数据通道」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "CDC ACM Data",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "CDC-ACM 数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"CDC ACM Data\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「CDC-ACM 数据通道」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Vendor Thing 9000",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Vendor Thing 9000\"（设备自述的接口功能，未匹配到已知功能关键词）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "DATA",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"DATA\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "ADM",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"ADM\"（设备自述的接口功能，未匹配到已知功能关键词）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "at commands",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "at",
+        "label": "AT 命令口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"at commands\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Remote NDIS",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Remote NDIS\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「数据通道」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Quectel Video",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "video",
+        "label": "视频口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Quectel Video\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「视频口」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "Printer",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "printer",
+        "label": "打印机",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"Printer\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「打印机」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "  ",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 1",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "LAN",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"LAN\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "证据不一致：接口字符串描述符自称「数据通道」，那是标准 USB 功能，但接口类别是厂商自定义（FF/00/00），描述符本身并未承认该功能。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "BT",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "bluetooth",
+        "label": "蓝牙口",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"BT\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "ÄT diag",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"ÄT diag\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 1,
+        "class_code": 255,
+        "interface_string": "诊断 DIAG 口",
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 1",
+          "iInterface=\"诊断 DIAG 口\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 9,
+        "subclass": 0,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "hub",
+        "label": "集线器",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 09/00/00（USB 集线器）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 2,
+        "subclass": 2,
+        "protocol": 1
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 02/02/01（CDC-ACM 控制口；协议不足以单独判定 AT 命令，只确认是通信接口）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 2,
+        "subclass": 1,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 02/01/00（CDC-ACM 控制口；协议不足以单独判定 AT 命令，只确认是通信接口）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 2,
+        "subclass": 6,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "cdc-acm",
+        "label": "CDC-ACM 串口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 02/06/00（CDC 通信接口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 10,
+        "subclass": 0,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 0A/00/00（CDC 数据接口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 8,
+        "subclass": 6,
+        "protocol": 80
+      },
+      "composition": false,
+      "role": {
+        "kind": "storage",
+        "label": "存储",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 08/06/50（大容量存储）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 3,
+        "subclass": 1,
+        "protocol": 1
+      },
+      "composition": false,
+      "role": {
+        "kind": "hid",
+        "label": "HID 设备",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 03/01/01（人机接口设备）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 1,
+        "subclass": 1,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "audio",
+        "label": "音频口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 01/01/00（音频）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 7,
+        "subclass": 1,
+        "protocol": 2
+      },
+      "composition": false,
+      "role": {
+        "kind": "printer",
+        "label": "打印机",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 07/01/02（打印机）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 14,
+        "subclass": 1,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "video",
+        "label": "视频口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 0E/01/00（视频）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 224,
+        "subclass": 1,
+        "protocol": 1
+      },
+      "composition": false,
+      "role": {
+        "kind": "bluetooth",
+        "label": "蓝牙口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 E0/01/01（无线控制器，蓝牙）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 224,
+        "subclass": 1,
+        "protocol": 3
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "subclass": 0,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 0,
+        "subclass": 0,
+        "protocol": 0
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 220,
+        "subclass": 1,
+        "protocol": 1
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "ftdi_sio"
+      },
+      "composition": false,
+      "role": {
+        "kind": "bridge",
+        "label": "USB-UART 桥（通用串口）",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 ftdi_sio（USB-UART 桥芯片专用驱动，接口即通用串口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "cp210x"
+      },
+      "composition": false,
+      "role": {
+        "kind": "bridge",
+        "label": "USB-UART 桥（通用串口）",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 cp210x（USB-UART 桥芯片专用驱动，接口即通用串口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "ch341"
+      },
+      "composition": false,
+      "role": {
+        "kind": "bridge",
+        "label": "USB-UART 桥（通用串口）",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 ch341（USB-UART 桥芯片专用驱动，接口即通用串口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "CH343SER"
+      },
+      "composition": false,
+      "role": {
+        "kind": "bridge",
+        "label": "USB-UART 桥（通用串口）",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 ch343ser（USB-UART 桥芯片专用驱动，接口即通用串口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "cdc_acm"
+      },
+      "composition": false,
+      "role": {
+        "kind": "cdc-acm",
+        "label": "CDC-ACM 串口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 cdc_acm（CDC-ACM 类驱动，通用串口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "usbser"
+      },
+      "composition": false,
+      "role": {
+        "kind": "cdc-acm",
+        "label": "CDC-ACM 串口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 usbser（CDC-ACM 类驱动，通用串口）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "option"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "qcserial"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 qcserial（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "sierra"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 sierra（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "rndis_host"
+      },
+      "composition": false,
+      "role": {
+        "kind": "ethernet",
+        "label": "网口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 rndis_host（网卡驱动）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "Rndis"
+      },
+      "composition": false,
+      "role": {
+        "kind": "ethernet",
+        "label": "网口",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 rndis（网卡驱动）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "usbhid"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 usbhid"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": " "
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 255,
+        "driver": "usb-storage"
+      },
+      "composition": false,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 0",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 usb-storage"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 2,
+        "class_code": 255,
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "nmea",
+        "label": "定位口",
+        "confidence": "medium",
+        "basis": [
+          "接口号 2",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 2 记为 定位口（非描述符直接可得，来源：用户提供的模块手册 2026-09）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 2,
+        "class_code": 255,
+        "interface_string": "Marvell DIAG",
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 2",
+          "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 2 记为 定位口（非描述符直接可得，来源：用户提供的模块手册 2026-09）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 3,
+        "class_code": 255,
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "medium",
+        "basis": [
+          "接口号 3",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 3 记为 诊断口（DM）（非描述符直接可得，来源：用户提供的模块手册 2026-09）；手册第 3 章"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 3,
+        "class_code": 255,
+        "interface_string": "Marvell DIAG",
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 3",
+          "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 3 记为 诊断口（DM）（非描述符直接可得，来源：用户提供的模块手册 2026-09）；手册第 3 章"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 4,
+        "class_code": 255,
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "unknown",
+        "label": "厂商自定义串口（功能未知）",
+        "confidence": "low",
+        "basis": [
+          "接口号 4",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ],
+        "note": "没有任何一方声明该接口的功能；以上为全部已观测到的证据。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 4,
+        "class_code": 255,
+        "interface_string": "Marvell DIAG",
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 4",
+          "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 5,
+        "class_code": 255,
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "unknown",
+        "label": "功能未知",
+        "confidence": "low",
+        "basis": [
+          "接口号 5",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 5 记为 功能未知（非描述符直接可得，来源：用户提供的模块手册 2026-09）"
+        ],
+        "note": "该接口既无 iInterface 字符串、类别也是厂商自定义，只能靠组成表或实测判断，本条标签的把握有限。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 5,
+        "class_code": 255,
+        "interface_string": "Marvell DIAG",
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 5",
+          "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 5 记为 功能未知（非描述符直接可得，来源：用户提供的模块手册 2026-09）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 6,
+        "class_code": 255,
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "at",
+        "label": "AT 命令口",
+        "confidence": "medium",
+        "basis": [
+          "接口号 6",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 6 记为 AT 命令口（非描述符直接可得，来源：用户提供的模块手册 2026-09）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 6,
+        "class_code": 255,
+        "interface_string": "Marvell DIAG",
+        "driver": "option"
+      },
+      "composition": true,
+      "role": {
+        "kind": "diag",
+        "label": "诊断口（DM）",
+        "confidence": "high",
+        "basis": [
+          "接口号 6",
+          "iInterface=\"Marvell DIAG\"（设备自述的接口功能）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）",
+          "接口组成表：Quectel EC200A 的接口 6 记为 AT 命令口（非描述符直接可得，来源：用户提供的模块手册 2026-09）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 8,
+        "subclass": 6,
+        "protocol": 80,
+        "interface_string": "RNDIS Ethernet Data"
+      },
+      "composition": false,
+      "role": {
+        "kind": "data",
+        "label": "数据通道",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "未绑定驱动（接口无驱动，因此也不会出现串口设备节点）",
+          "iInterface=\"RNDIS Ethernet Data\"（设备自述的接口功能）",
+          "接口类别 08/06/50（大容量存储）"
+        ],
+        "note": "证据不一致：接口字符串描述符指向「数据通道」，接口类别指向「存储」，两者都如实列出，未替用户取舍。"
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 2,
+        "class_code": 255,
+        "interface_string": "Quectel USB AT Port",
+        "driver": "option",
+        "string_source": "Windows 设备友好名",
+        "string_is_device_declared": false
+      },
+      "composition": false,
+      "role": {
+        "kind": "at",
+        "label": "AT 命令口",
+        "confidence": "medium",
+        "basis": [
+          "接口号 2",
+          "Windows 设备友好名=\"Quectel USB AT Port\"（由驱动或操作系统命名）",
+          "接口类别 FF/00/00（厂商自定义，未声明功能）",
+          "驱动 option（厂商自定义串口驱动：确认是串口，但驱动未声明其功能）"
+        ]
+      }
+    },
+    {
+      "facts": {
+        "interface_number": 0,
+        "class_code": 2,
+        "subclass": 2,
+        "protocol": 1,
+        "interface_string": "Modem",
+        "driver": "cdc_acm"
+      },
+      "composition": false,
+      "role": {
+        "kind": "modem",
+        "label": "拨号口（PPP/Modem）",
+        "confidence": "high",
+        "basis": [
+          "接口号 0",
+          "iInterface=\"Modem\"（设备自述的接口功能）",
+          "接口类别 02/02/01（CDC-ACM 控制口；协议不足以单独判定 AT 命令，只确认是通信接口）",
+          "驱动 cdc_acm（CDC-ACM 类驱动，通用串口）"
+        ]
+      }
+    }
+  ]
+}

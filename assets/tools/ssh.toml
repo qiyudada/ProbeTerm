@@ -1,0 +1,8 @@
+# Shipped with the tool. Read-only: edit .probeX/tools/ssh.toml to override.
+name = "ssh"
+description = "OpenSSH client, used for remote sessions and as the transport behind SFTP"
+provides = ["ssh.session"]
+feature = "tool ssh, tool sftp"
+command = "ssh"
+platforms = []
+install_hint = "Windows: enable the OpenSSH Client optional feature. Debian/Ubuntu: sudo apt install openssh-client"
