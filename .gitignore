@@ -94,3 +94,6 @@ docs/agent-work-memory-plan.md
 .cursor/
 .aider*
 .copilot/
+
+# Local build helpers
+/build-dist-local.sh

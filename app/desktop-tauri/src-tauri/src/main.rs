@@ -124,8 +124,13 @@ fn run_desktop() {
                     0
                 }
             };
-            let staging_dir =
-                std::env::temp_dir().join(format!("probex-staging-{}", std::process::id()));
+            // Keep drag staging inside the app's own data root. Portable mode
+            // then stays self-contained, and uninstall/portable-folder removal
+            // cannot leave abandoned copies in the system temp directory.
+            let temp_dir = api.ctx.paths.temp_dir();
+            let _ = std::fs::create_dir_all(&temp_dir);
+            let staging_dir = temp_dir.join(format!("staging-{}", std::process::id()));
+            let webview_data_dir = api.ctx.webview_data_dir.clone();
             let core = Arc::new(Core {
                 router: probex_api::router(api.clone()),
                 api: api.clone(),
@@ -133,7 +138,36 @@ fn run_desktop() {
                 subscriptions: Default::default(),
                 staging_dir,
             });
-            app.manage(core);
+            app.manage(core.clone());
+            // The boot pass handles old data immediately. A long-running
+            // desktop session can still record for days, so enforce the same
+            // age/size policy every half hour without waiting for a restart.
+            let weak = Arc::downgrade(&core);
+            tauri::async_runtime::spawn(async move {
+                let mut interval =
+                    tokio::time::interval(std::time::Duration::from_secs(30 * 60));
+                interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+                interval.tick().await;
+                loop {
+                    interval.tick().await;
+                    let Some(core) = weak.upgrade() else {
+                        break;
+                    };
+                    let protected = maintenance_protected_paths(&core);
+                    let report = probex_storage::run_housekeeping(
+                        &core.api.ctx.paths,
+                        &probex_storage::MaintenancePolicy::default(),
+                        &protected,
+                    );
+                    if report.removed_entries > 0 {
+                        tracing::info!(
+                            "periodic storage housekeeping removed {} entries and reclaimed {} bytes",
+                            report.removed_entries,
+                            report.reclaimed_bytes
+                        );
+                    }
+                }
+            });
 
             let webview_version = tauri::webview_version().unwrap_or_default();
             let (width, height) = app
@@ -155,6 +189,10 @@ fn run_desktop() {
                     .min_inner_size(780.0, 520.0)
                     .resizable(true)
                     .decorations(!USE_CUSTOM_TITLE_BAR)
+                    // Tauri otherwise uses `%LOCALAPPDATA%\com.saikia.probex`
+                    // (identifier-based), which would make portable mode leak
+                    // outside the portable folder and split data across roots.
+                    .data_directory(webview_data_dir)
                     .background_color(tauri::window::Color(7, 10, 13, 255))
                     // HTML5 drag-and-drop inside the page (explorer rows) needs the
                     // native file-drop handler off; dropped files are staged instead.
@@ -229,4 +267,25 @@ fn shutdown_bounded(core: Arc<Core>) {
     if !core.api.service.agents().wait_idle(AGENT_REAP_BUDGET) {
         tracing::error!("an agent task did not stop in {AGENT_REAP_BUDGET:?}");
     }
+}
+
+fn maintenance_protected_paths(core: &Core) -> Vec<std::path::PathBuf> {
+    let mut out = vec![core.staging_dir.clone()];
+    for session in core.api.service.sessions() {
+        if let Some(path) = session.capture_path() {
+            if let Some(parent) = path.parent() {
+                out.push(parent.to_path_buf());
+            }
+        }
+    }
+    for recording in core.api.service.recordings() {
+        if let Some(directory) = recording.get("directory").and_then(|v| v.as_str()) {
+            if !directory.trim().is_empty() {
+                out.push(std::path::PathBuf::from(directory));
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
 }

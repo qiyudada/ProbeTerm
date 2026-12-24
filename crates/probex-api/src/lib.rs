@@ -43,14 +43,24 @@ pub struct ApiContext {
     pub project_dir: PathBuf,
     pub output_dir: PathBuf,
     pub workspace_dir: PathBuf,
+    pub webview_data_dir: PathBuf,
+    pub portable: bool,
+    pub paths: probex_storage::AppPaths,
     pub caches: routes::devices::DeviceCaches,
     /// Opens a directory/file with the OS handler. Injectable for tests.
     pub open_path: OpenPathFn,
 }
 
 impl ApiState {
-    pub fn new(service: ProbeXService, workspace_dir: PathBuf, open_path: OpenPathFn) -> Self {
+    pub fn new(
+        service: ProbeXService,
+        paths: probex_storage::AppPaths,
+        open_path: OpenPathFn,
+    ) -> Self {
         let config = service.config().clone();
+        let webview_data_dir = paths.webview_data_dir();
+        let portable = paths.portable;
+        let workspace_dir = paths.workspace_dir.clone();
         Self {
             service,
             ctx: Arc::new(ApiContext {
@@ -58,6 +68,9 @@ impl ApiState {
                 project_dir: config.project_dir,
                 output_dir: config.output_dir,
                 workspace_dir,
+                webview_data_dir,
+                portable,
+                paths,
                 caches: Default::default(),
                 open_path,
             }),

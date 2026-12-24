@@ -53,6 +53,17 @@ pub enum BusEvent {
         sequence: u64,
         bytes: Bytes,
     },
+    RdpFrame {
+        session_id: String,
+        sequence: u64,
+        width: u16,
+        height: u16,
+        x: u16,
+        y: u16,
+        patch_width: u16,
+        patch_height: u16,
+        rgba: Bytes,
+    },
 }
 
 impl BusEvent {
@@ -72,6 +83,32 @@ impl BusEvent {
                     "encoding": "base64",
                     "sequence": sequence,
                     "data": base64::engine::general_purpose::STANDARD.encode(bytes),
+                })
+            }
+            Self::RdpFrame {
+                session_id,
+                sequence,
+                width,
+                height,
+                x,
+                y,
+                patch_width,
+                patch_height,
+                rgba,
+            } => {
+                use base64::Engine;
+                serde_json::json!({
+                    "type": "rdp.frame",
+                    "sessionId": session_id,
+                    "encoding": "base64",
+                    "sequence": sequence,
+                    "width": width,
+                    "height": height,
+                    "x": x,
+                    "y": y,
+                    "patchWidth": patch_width,
+                    "patchHeight": patch_height,
+                    "data": base64::engine::general_purpose::STANDARD.encode(rgba),
                 })
             }
         }
@@ -144,6 +181,32 @@ impl EventBus {
             session_id: session_id.to_string(),
             sequence,
             bytes,
+        });
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn publish_rdp_frame(
+        &self,
+        session_id: &str,
+        sequence: u64,
+        width: u16,
+        height: u16,
+        x: u16,
+        y: u16,
+        patch_width: u16,
+        patch_height: u16,
+        rgba: Bytes,
+    ) {
+        let _ = self.tx.send(BusEvent::RdpFrame {
+            session_id: session_id.to_string(),
+            sequence,
+            width,
+            height,
+            x,
+            y,
+            patch_width,
+            patch_height,
+            rgba,
         });
     }
 

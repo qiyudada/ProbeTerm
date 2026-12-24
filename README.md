@@ -75,7 +75,7 @@ probeterm version
 1. 在 **设置 > AI 与 MCP > Local AI** 选择 Ollama，或选择 `llama.cpp / LM Studio` 的 OpenAI 兼容地址。
 2. 使用 Ollama Pull，或在 GGUF 模型库中通过 URL 下载、导入本地 `.gguf` 文件。URL 下载支持可选的 SHA-256 校验。
 3. 将数据手册、Pinmux 表、寄存器映射或 SDK 说明导入 **Knowledge**。支持 PDF、DOCX、Markdown、TXT、SVD、XML、RST 和日志文本；导入后在本地提取、分块和检索。
-4. Ask AI 默认携带当前会话、最近日志和命中的知识片段。回答下方列出使用的来源文件和行号；可在对话框顶部关闭日志或知识上下文。
+4. Ask AI 默认跟随当前终端，也可在顶部选择任意已连接的端口；提示词包含该会话的端口参数、最近日志和命中的知识片段。回答下方列出使用的来源文件和行号，并给出可在用户确认后发送到该端口的命令；可在对话框顶部关闭日志或知识上下文。
 
 模型地址必须使用本机回环地址。终端内容和知识文档不会发送到所选本地模型运行时之外的服务。
 
@@ -214,7 +214,7 @@ npm run build:portable
 npm run build
 ```
 
-安装包位于 `target/release/bundle/deb/` 和 `target/release/bundle/appimage/`。构建 AppImage 时，Tauri 的打包工具可能在首次构建时下载额外组件。无显示服务的机器可以完成编译，但无法运行桌面窗口；此类环境应使用 `probeterm serve`、`probeterm mcp` 或 CLI。
+安装包位于 `target/release/bundle/deb/` 和 `target/release/bundle/appimage/`。构建 AppImage 时，Tauri 的打包工具可能在首次构建时下载额外组件。无显示服务的机器可以完成编译，但无法运行桌面窗口；此类环境应使用 `ProbeTerm serve`、`ProbeTerm mcp` 或另构建 `probeterm` CLI。
 
 其他 Linux 发行版请安装与之对应的 GTK 3、WebKitGTK 4.1、AppIndicator、librsvg、OpenSSL、udev 和 xdotool 开发包；包名可能不同。
 
@@ -237,7 +237,7 @@ npm ci
 npm run build:portable
 ```
 
-主要产物为 `target\release\ProbeTerm.exe`。`ProbeTerm.exe` 不带参数时打开桌面工作台，带 CLI 子命令时执行无界面功能。分发便携版时请保留构建目录中随程序生成的运行文件；如果同目录存在 `WebView2Loader.dll` 等依赖，也必须与 exe 一起打包。Windows 便携包只应包含 `ProbeTerm.exe` 及其运行依赖，不要同时放入独立的 `probeterm.exe`：Windows 文件名不区分大小写，两者会冲突，解压时也会提示目标已包含同名文件。
+主要产物为 `target\release\ProbeTerm.exe`。`ProbeTerm.exe` 不带参数时打开桌面工作台，带 CLI 子命令时执行无界面功能。`npm run build:portable` 会在产物目录写入 `ProbeTerm.portable` 标记，本地产物默认以便携模式运行；官方发布的便携 zip 也包含该标记文件。便携模式下，配置、WebView2 数据、日志、捕获和临时文件都写入 `<程序目录>/data`，删除整个解压目录即可清理。分发便携版时请保留构建目录中随程序生成的运行文件；如果同目录存在 `WebView2Loader.dll` 等依赖，也必须与 exe 一起打包。Windows 便携包只应包含 `ProbeTerm.exe`、`ProbeTerm.portable` 及其运行依赖，不要同时放入独立的 `probeterm.exe`：Windows 文件名不区分大小写，两者会冲突，解压时也会提示目标已包含同名文件。
 
 如需 NSIS 安装包：
 
@@ -246,6 +246,8 @@ npm run build
 ```
 
 安装包位于 `target\release\bundle\nsis\`。安装包配置会在缺少 WebView2 Runtime 时使用 Bootstrapper 安装；目标机器仍需能够访问 Microsoft 的下载服务，或提前离线安装 WebView2 Evergreen Runtime。若 `link.exe` 找不到，重新打开 Visual Studio Developer PowerShell，或确认 Build Tools 的 C++ 工作负载和 Windows SDK 已安装。
+
+安装版卸载时，勾选卸载页的“Delete app data”（删除应用数据）会同时删除 `%LOCALAPPDATA%\probeX`；不勾选则保留用户配置。卸载器不会删除项目目录或用户工作区中的 `.probeX/`、`output/`，避免误删项目资料。
 
 ### 发布前检查
 
@@ -281,8 +283,8 @@ gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/probex-updater.key
 
 | 内容 | 默认位置 |
 |---|---|
-| 用户配置、最近会话、API token、MCP 授权和审计日志 | Windows `%LOCALAPPDATA%\probeX`；Linux `~/.probeX`（兼容保留） |
-| 便携模式 | 可执行的 ProbeTerm 旁边存在可写文件 `ProbeTerm.portable` 时，数据写入 `<程序目录>/data` |
+| 用户配置、最近会话、API token、MCP 授权、审计日志和 WebView2 数据 | Windows `%LOCALAPPDATA%\probeX`（含 `webview/`）；Linux `~/.probeX`（兼容保留） |
+| 便携模式 | 可执行的 ProbeTerm 旁边存在可写文件 `ProbeTerm.portable` 时，上述数据、工作区输出和临时文件全部写入 `<程序目录>/data` |
 | 工作区（快捷命令、知识库、工具清单） | 项目根 `.probeX/`，否则 `~/.probeX/`（兼容保留） |
 | 运行产物（日志、capture、报告、备份） | 项目根 `output/`，否则 `~/.probeX/output/` |
 
@@ -291,6 +293,8 @@ gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/probex-updater.key
 - `PROBEX_DATA_DIR`：用户数据目录。
 - `PROBEX_WORKSPACE_DIR`：工作区目录。
 - `PROBEX_OUTPUT_DIR`：运行产物目录。
+
+应用启动时和运行期间都会自动清理运行期数据：日志、会话输出、报告、capture 和录制默认保留 30 天，运行期产物总量超过 1 GB 时优先清理最旧的条目；配置备份只保留最近 10 份；临时暂存和未完成的模型下载超过 24 小时会被清理。WebView 缓存目录超过 256 MB 时会在下次启动、WebView 尚未运行前清理，同时保留 Local Storage 和工作区恢复状态。当前正在录制或捕获的内容不会被删除；导出文件、下载的模型、知识库和 Work Memory 不在自动清理范围内（Work Memory 自身有 90 天/5 GB 配额）。设置页的“数据目录”卡片会显示各类占用，并提供“立即清理”按钮。
 
 内置知识库和工具清单会编译进程序；工作区中相同相对路径的文件优先。`output/`、`target/`、`node_modules/` 和缓存目录属于本地产物，不应提交到仓库。
 

@@ -15,6 +15,7 @@ pub mod capture;
 pub mod fsutil;
 pub mod js;
 pub mod logging_utils;
+pub mod maintenance;
 pub mod paths;
 pub mod profile;
 pub mod provenance;
@@ -25,7 +26,11 @@ pub mod work_memory;
 
 pub use audit::AuditLog;
 pub use capture::{Capture, CaptureStore, CaptureWriter, RawLine};
-pub use paths::{migrate_legacy_user_data, AppPaths, PathEnv};
+pub use maintenance::{
+    prune_webview_cache, run_housekeeping, storage_report, MaintenancePolicy, MaintenanceReport,
+    StorageCategory, StorageReport,
+};
+pub use paths::{migrate_legacy_user_data, migrate_legacy_webview_data, AppPaths, PathEnv};
 pub use provenance::{CaptureSource, DecodeStats, Gap, Provenance};
 pub use work_memory::{
     BoardFingerprint, BoardProfile, BoardRequest, InputRecord, LifecycleRecord, OutputRecord,

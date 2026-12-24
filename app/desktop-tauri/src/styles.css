@@ -3020,6 +3020,8 @@ input[type="checkbox"] {
   font-size: 10px;
   font-family: var(--mono);
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .console-tab-badge {
@@ -3062,6 +3064,15 @@ input[type="checkbox"] {
 .analysis-dock-summary .summary-value {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* At narrow workspace widths the summary would take the last tab's room.
+   Keep the tabs and panel controls; the terminal header/status bar already
+   carry the same session state. */
+@container (max-width: 560px) {
+  .summary-card.analysis-dock-summary {
+    display: none;
+  }
 }
 
 .analysis-dock-actions {
@@ -3348,12 +3359,20 @@ input[type="checkbox"] {
   display: none;
 }
 
-/* Queried against .workspace, which is what actually gets narrow. Below this
-   the tab strip is scrolling for room, and the AI panel button can step aside
-   because it already has an entry in the ⋯ menu wired to the same handler.
-   Decode stays: it is not in that menu, and it is the numeral-decode toggle. */
+/* Queried against .workspace, which is what actually gets narrow. Below 700
+   the AI panel button steps aside because the ⋯ menu already has the same
+   handler. At 560 the terminal-only toolbar controls fold into that menu too:
+   the session capsule and Copy/Export get the width instead of disappearing. */
 @container (max-width: 700px) {
   .header-toolbar > #header-ai-panel-btn {
+    display: none;
+  }
+}
+
+@container (max-width: 560px) {
+  .workspace[data-active-tab="terminal"] #terminal-timestamp-toggle,
+  .workspace[data-active-tab="terminal"] #terminal-log-shield-toggle,
+  .workspace[data-active-tab="terminal"] #decode-toggle {
     display: none;
   }
 }
@@ -3426,21 +3445,6 @@ input[type="checkbox"] {
   min-width: 0;
 }
 
-/* The rail reopens the last tool, so the way back to the card list lives in
-   the tool's own header. It is absent from non-tool modes. */
-.toolset-back-btn {
-  display: none;
-  flex-shrink: 0;
-  margin-left: 6px;
-}
-
-.workspace[data-toolset-back="true"][data-active-tab="iperf"] .toolset-back-btn,
-.workspace[data-toolset-back="true"][data-active-tab="sms-pdu"] .toolset-back-btn,
-.workspace[data-toolset-back="true"][data-active-tab="file-xfer"] .toolset-back-btn,
-.workspace[data-toolset-back="true"][data-active-tab="usb-tree"] .toolset-back-btn {
-  display: inline-flex;
-}
-
 /* Open sessions sit between the mode name and Copy/Export. Three pills at most
    are painted; the rest live in the +N menu. The strip may give width back
    before the action buttons, while each label ellipsizes inside its own pill. */
@@ -3469,41 +3473,37 @@ input[type="checkbox"] {
 /* Narrow-workspace degradation. The widths are the queried container width —
    the workspace's content box, which is its clientWidth less its own 8px side
    padding — not the window width: the sidebar is draggable, so the header runs
-   out of room before the window does. With the tab strip gone the box competes
-   with the toolbar's six 28px controls and the header's own 8px gap, so both tiers sit
-   far below where they used to.
-   The terminal group no longer has one fixed-width pill: up to three session
-   tabs shrink together before the group runs out of room. Scan results remain
-   its elastic item, and labels ellipsize inside the 88px pill floor. Everything
-   else holds its width, so the tiers below keep Export and the editor's ✕ from
-   being silently clipped by .header-context's overflow. */
+   out of room before the window does.
+   The terminal group keeps a session capsule and Copy/Export at every width.
+   The session strip gives width back first (renderer.js folds multiple pills
+   into the All sessions launcher when they stop fitting), then secondary row
+   actions and toolbar switches move into the always-visible ⋯ menu. The mode
+   name stays, so the header still says which workspace is on screen. */
 @container (max-width: 700px) {
-  /* Clear Range is the widest of the terminal's three and has the line context
-     menu and Esc as equivalents. Dropping it takes that group's floor from
-     447px to 375px. */
+  /* Clear Range has the line context menu and Esc as equivalents. */
   .header-context .clear-range-btn {
     display: none;
   }
+}
 
-  /* Keep the way back available once the tool name has taken the room. */
-  .toolset-back-btn .toolset-back-label {
+@container (max-width: 400px) {
+  /* Split and Launch Agent move to ⋯; Copy and Export are the row's primary
+     log actions and stay on the line. The capsule may ellipsize all the way to
+     its status dot and close control instead of clipping off the row. */
+  .header-context-group[data-context="terminal"] .terminal-split-btn,
+  .header-context-group[data-context="terminal"] .header-agent-btn {
     display: none;
   }
 
-  .toolset-back-btn {
-    width: 28px;
-    padding: 0;
-    justify-content: center;
+  .header-context .terminal-session-tab {
+    min-width: 0;
   }
 }
 
-/* Below this even the reduced group stops fitting, and a half-clipped Export is
-   worse than none: everything but the name steps aside. The name stays — with
-   the tabs gone it is the only place the workspace says which mode it is on.
-   !important to beat the children's own display rules and the [data-active-tab]
-   show rule above, the same way .panel does. */
+/* Other modes keep their previous narrow-width rule: once the mode name no
+   longer leaves room for their extras, the name is the whole header. */
 @container (max-width: 640px) {
-  .header-context-group > :not(.header-mode-name) {
+  .header-context-group:not([data-context="terminal"]) > :not(.header-mode-name) {
     display: none !important;
   }
 }
@@ -3628,6 +3628,63 @@ input[type="checkbox"] {
 
 .menu-item.hidden {
   display: none;
+}
+
+.menu-item.menu-toggle-item {
+  position: relative;
+  padding-left: 24px;
+}
+
+.menu-item.menu-toggle-item::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(var(--line-rgb), 0.55);
+  border-radius: 50%;
+  background: transparent;
+  transform: translateY(-50%);
+}
+
+.menu-item.menu-toggle-item[aria-checked="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.18);
+}
+
+.header-compact-count {
+  display: inline-block;
+  min-width: 14px;
+  margin-left: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.header-compact-count.hidden {
+  display: none;
+}
+
+/* Narrow header controls live here instead of vanishing. Each item mirrors the
+   direct button it replaces and is shown only while that button is folded. */
+.header-overflow-menu .header-compact-menu-item {
+  display: none;
+}
+
+@container (max-width: 560px) {
+  .workspace[data-active-tab="terminal"] .header-overflow-menu .header-compact-toolbar {
+    display: block;
+  }
+}
+
+@container (max-width: 400px) {
+  .workspace[data-active-tab="terminal"] .header-overflow-menu .header-compact-row {
+    display: block;
+  }
 }
 
 .action-export-path {
@@ -4336,6 +4393,101 @@ input[type="checkbox"] {
 .xterm-slot {
   width: 100%;
   height: 100%;
+}
+
+/* Embedded RDP: the session keeps its normal terminal slot, but paints the
+   remote desktop on a canvas once the first framebuffer update arrives. */
+.xterm-slot.is-rdp {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.xterm-slot.is-rdp .xterm {
+  display: none;
+}
+
+.terminal-live-body.is-rdp {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.terminal-live-body.is-rdp .xterm-line-numbers,
+.terminal-live-panel.is-rdp .track-rail {
+  display: none;
+}
+
+.xterm-host.is-rdp-active.has-markers .xterm-slot {
+  width: 100%;
+}
+
+.xterm-host.is-split.is-rdp-active.has-markers {
+  padding-right: 0;
+}
+
+/* Log, decode and line tools belong to terminal text and have no value while
+   a remote desktop canvas owns the pane. Split and Agent stay available. */
+.workspace.is-rdp-active #at-status-pill,
+.workspace.is-rdp-active #terminal-timestamp-toggle,
+.workspace.is-rdp-active #terminal-log-shield-toggle,
+.workspace.is-rdp-active #decode-toggle,
+.workspace.is-rdp-active #clear-line-selection-head,
+.workspace.is-rdp-active #copy-terminal-log,
+.workspace.is-rdp-active #export-terminal-log,
+.workspace.is-rdp-active #header-clear-terminal,
+.workspace.is-rdp-active #header-clear-range,
+.workspace.is-rdp-active #header-export-log,
+.workspace.is-rdp-active #header-toggle-timestamps,
+.workspace.is-rdp-active #header-toggle-log-shield,
+.workspace.is-rdp-active #header-toggle-decode {
+  display: none !important;
+}
+
+.rdp-surface {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.rdp-surface-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(80%, 520px);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--surface-muted-rgb), 0.94);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.rdp-surface-status.is-error {
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  color: var(--danger);
+}
+
+.rdp-surface-status.hidden { display: none; }
+
+.rdp-canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000;
+  outline: none;
+}
+
+.rdp-canvas:focus-visible {
+  outline: 2px solid rgba(var(--accent-blue-rgb), 0.72);
+  outline-offset: -2px;
 }
 
 /* ── Split terminal ─────────────────────────────────────────────────── */
@@ -6536,7 +6688,7 @@ input[type="checkbox"] {
    section's collapsible groups on the right. Groups fold to their header
    bar the same way the sidebar blocks do, so a long rule list or model
    toolbar cannot stretch the page into one endless scroll. */
-.settings-window-wide {
+.settings-window.settings-window-wide {
   width: min(1080px, calc(100vw - 32px));
   max-height: min(780px, calc(100vh - 32px));
 }
@@ -7736,11 +7888,13 @@ input[type="checkbox"] {
   margin-top: 10px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  display: grid;
+  gap: 8px;
   text-align: left;
+}
+
+.about-update > .action-btn {
+  justify-self: start;
 }
 
 .about-update-copy {
@@ -7758,6 +7912,7 @@ input[type="checkbox"] {
   color: var(--text-dim);
   font-size: 11px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .about-update-status.is-available {
@@ -7772,7 +7927,7 @@ input[type="checkbox"] {
   flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 6px;
 }
 
@@ -8310,6 +8465,15 @@ input[type="checkbox"] {
 }
 
 /* RDP command display */
+.ns-rdp-mode-note {
+  margin: 6px 14px 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ns-rdp-mode-note.hidden { display: none; }
+
 .ns-rdp-command {
   margin-top: 8px;
   padding: 8px 0 0;
@@ -10464,6 +10628,22 @@ input[type="checkbox"] {
   margin-top: 3px;
   color: var(--text-dim);
   font-size: 9.5px;
+}
+
+.ai-chat-command-send {
+  margin-top: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-command-error {
+  display: block;
+  margin-top: 3px;
+  color: var(--danger);
+  font-size: 9.5px;
+  overflow-wrap: anywhere;
 }
 
  .ai-chat-sources {

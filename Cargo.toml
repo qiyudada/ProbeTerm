@@ -46,6 +46,8 @@ serde_yaml = "0.9"
 tempfile = "3"
 dirs = "5"
 flate2 = "1"
+ironrdp-client = { version = "0.3", features = ["native-tls"] }
+ironrdp-pdu = "0.12"
 
 [workspace.lints.clippy]
 # ProbeXError carries structured details by design and crosses every boundary.

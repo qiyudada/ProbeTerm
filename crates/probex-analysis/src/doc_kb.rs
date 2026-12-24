@@ -57,7 +57,7 @@ impl KnowledgeStore {
         self.ensure()?;
         let mut files = Vec::new();
         collect_documents(&self.root, &self.root, &mut files)?;
-        files.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+        files.sort_by_key(|a| a.name.to_lowercase());
         Ok(files)
     }
 
@@ -789,7 +789,7 @@ mod tests {
         let source = dir.path().join("notes.txt");
         std::fs::write(&source, "alpha").unwrap();
         let store = KnowledgeStore::new(dir.path().join("knowledge"));
-        store.import_paths(&[source.clone()]).unwrap();
+        store.import_paths(std::slice::from_ref(&source)).unwrap();
         store.import_paths(&[source]).unwrap();
         let names: Vec<String> = store
             .list()

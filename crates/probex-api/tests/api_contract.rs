@@ -1589,6 +1589,153 @@ async fn telnet_session_through_router() {
 }
 
 #[cfg(unix)]
+#[tokio::test]
+async fn rdp_launch_starts_the_native_client_without_returning_the_password() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let h = harness();
+    let tools_dir = h.state.ctx.workspace_dir.join("tools");
+    std::fs::create_dir_all(&tools_dir).unwrap();
+    let script = h._dir.path().join("fake-rdp.sh");
+    std::fs::write(
+        &script,
+        "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/rdp-args.txt\"\n",
+    )
+    .unwrap();
+    let mut permissions = std::fs::metadata(&script).unwrap().permissions();
+    permissions.set_mode(0o755);
+    std::fs::set_permissions(&script, permissions).unwrap();
+    let command = serde_json::to_string(&script.display().to_string()).unwrap();
+    std::fs::write(
+        tools_dir.join("rdp.toml"),
+        format!(
+            "name = \"rdp\"\nprovides = [\"rdp.launch\"]\nfeature = \"tool rdp\"\ninstall_hint = \"test\"\ncommand = {command}\n"
+        ),
+    )
+    .unwrap();
+
+    let (status, launched, text) = call(
+        &h,
+        "POST",
+        "/api/rdp/launch",
+        Some(TOKEN),
+        Some(json!({
+            "host": "10.0.0.5",
+            "port": 3390,
+            "username": "admin",
+            "password": "s3cret",
+            "fullscreen": true
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{text}");
+    assert!(launched["pid"].as_u64().unwrap() > 0, "{launched}");
+    assert_eq!(launched["host"], "10.0.0.5");
+    assert_eq!(launched["port"], 3390);
+    assert!(
+        !launched.to_string().contains("s3cret"),
+        "the launch response must not echo the password: {launched}"
+    );
+
+    let args_path = h._dir.path().join("rdp-args.txt");
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while Instant::now() < deadline && !args_path.exists() {
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    let args = std::fs::read_to_string(&args_path).unwrap();
+    for expected in [
+        "/v:10.0.0.5:3390",
+        "/u:admin",
+        "/p:s3cret",
+        "/cert:ignore",
+        "/f",
+    ] {
+        assert!(
+            args.lines().any(|arg| arg == expected),
+            "{expected}: {args:?}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn rdp_connect_requires_credentials_before_starting_a_session() {
+    let h = harness();
+    let (status, body, text) = call(
+        &h,
+        "POST",
+        "/api/rdp/connect",
+        Some(TOKEN),
+        Some(json!({"host": "10.0.0.5", "port": 3389})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{text}");
+    assert!(
+        body["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("username"),
+        "{body}"
+    );
+    assert!(
+        h.state.service.sessions().is_empty(),
+        "a refused request must not allocate a session"
+    );
+
+    let (status, _, text) = call(
+        &h,
+        "POST",
+        "/api/rdp/missing/input",
+        Some(TOKEN),
+        Some(json!({"type": "key", "scancode": 30, "down": true})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "{text}");
+}
+
+#[tokio::test]
+async fn rdp_disconnect_confirms_client_shutdown_and_removes_the_session() {
+    let h = harness();
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    drop(listener);
+    let (status, session, text) = call(
+        &h,
+        "POST",
+        "/api/rdp/connect",
+        Some(TOKEN),
+        Some(json!({
+            "host": "127.0.0.1",
+            "port": port,
+            "username": "admin",
+            "password": "secret"
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{text}");
+    assert_eq!(session["type"], "rdp");
+    assert_eq!(session["rdpPort"], port);
+    let id = session["sessionId"].as_str().unwrap().to_string();
+
+    let (status, closed, text) = call(
+        &h,
+        "POST",
+        &format!("/api/rdp/{id}/disconnect"),
+        Some(TOKEN),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{text}");
+    assert_eq!(closed["closed"], true, "{closed}");
+    assert!(h.state.service.session(&id).is_none());
+    let (_, sessions, _) = call(&h, "GET", "/api/sessions", Some(TOKEN), None).await;
+    assert!(sessions["sessions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|session| session["sessionId"] != id));
+}
+
+#[cfg(unix)]
 #[tokio::test(flavor = "multi_thread")]
 async fn raw_transfer_runs_inside_held_session() {
     let Some(pty) = socat() else { return };
@@ -2367,9 +2514,25 @@ async fn ai_chat_history_round_trips_through_the_api() {
             "chat": {
                 "title": "",
                 "sessionId": "sess_1",
+                "targetSessionId": "sess_1",
                 "messages": [
                     { "role": "user", "text": "at+csq是什么意思" },
-                    { "role": "assistant", "tool": "local", "text": "查询信号质量。" }
+                    {
+                        "role": "assistant",
+                        "tool": "local",
+                        "sessionId": "sess_1",
+                        "targetLabel": "COM5 @ 115200",
+                        "text": "查询信号质量。",
+                        "commands": [
+                            {
+                                "cmd": "AT+CSQ",
+                                "desc": "query signal quality",
+                                "risk": "safe",
+                                "sentAt": "2026-12-23T10:00:00.000Z",
+                                "sentLines": 1
+                            }
+                        ]
+                    }
                 ]
             }
         })),
@@ -2381,7 +2544,18 @@ async fn ai_chat_history_round_trips_through_the_api() {
 
     let (status, loaded, text) = call(&h, "GET", "/api/ai/chats/chat_1", Some(TOKEN), None).await;
     assert_eq!(status, StatusCode::OK, "{text}");
+    assert_eq!(loaded["chat"]["targetSessionId"], "sess_1");
     assert_eq!(loaded["chat"]["messages"][1]["text"], "查询信号质量。");
+    assert_eq!(loaded["chat"]["messages"][1]["sessionId"], "sess_1");
+    assert_eq!(
+        loaded["chat"]["messages"][1]["targetLabel"],
+        "COM5 @ 115200"
+    );
+    assert_eq!(
+        loaded["chat"]["messages"][1]["commands"][0]["sentAt"],
+        "2026-12-23T10:00:00.000Z"
+    );
+    assert_eq!(loaded["chat"]["messages"][1]["commands"][0]["sentLines"], 1);
 
     let (status, _, text) = call(&h, "GET", "/api/ai/chats/missing", Some(TOKEN), None).await;
     assert_eq!(status, StatusCode::NOT_FOUND, "{text}");
@@ -2390,4 +2564,58 @@ async fn ai_chat_history_round_trips_through_the_api() {
         call(&h, "DELETE", "/api/ai/chats/chat_1", Some(TOKEN), None).await;
     assert_eq!(status, StatusCode::OK, "{text}");
     assert_eq!(deleted["ok"], true);
+}
+
+#[tokio::test]
+async fn storage_status_and_cleanup_bound_runtime_artifacts() {
+    use std::fs::{self, OpenOptions};
+    use std::time::{Duration, SystemTime};
+
+    let h = harness();
+    let old_log = h.state.ctx.output_dir.join("logs").join("old.log");
+    fs::create_dir_all(old_log.parent().unwrap()).unwrap();
+    fs::write(&old_log, b"old log bytes").unwrap();
+    OpenOptions::new()
+        .write(true)
+        .open(&old_log)
+        .unwrap()
+        .set_modified(SystemTime::now() - Duration::from_secs(31 * 86_400))
+        .unwrap();
+
+    let export = h.state.ctx.user_data_dir.join("exports").join("keep.log");
+    fs::create_dir_all(export.parent().unwrap()).unwrap();
+    fs::write(&export, b"keep").unwrap();
+    OpenOptions::new()
+        .write(true)
+        .open(&export)
+        .unwrap()
+        .set_modified(SystemTime::now() - Duration::from_secs(31 * 86_400))
+        .unwrap();
+
+    let (status, report, text) = call(&h, "GET", "/api/storage/status", Some(TOKEN), None).await;
+    assert_eq!(status, StatusCode::OK, "{text}");
+    assert_eq!(report["retentionDays"], 30);
+    assert!(report["totalBytes"].as_u64().unwrap() >= 17);
+    assert!(report["categories"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|item| item["key"] == "logs" && item["bytes"].as_u64().unwrap() >= 13));
+
+    let (status, cleaned, text) = call(
+        &h,
+        "POST",
+        "/api/storage/cleanup",
+        Some(TOKEN),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{text}");
+    assert!(cleaned["removedEntries"].as_u64().unwrap() >= 1);
+    assert!(cleaned["reclaimedBytes"].as_u64().unwrap() >= 13);
+    assert!(!old_log.exists());
+    assert!(
+        export.is_file(),
+        "explicit exports must never be auto-deleted"
+    );
 }

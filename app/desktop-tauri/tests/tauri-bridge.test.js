@@ -184,6 +184,44 @@ test('event socket delivers JSON events and serial frames with gap detection', a
   assert.equal(messages[2].gap, 2, 'two dropped chunks must be reported');
 });
 
+test('event socket decodes RDP patch frames and tracks their sequence independently', async () => {
+  const { window, channels } = loadBridge((cmd) => (cmd === 'events_subscribe' ? 8 : null));
+  const socket = new window.WebSocket(config.wsUrl);
+  const messages = [];
+  socket.addEventListener('message', (event) => messages.push(event.data));
+  await new Promise((resolve) => socket.addEventListener('open', resolve));
+  const channel = channels[channels.length - 1];
+  const frame = (seq, pixels) => {
+    const sid = new TextEncoder().encode('rdp_1');
+    const buf = new ArrayBuffer(11 + sid.length + 12 + pixels.length);
+    const view = new DataView(buf);
+    view.setUint8(0, 2);
+    view.setBigUint64(1, BigInt(seq), true);
+    view.setUint16(9, sid.length, true);
+    new Uint8Array(buf, 11).set(sid);
+    const fields = 11 + sid.length;
+    [640, 480, 10, 20, 2, 1].forEach((value, index) => {
+      view.setUint16(fields + index * 2, value, true);
+    });
+    new Uint8Array(buf, fields + 12).set(pixels);
+    return buf;
+  };
+  channel.onmessage(frame(1, [1, 2, 3, 4, 5, 6, 7, 8]));
+  channel.onmessage(frame(4, [9, 10, 11, 12, 13, 14, 15, 16]));
+
+  assert.equal(messages[0].type, 'rdp.frame');
+  assert.equal(messages[0].sessionId, 'rdp_1');
+  assert.equal(messages[0].width, 640);
+  assert.equal(messages[0].height, 480);
+  assert.equal(messages[0].x, 10);
+  assert.equal(messages[0].y, 20);
+  assert.equal(messages[0].patchWidth, 2);
+  assert.equal(messages[0].patchHeight, 1);
+  assert.deepEqual([...messages[0].pixels], [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(messages[0].gap, 0);
+  assert.equal(messages[1].gap, 2, 'dropped RDP patches must trigger a redraw');
+});
+
 test('event socket sends terminal input through the direct input command in order', async () => {
   const { window, calls } = loadBridge((cmd) => (cmd === 'events_subscribe' ? 11 : null));
   const socket = new window.WebSocket(config.wsUrl);

@@ -757,21 +757,70 @@ fn truncate_prompt_section(text: &str, max_tokens: usize, keep_tail: bool) -> St
     }
 }
 
+fn compact_decimal(value: &str) -> String {
+    value
+        .parse::<f64>()
+        .ok()
+        .filter(|number| number.fract() == 0.0)
+        .map(|number| format!("{number:.0}"))
+        .unwrap_or_else(|| value.to_string())
+}
+
+fn flow_control_label(meta: &Value) -> String {
+    let Some(control) = meta.get("flowControl") else {
+        return String::new();
+    };
+    if let Some(text) = control.as_str() {
+        return text.trim().to_string();
+    }
+    let Some(object) = control.as_object() else {
+        return control.to_string();
+    };
+    let mut active = Vec::new();
+    for (key, label) in [
+        ("xonxoff", "XON/XOFF"),
+        ("rtscts", "RTS/CTS"),
+        ("dsrdtr", "DSR/DTR"),
+    ] {
+        if object.get(key).and_then(Value::as_bool) == Some(true) {
+            active.push(label);
+        }
+    }
+    if active.is_empty() {
+        "none".into()
+    } else {
+        active.join(", ")
+    }
+}
+
 pub fn build_ai_prompt(opts: &PromptInput) -> String {
     let budget = opts.token_budget.max(600);
     let mut head: Vec<String> = vec![
         "## Role".into(),
-        "You are an embedded Linux debugging assistant. The user is debugging a module via a serial terminal. You have access to the local SDK source code. Reply in the same language as the user's question.".into(),
+        "You are an embedded Linux debugging assistant. The user is debugging a module through a selected ProbeTerm session (serial, SSH, Telnet or ADB). Use the session details, recent output and local knowledge as evidence. Reply in the same language as the user's question.".into(),
         String::new(),
     ];
     let m = opts.session_meta;
     let port = s(m, "port");
-    if !port.is_empty() {
+    let host = s(m, "host");
+    let kind = s(m, "type");
+    let st = s(m, "state");
+    let has_session = m.as_object().is_some_and(|object| !object.is_empty());
+    let serial_kind = kind.eq_ignore_ascii_case("serial");
+    let remote_kind = matches!(
+        kind.to_ascii_lowercase().as_str(),
+        "ssh" | "telnet" | "adb" | "rdp"
+    );
+    if !has_session {
+        head.push("### Target Session".into());
+        head.push("- No live session is selected. Use only the question and local knowledge; do not claim to have read a port or sent commands.".into());
+        head.push(String::new());
+    } else if !port.is_empty() && (serial_kind || host.is_empty()) {
         let baud = s(m, "baudrate");
         let bytesize = s(m, "bytesize");
         let parity = s(m, "parity");
-        let stopbits = s(m, "stopbits");
-        head.push("### Active Serial Session".into());
+        let stopbits = compact_decimal(&s(m, "stopbits"));
+        head.push("### Target Serial Session".into());
         head.push(format!(
             "- Port: {port} @ {} {}{}{}",
             if baud.is_empty() { "?" } else { &baud },
@@ -779,20 +828,96 @@ pub fn build_ai_prompt(opts: &PromptInput) -> String {
             if parity.is_empty() { "N" } else { &parity },
             if stopbits.is_empty() { "1" } else { &stopbits },
         ));
-        let kind = s(m, "type");
-        let st = s(m, "state");
         head.push(format!(
             "- Type: {}  State: {}",
             if kind.is_empty() { "serial" } else { &kind },
             if st.is_empty() { "unknown" } else { &st }
         ));
-        let module = s(m, "module");
+        let line_ending = s(m, "lineEnding");
+        if !line_ending.is_empty() {
+            head.push(format!("- Line ending: {line_ending}"));
+        }
+        let flow_control = flow_control_label(m);
+        if !flow_control.is_empty() {
+            head.push(format!("- Flow control: {flow_control}"));
+        }
+        let module = s(m, "moduleHint");
+        let module = if module.is_empty() {
+            s(m, "module")
+        } else {
+            module
+        };
         if !module.is_empty() {
             head.push(format!("- Module: {module}"));
         }
         let firmware = s(m, "firmware");
         if !firmware.is_empty() {
             head.push(format!("- Firmware: {firmware}"));
+        }
+        let board = s(m, "boardId");
+        if !board.is_empty() {
+            head.push(format!("- Board: {board}"));
+        }
+        let log_bytes = s(m, "logBytes");
+        if !log_bytes.is_empty() {
+            head.push(format!("- Received bytes in this session: {log_bytes}"));
+        }
+        let last_error = s(m, "lastError");
+        if !last_error.is_empty() {
+            head.push(format!("- Last session error: {last_error}"));
+        }
+        head.push(String::new());
+    } else if remote_kind || !host.is_empty() {
+        let remote_port = s(m, "sshPort");
+        head.push("### Target Remote Session".into());
+        head.push(format!(
+            "- Host: {}",
+            if remote_port.is_empty() {
+                host.clone()
+            } else {
+                format!("{host}:{remote_port}")
+            }
+        ));
+        head.push(format!(
+            "- Type: {}  State: {}",
+            if kind.is_empty() { "ssh" } else { &kind },
+            if st.is_empty() { "unknown" } else { &st }
+        ));
+        let username = s(m, "username");
+        if !username.is_empty() {
+            head.push(format!("- User: {username}"));
+        }
+        let command = s(m, "command");
+        if !command.is_empty() {
+            head.push(format!("- Startup command: {command}"));
+        }
+        let log_bytes = s(m, "logBytes");
+        if !log_bytes.is_empty() {
+            head.push(format!("- Received bytes in this session: {log_bytes}"));
+        }
+        let last_error = s(m, "lastError");
+        if !last_error.is_empty() {
+            head.push(format!("- Last session error: {last_error}"));
+        }
+        head.push(String::new());
+    } else {
+        head.push("### Target Session".into());
+        head.push(format!(
+            "- Type: {}  State: {}",
+            if kind.is_empty() { "unknown" } else { &kind },
+            if st.is_empty() { "unknown" } else { &st }
+        ));
+        let shell = s(m, "shell");
+        if !shell.is_empty() {
+            head.push(format!("- Shell: {shell}"));
+        }
+        let cwd = s(m, "cwd");
+        if !cwd.is_empty() {
+            head.push(format!("- Working directory: {cwd}"));
+        }
+        let last_error = s(m, "lastError");
+        if !last_error.is_empty() {
+            head.push(format!("- Last session error: {last_error}"));
         }
         head.push(String::new());
     }
@@ -814,7 +939,7 @@ pub fn build_ai_prompt(opts: &PromptInput) -> String {
         "{".into(),
         "  \"answer\": \"Your analysis and answer in Markdown\",".into(),
         "  \"commands\": [".into(),
-        "    {\"cmd\": \"shell command\", \"desc\": \"what it does\", \"risk\": \"safe|caution|dangerous\"}".into(),
+        "    {\"cmd\": \"one command appropriate for the selected session\", \"desc\": \"what it does\", \"risk\": \"safe|caution|dangerous\"}".into(),
         "  ],".into(),
         "  \"codeRefs\": [".into(),
         "    {\"file\": \"relative/path\", \"line\": 42, \"snippet\": \"relevant code\"}".into(),
@@ -823,6 +948,9 @@ pub fn build_ai_prompt(opts: &PromptInput) -> String {
         "}".into(),
         "```".into(),
         String::new(),
+        "Provide at most 8 commands. If no command is needed, return an empty commands array.".into(),
+        "Match commands to the selected session: use AT commands for an AT serial port and shell commands for a shell session.".into(),
+        "Commands are suggestions only. ProbeTerm sends a command to the selected session only after the user confirms it. Never claim a command has already run or that a live reply was observed unless it appears in the provided context.".into(),
         "Risk levels: \"safe\" = read-only, \"caution\" = may write config, \"dangerous\" = destructive (rm, reboot, flash, fw_setenv).".into(),
     ];
 
@@ -899,7 +1027,7 @@ pub fn build_ai_prompt(opts: &PromptInput) -> String {
 
     let mut lines = head;
     lines.extend(middle);
-    lines.extend(tail.drain(..));
+    lines.append(&mut tail);
     lines.join("\n")
 }
 
@@ -1672,13 +1800,29 @@ pub async fn ask(State(state): State<ApiState>, JsonBody(body): JsonBody) -> Api
             )
             .await;
             let session = state.service.session(&s(&body, "sessionId"));
+            let include_log = body.get("includeLog") != Some(&json!(false));
+            let log_bytes = session
+                .as_ref()
+                .map(|session| session.log_total())
+                .unwrap_or(0);
             let meta = session
                 .as_ref()
-                .map(|s| s.public())
+                .map(|session| {
+                    let mut meta = session.public();
+                    let info = session.info();
+                    if let Some(object) = meta.as_object_mut() {
+                        if !info.module_hint.trim().is_empty() {
+                            object.insert("moduleHint".into(), json!(info.module_hint.trim()));
+                        }
+                        object.insert("logBytes".into(), json!(log_bytes));
+                    }
+                    meta
+                })
                 .unwrap_or_else(|| json!({}));
-            let log_text = match (&session, body.get("includeLog") != Some(&json!(false))) {
+            let log_text = match (&session, include_log) {
                 (Some(session), true) => {
-                    String::from_utf8_lossy(&session.log_snapshot().1).into_owned()
+                    let (_, bytes) = session.log_snapshot();
+                    String::from_utf8_lossy(&bytes).into_owned()
                 }
                 _ => String::new(),
             };
@@ -1980,7 +2124,7 @@ pub async fn gguf_download(State(state): State<ApiState>, JsonBody(body): JsonBo
     let supplied_name = s(&body, "name");
     let url_name = parsed
         .path_segments()
-        .and_then(|segments| segments.last())
+        .and_then(|mut segments| segments.next_back())
         .unwrap_or("");
     let name = safe_gguf_name(if supplied_name.trim().is_empty() {
         url_name
@@ -2475,6 +2619,137 @@ mod tests {
     }
 
     #[test]
+    fn prompt_includes_target_port_details_and_confirmation_guard() {
+        let prompt = build_ai_prompt(&PromptInput {
+            question: "Why did the PDN fail?",
+            hwinfo_markdown: "",
+            session_meta: &json!({
+                "sessionId": "ser_1",
+                "type": "serial",
+                "state": "connected",
+                "port": "COM5",
+                "baudrate": 115200,
+                "bytesize": 8,
+                "parity": "N",
+                "stopbits": 1,
+                "lineEnding": "crlf",
+                "flowControl": "none",
+                "moduleHint": "Quectel EC200A",
+                "boardId": "board-1",
+                "logBytes": 4096,
+            }),
+            session_log_text: "RDY\nAT+CPIN?\n+CME ERROR: 10\n",
+            log_lines: 50,
+            workspace_paths: &[],
+            extra_context: "EC200A PIN 10 means SIM not inserted.",
+            previous_history: &[],
+            token_budget: LOCAL_PROMPT_TOKEN_BUDGET,
+        });
+        assert!(prompt.contains("### Target Serial Session"));
+        assert!(prompt.contains("- Port: COM5 @ 115200 8N1"));
+        assert!(prompt.contains("- Module: Quectel EC200A"));
+        assert!(prompt.contains("- Board: board-1"));
+        assert!(prompt.contains("- Line ending: crlf"));
+        assert!(prompt.contains("- Received bytes in this session: 4096"));
+        assert!(prompt.contains("Commands are suggestions only"));
+        assert!(prompt.contains("only after the user confirms it"));
+
+        let no_session = build_ai_prompt(&PromptInput {
+            question: "What does EC200A error 10 mean?",
+            hwinfo_markdown: "",
+            session_meta: &json!({}),
+            session_log_text: "",
+            log_lines: 50,
+            workspace_paths: &[],
+            extra_context: "",
+            previous_history: &[],
+            token_budget: LOCAL_PROMPT_TOKEN_BUDGET,
+        });
+        assert!(no_session.contains("No live session is selected"));
+    }
+
+    #[test]
+    fn prompt_keeps_remote_sessions_out_of_the_serial_branch() {
+        for (kind, host, remote_port, command) in [
+            ("ssh", "192.0.2.10", "22", "exec \"${SHELL:-/bin/sh}\" -l"),
+            ("telnet", "192.0.2.20", "2323", ""),
+            ("adb", "R58M123ABC", "", "interactive"),
+        ] {
+            let prompt = build_ai_prompt(&PromptInput {
+                question: "What is the next diagnostic step?",
+                hwinfo_markdown: "",
+                session_meta: &json!({
+                    "sessionId": format!("{kind}_1"),
+                    "type": kind,
+                    "state": "connected",
+                    "port": if remote_port.is_empty() { host.to_string() } else { format!("{host}:{remote_port}") },
+                    "host": host,
+                    "sshPort": if remote_port.is_empty() { None } else { Some(remote_port.parse::<u16>().unwrap()) },
+                    "username": "root",
+                    "command": command,
+                    "logBytes": 128,
+                }),
+                session_log_text: "",
+                log_lines: 50,
+                workspace_paths: &[],
+                extra_context: "",
+                previous_history: &[],
+                token_budget: LOCAL_PROMPT_TOKEN_BUDGET,
+            });
+            assert!(
+                prompt.contains("### Target Remote Session"),
+                "{kind}: {prompt}"
+            );
+            assert!(
+                !prompt.contains("### Target Serial Session"),
+                "{kind}: {prompt}"
+            );
+            assert!(
+                prompt.contains(&format!("- Host: {host}")),
+                "{kind}: {prompt}"
+            );
+            assert!(
+                prompt.contains(&format!("- Type: {kind}")),
+                "{kind}: {prompt}"
+            );
+            assert!(prompt.contains("- User: root"), "{kind}: {prompt}");
+            assert!(
+                prompt.contains("- Received bytes in this session: 128"),
+                "{kind}: {prompt}"
+            );
+        }
+    }
+
+    #[test]
+    fn serial_prompt_formats_numeric_framing_and_flow_control() {
+        let prompt = build_ai_prompt(&PromptInput {
+            question: "Check the modem.",
+            hwinfo_markdown: "",
+            session_meta: &json!({
+                "sessionId": "ser_float",
+                "type": "serial",
+                "state": "connected",
+                "port": "/dev/ttyUSB0",
+                "baudrate": 921600,
+                "bytesize": 8,
+                "parity": "N",
+                "stopbits": 1.0,
+                "flowControl": { "xonxoff": false, "rtscts": true, "dsrdtr": false },
+            }),
+            session_log_text: "",
+            log_lines: 50,
+            workspace_paths: &[],
+            extra_context: "",
+            previous_history: &[],
+            token_budget: LOCAL_PROMPT_TOKEN_BUDGET,
+        });
+        assert!(prompt.contains("- Port: /dev/ttyUSB0 @ 921600 8N1\n"));
+        assert!(prompt.contains("- Flow control: RTS/CTS"));
+        assert!(!prompt.contains("N1.0"));
+        assert!(!prompt.contains("\"rtscts\""));
+    }
+
+    #[test]
     fn section_truncation_keeps_utf8_intact() {
         let text = "中文测试".repeat(200);
         assert!(estimate_tokens(&text) >= 800);
@@ -2616,7 +2891,7 @@ mod tests {
             text: "STATUS_LED = GPIO5_IO19".into(),
             matched_terms: vec!["status_led".into(), "gpio5_io19".into()],
         };
-        let prompt = knowledge_context(&[hit.clone()]);
+        let prompt = knowledge_context(std::slice::from_ref(&hit));
         assert!(prompt.contains("pinmux.md"));
         assert!(prompt.contains("line 42"));
         assert!(prompt.contains("GPIO5_IO19"));

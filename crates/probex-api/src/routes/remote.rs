@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use axum::extract::{Path, State};
 use axum::response::Response;
+use bytes::Bytes;
 use probex_device::protocols::adb::{self, AdbConnectOptions, AdbSession};
 use probex_device::protocols::common::{
     CancelFlag, SessionEvent, TransferControl, TransferProgress,
@@ -92,7 +93,14 @@ pub(crate) fn ssh_of(session: &Session) -> Option<SshSession> {
             .as_any()
             .downcast_ref::<SshTransport>()
             .map(|t| t.0.clone()),
-        Transport::Serial(_) | Transport::Local(_) => None,
+        Transport::Serial(_) | Transport::Local(_) | Transport::Rdp(_) => None,
+    }
+}
+
+pub(crate) fn rdp_of(session: &Session) -> Option<Arc<rdp::RdpClientHandle>> {
+    match session.transport()? {
+        Transport::Rdp(handle) => Some(handle),
+        _ => None,
     }
 }
 
@@ -143,6 +151,76 @@ fn pump(state: &ApiState, session: Arc<Session>, mut events: mpsc::Receiver<Sess
                 }
             }
         }
+    });
+}
+
+/// Forward IronRDP connection state and dirty regions into ProbeTerm's event
+/// bus. Session removal still runs through the regular `disconnect` path.
+fn pump_rdp(state: &ApiState, session: Arc<Session>, mut events: mpsc::Receiver<rdp::RdpEvent>) {
+    let bus = state.service.bus().clone();
+    let service = state.service.clone();
+    tokio::spawn(async move {
+        let mut recent_saved = false;
+        while let Some(event) = events.recv().await {
+            match event {
+                rdp::RdpEvent::Connected => {
+                    if service.session(&session.id).is_some() {
+                        session.set_state("connected", None);
+                        if !recent_saved {
+                            let info = session.info();
+                            service.recent_add(&json!({
+                                "type": "rdp",
+                                "host": info.host.unwrap_or_default(),
+                                "rdpPort": info.remote_port.unwrap_or(3389),
+                                "username": info.username.unwrap_or_default(),
+                                "lastSessionId": session.id,
+                            }));
+                            recent_saved = true;
+                        }
+                    }
+                }
+                rdp::RdpEvent::Frame {
+                    sequence,
+                    width,
+                    height,
+                    x,
+                    y,
+                    patch_width,
+                    patch_height,
+                    rgba,
+                } => {
+                    bus.publish_rdp_frame(
+                        &session.id,
+                        sequence,
+                        width,
+                        height,
+                        x,
+                        y,
+                        patch_width,
+                        patch_height,
+                        Bytes::from(rgba),
+                    );
+                }
+                rdp::RdpEvent::Failed(message) => {
+                    if service.session(&session.id).is_some() {
+                        session.record_error(&message);
+                        let mut extra = Map::new();
+                        extra.insert("message".into(), json!(message));
+                        session.set_state("failed", Some(extra));
+                    }
+                    break;
+                }
+                rdp::RdpEvent::Closed(reason) => {
+                    if service.session(&session.id).is_some() {
+                        let mut extra = Map::new();
+                        extra.insert("message".into(), json!(reason));
+                        session.set_state("closed", Some(extra));
+                    }
+                    break;
+                }
+            }
+        }
+        service.release_tunnels_of(&session.id);
     });
 }
 
@@ -410,6 +488,86 @@ pub async fn telnet_disconnect(State(state): State<ApiState>, Path(id): Path<Str
 
 pub async fn rdp_preview(State(state): State<ApiState>, JsonBody(body): JsonBody) -> ApiResult {
     Ok(ok(rdp::rdp_preview(&body, Some(&state.ctx.workspace_dir))?))
+}
+
+pub async fn rdp_launch(State(state): State<ApiState>, JsonBody(body): JsonBody) -> ApiResult {
+    Ok(ok(rdp::rdp_launch(&body, Some(&state.ctx.workspace_dir))?))
+}
+
+pub async fn rdp_connect(State(state): State<ApiState>, JsonBody(body): JsonBody) -> ApiResult {
+    let _admission = state.service.admit_session()?;
+    let options = rdp::RdpEmbeddedOptions::from_body(&body)?;
+    let host = options.host.clone();
+    let port = options.port;
+    let username = options.username.clone();
+    let connection = rdp::start_embedded(options)?;
+    let session = state.service.new_session_prefixed(
+        "rdp",
+        SessionInfo {
+            kind: "rdp".into(),
+            state: "connecting".into(),
+            port: Some(format!("{host}:{port}")),
+            host: Some(host.clone()),
+            remote_port: Some(port),
+            username: Some(username.clone()),
+            started_at: ids::now_iso(),
+            ..Default::default()
+        },
+    );
+    session.set_transport(Transport::Rdp(connection.handle));
+    state.service.register_session(session.clone());
+    pump_rdp(&state, session.clone(), connection.events);
+    state.service.audit(
+        &Actor::Ui,
+        "session.open",
+        Some(&session.id),
+        json!({ "type": "rdp", "host": host, "port": port, "username": username }),
+        "ok",
+    );
+    Ok(ok(session.public()))
+}
+
+pub async fn rdp_input(
+    State(state): State<ApiState>,
+    Path(id): Path<String>,
+    JsonBody(body): JsonBody,
+) -> ApiResult {
+    let session = session_of_kind(&state, &id, "rdp", "Session is not an RDP session")?;
+    let handle = rdp_of(&session).ok_or_else(|| {
+        ApiError(ProbeXError::new(
+            ErrorCode::SessionNotConnected,
+            "RDP session is not connected",
+        ))
+    })?;
+    handle.send_input(&body)?;
+    Ok(ok(json!({ "ok": true })))
+}
+
+pub async fn rdp_redraw(State(state): State<ApiState>, Path(id): Path<String>) -> ApiResult {
+    let session = session_of_kind(&state, &id, "rdp", "Session is not an RDP session")?;
+    let handle = rdp_of(&session).ok_or_else(|| {
+        ApiError(ProbeXError::new(
+            ErrorCode::SessionNotConnected,
+            "RDP session is not connected",
+        ))
+    })?;
+    handle.redraw()?;
+    Ok(ok(json!({ "ok": true })))
+}
+
+pub async fn rdp_disconnect(State(state): State<ApiState>, Path(id): Path<String>) -> ApiResult {
+    let session = session_of_kind(&state, &id, "rdp", "Not an RDP session")?;
+    let handle = rdp_of(&session);
+    state.service.disconnect(&id)?;
+    let closed = match handle {
+        Some(handle) => {
+            tokio::task::spawn_blocking(move || handle.close_and_wait(Duration::from_secs(2)))
+                .await
+                .unwrap_or(false)
+        }
+        None => true,
+    };
+    Ok(ok(json!({ "ok": true, "closed": closed })))
 }
 
 pub async fn ftp_op(Path(op): Path<String>, JsonBody(body): JsonBody) -> ApiResult {

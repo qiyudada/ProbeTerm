@@ -129,6 +129,24 @@
     return { sessionId, sequence, bytes };
   }
 
+  function decodeRdpFrame(buffer) {
+    // [u8 kind=2][u64 LE sequence][u16 LE sid length][sid utf8]
+    // [u16 full width][u16 full height][u16 x][u16 y][u16 patch width][u16 patch height][RGBA...]
+    const view = new DataView(buffer);
+    const sequence = Number(view.getBigUint64(1, true));
+    const sidLength = view.getUint16(9, true);
+    const sessionId = textDecoder.decode(new Uint8Array(buffer, 11, sidLength));
+    const fields = 11 + sidLength;
+    const width = view.getUint16(fields, true);
+    const height = view.getUint16(fields + 2, true);
+    const x = view.getUint16(fields + 4, true);
+    const y = view.getUint16(fields + 6, true);
+    const patchWidth = view.getUint16(fields + 8, true);
+    const patchHeight = view.getUint16(fields + 10, true);
+    const pixels = new Uint8Array(buffer, fields + 12);
+    return { sessionId, sequence, width, height, x, y, patchWidth, patchHeight, pixels };
+  }
+
   class ProbexEventSocket extends EventTarget {
     constructor(url) {
       super();
@@ -137,6 +155,7 @@
       this.binaryType = 'arraybuffer';
       this.onopen = null; this.onmessage = null; this.onclose = null; this.onerror = null;
       this._lastSequence = new Map();
+      this._lastRdpSequence = new Map();
       this._subscription = null;
       this._inputChain = Promise.resolve();
       const channel = newChannel((message) => this._deliver(message));
@@ -165,11 +184,22 @@
       let data;
       if (message instanceof ArrayBuffer || Array.isArray(message)) {
         const buffer = message instanceof ArrayBuffer ? message : new Uint8Array(message).buffer;
-        const frame = decodeDataFrame(buffer);
-        const last = this._lastSequence.get(frame.sessionId);
-        const gap = last !== undefined && frame.sequence > last + 1 ? frame.sequence - last - 1 : 0;
-        this._lastSequence.set(frame.sessionId, frame.sequence);
-        data = { type: 'serial.data', sessionId: frame.sessionId, sequence: frame.sequence, gap, bytes: frame.bytes };
+        const kind = new DataView(buffer).getUint8(0);
+        if (kind === 2) {
+          const frame = decodeRdpFrame(buffer);
+          const last = this._lastRdpSequence.get(frame.sessionId);
+          const gap = last !== undefined && frame.sequence > last + 1 ? frame.sequence - last - 1 : 0;
+          this._lastRdpSequence.set(frame.sessionId, frame.sequence);
+          data = { type: 'rdp.frame', gap, ...frame };
+        } else if (kind === 1) {
+          const frame = decodeDataFrame(buffer);
+          const last = this._lastSequence.get(frame.sessionId);
+          const gap = last !== undefined && frame.sequence > last + 1 ? frame.sequence - last - 1 : 0;
+          this._lastSequence.set(frame.sessionId, frame.sequence);
+          data = { type: 'serial.data', sessionId: frame.sessionId, sequence: frame.sequence, gap, bytes: frame.bytes };
+        } else {
+          return;
+        }
       } else {
         data = message;
       }

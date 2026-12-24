@@ -12,6 +12,7 @@ pub mod profile;
 pub mod remote;
 pub mod serial_file;
 pub mod sessions;
+pub mod storage;
 pub mod work_memory;
 
 use axum::extract::DefaultBodyLimit;
@@ -44,6 +45,8 @@ pub fn build(state: ApiState) -> Router {
         .route("/api/context/{kind}", post(core::import_context_kind))
         .route("/api/analysis/open-in-app", post(core::open_in_app))
         .route("/api/system/open-path", post(core::open_path))
+        .route("/api/storage/status", get(storage::status))
+        .route("/api/storage/cleanup", post(storage::cleanup))
         // profile / config / recent
         .route(
             "/api/profile",
@@ -217,6 +220,11 @@ pub fn build(state: ApiState) -> Router {
             post(remote::telnet_disconnect),
         )
         .route("/api/rdp/preview", post(remote::rdp_preview))
+        .route("/api/rdp/launch", post(remote::rdp_launch))
+        .route("/api/rdp/connect", post(remote::rdp_connect))
+        .route("/api/rdp/{id}/input", post(remote::rdp_input))
+        .route("/api/rdp/{id}/redraw", post(remote::rdp_redraw))
+        .route("/api/rdp/{id}/disconnect", post(remote::rdp_disconnect))
         .route("/api/ftp/{op}", post(remote::ftp_op))
         .route("/api/sftp/{op}", post(remote::sftp_op))
         .route("/api/editor/detect", get(remote::editor_detect))

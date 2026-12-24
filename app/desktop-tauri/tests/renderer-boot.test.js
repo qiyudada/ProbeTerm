@@ -385,6 +385,7 @@ const BOUND_CONTROLS = [
   'editor-serial-open', 'editor-serial-path',
   'config-export-btn', 'config-import-btn',
   'mcp-copy-btn', 'mcp-write-btn', 'open-data-dir-btn', 'open-exports-dir-btn',
+  'open-storage-captures-btn', 'storage-refresh-btn', 'storage-cleanup-btn',
   'highlight-add-rule', 'highlight-collapse-btn', 'editor-detect-btn', 'editor-test-btn',
   // sessions / ports
   'refresh-ports',

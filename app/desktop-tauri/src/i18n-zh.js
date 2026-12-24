@@ -57,7 +57,6 @@ window.probexI18nZh = {
   "All levels": "所有级别",
   "All sessions": "所有会话",
   "All severities": "所有严重性",
-  "All tools": "全部工具",
   "Allocate PTY": "分配 PTY",
   "ADB device": "ADB 设备",
   "Allowed; the command was sent.": "已允许；命令已发送。",
@@ -83,7 +82,6 @@ window.probexI18nZh = {
   "Approvals waiting for your confirmation": "等待您确认的审批",
   "Auth Method": "认证方式",
   "Authorise": "授权",
-  "Back to all tools": "返回工具集",
   "Authorise an agent first.": "请先授权一个智能体。",
   "Authorise an external agent": "授权外部代理",
   "Authorise and open tunnel": "授权并打开隧道",
@@ -211,6 +209,7 @@ window.probexI18nZh = {
   "Config Backup": "配置备份",
   "Confirmation timed out; the command was not sent to the device.": "确认超时；命令未发送到设备。",
   "Connect": "连接",
+  "Connect RDP": "连接 RDP",
   "Connect Serial Port": "连接串口",
   "Connect a device to see controls.": "连接设备以显示控件。",
   "Connect a serial session first.": "请先连接串口会话。",
@@ -678,7 +677,7 @@ window.probexI18nZh = {
   "Quick navigation": "快速导航",
   "Quick navigation — pick a workspace or resume a session": "快速导航 — 选择工作区或恢复会话",
   "Quit ProbeTerm": "退出 ProbeTerm",
-  "RDP password (xfreerdp)": "RDP 密码 (xfreerdp)",
+  "RDP password": "RDP 密码",
   "Rate limit (optional)": "速率限制（可选）",
   "Raw bus topology: controllers, hubs, ports, interfaces": "原始总线拓扑：控制器、集线器、端口、接口",
   "Raw stream (keep session open)": "原始流（保持会话打开）",
@@ -711,6 +710,7 @@ window.probexI18nZh = {
   "Reload from server": "从服务器重新加载",
   "Reload window": "重新加载窗口",
   "Remote": "远程",
+  "Remote desktop opens in a ProbeTerm tab.": "远程桌面将在 ProbeTerm 标签页中打开。",
   "Remote Explorer": "远程资源管理器",
   "Remote File Path": "远程文件路径",
   "Remote Path": "远程路径",
@@ -979,6 +979,7 @@ window.probexI18nZh = {
   "Use active SSH": "使用活动 SSH",
   "Use an active SSH session or set an SFTP target in File Transfer first.": "请先使用活动的 SSH 会话，或在“文件传输”中设置 SFTP 目标。",
   "Use an active SSH session, then refresh.": "请使用活动的 SSH 会话，然后刷新。",
+  "Use external client": "使用外部客户端",
   "Username": "用户名",
   "Using active SSH connection.": "正在使用活动的 SSH 连接。",
   "Version": "版本",
@@ -1633,3 +1634,89 @@ Object.assign(window.probexI18nZh, {
   "Optional working directory": "可选工作目录",
   "A local PTY tab, not a board.": "本地 PTY 标签页，不是板卡。",
 });
+
+Object.assign(window.probexI18nZh, {
+  "Toggle Timestamps": "切换时间戳",
+  "Toggle Log Shield": "切换日志防护",
+  "Toggle Numeral Decode": "切换数值解码",
+});
+
+Object.assign(window.probexI18nZh, {
+  "Logs, captures, recordings and configuration backups are cleaned automatically; WebView cache is trimmed above 256 MB on startup. Exports, downloaded models and knowledge are kept until you delete them.": "日志、捕获、录制和配置备份会自动清理；WebView 缓存超过 256 MB 时会在下次启动时裁剪。导出文件、下载的模型和知识库会一直保留，直到你手动删除。",
+  "Checking storage usage…": "正在检查存储占用…",
+  "Open Captures": "打开捕获",
+  "Refresh Usage": "刷新占用",
+  "Clean Up Now": "立即清理",
+  "Config": "配置",
+  "WebView data": "WebView 数据",
+  "Models": "模型",
+  "Commands": "命令",
+  "Backups": "备份",
+  "Captures": "捕获",
+  "Exports": "导出",
+  "Logs": "日志",
+  "Reports": "报告",
+  "Temporary": "临时文件",
+  "Legacy WebView": "旧版 WebView",
+  "No local app data yet.": "尚无本地应用数据。",
+  "Storage usage unavailable.": "无法读取存储占用。",
+  "Cleaning up…": "正在清理…",
+  "No old runtime files needed cleanup.": "没有需要清理的旧运行时文件。",
+  "Clean up old logs, captures, recordings, backups and temporary files now? Active recordings, exports, models and knowledge are kept.": "现在清理旧的日志、捕获、录制、备份和临时文件吗？正在录制的文件、导出文件、模型和知识库会保留。",
+});
+window.probexI18nZhPatterns.push([/^Storage used: (.+) · portable mode · automatic cleanup: (\d+) days \/ (.+)$/, '已用存储：$1 · 便携模式 · 自动清理：$2 天 / $3']);
+window.probexI18nZhPatterns.push([/^Storage used: (.+) · automatic cleanup: (\d+) days \/ (.+)$/, '已用存储：$1 · 自动清理：$2 天 / $3']);
+window.probexI18nZhPatterns.push([/^Storage used: (.+) · portable mode$/, '已用存储：$1 · 便携模式']);
+window.probexI18nZhPatterns.push([/^Storage used: (.+)$/, '已用存储：$1']);
+window.probexI18nZhPatterns.push([/^Cannot read storage: (.+)$/, '无法读取存储：$1']);
+window.probexI18nZhPatterns.push([/^Cleaned up (\d+) item(?:s)? and reclaimed (.+)\.$/, '已清理 $1 项，回收 $2。']);
+window.probexI18nZhPatterns.push([/^Cleanup failed: (.+)$/, '清理失败：$1']);
+
+Object.assign(window.probexI18nZh, {
+  "Target port": "目标端口",
+  "Follow active terminal": "跟随当前终端",
+  "Send to port": "发送到端口",
+  "Sent": "已发送",
+  "Send this command to the selected port after confirmation": "确认后将此命令发送到所选端口",
+  "The selected port is no longer connected": "所选端口已断开连接",
+  "The selected port session is no longer available.": "所选端口会话已不可用。",
+  "The selected port session no longer exists.": "所选端口会话已不存在。",
+  "Ask AI can only send commands to a connected port session.": "Ask AI 只能向已连接的端口会话发送命令。",
+  "Include the selected session's recent output in the prompt": "在提示词中包含所选会话的最近输出",
+  "Ask about the selected port, logs, AT commands or the board…": "询问所选端口、日志、AT 命令或板卡信息…",
+  "safe": "安全",
+  "caution": "谨慎",
+  "dangerous": "危险",
+  "current": "当前",
+  "connecting": "连接中",
+  "Ask AI runs on a local runtime for offline analysis. Choose a connected port or follow the active terminal, then combine its port details and recent log with local knowledge. Suggested commands are sent only after you confirm them; external tool-capable agents remain under Agents.": "Ask AI 在本地运行时中离线分析。可选择已连接的端口或跟随当前终端，再将该端口的详细信息、最近日志与本地知识库结合。建议命令只有在你确认后才会发送；具备工具调用能力的外部 Agent 仍在 Agents 中管理。",
+});
+window.probexI18nZhPatterns.push([/^Follow active terminal · (.+)$/, '跟随当前终端 · $1']);
+window.probexI18nZhPatterns.push([/^(.+) · connecting · current$/, '$1 · 连接中 · 当前']);
+window.probexI18nZhPatterns.push([/^(.+) · connecting$/, '$1 · 连接中']);
+window.probexI18nZhPatterns.push([/^(.+) · current$/, '$1 · 当前']);
+window.probexI18nZhPatterns.push([/^Send to (.+)$/, '发送到 $1']);
+window.probexI18nZhPatterns.push([/^Send remaining (\d+)\/(\d+) to (.+)$/, '向 $3 发送剩余 $1/$2 行']);
+window.probexI18nZhPatterns.push([/^Send remaining (\d+)\/(\d+)$/, '发送剩余 $1/$2 行']);
+window.probexI18nZhPatterns.push([/^Sent to (.+)$/, '已发送到 $1']);
+window.probexI18nZhPatterns.push([/^Sending to (.+)…$/, '正在发送到 $1…']);
+window.probexI18nZhPatterns.push([/^Sending remaining to (.+)…$/, '正在向 $1 发送剩余行…']);
+window.probexI18nZhPatterns.push([/^Resume sending the remaining lines to (.+)$/, '继续向 $1 发送剩余行']);
+window.probexI18nZhPatterns.push([/^(.+) is not connected\.$/, '$1 未连接。']);
+window.probexI18nZhPatterns.push([/^(.+) is busy with a file transfer\.$/, '$1 正在进行文件传输。']);
+window.probexI18nZhPatterns.push([/^Send failed: The selected port session is no longer available\.$/, '发送失败：所选端口会话已不可用。']);
+window.probexI18nZhPatterns.push([/^Send failed: The selected port session no longer exists\.$/, '发送失败：所选端口会话已不存在。']);
+window.probexI18nZhPatterns.push([/^Send failed: Ask AI can only send commands to a connected port session\.$/, '发送失败：Ask AI 只能向已连接的端口会话发送命令。']);
+window.probexI18nZhPatterns.push([/^Send failed: (.+) is not connected\.$/, '发送失败：$1 未连接。']);
+window.probexI18nZhPatterns.push([/^Send failed: (.+) is busy with a file transfer\.$/, '发送失败：$1 正在进行文件传输。']);
+window.probexI18nZhPatterns.push([/^Send failed: (.+)$/, '发送失败：$1']);
+window.probexI18nZhPatterns.push([/^Send this command to (.+)\? (.+) Risk: (.+)$/, '向 $1 发送此命令吗？ $2 风险：$3']);
+window.probexI18nZhPatterns.push([/^Send these (\d+) lines to (.+)\? (.+) Risk: (.+)$/, '向 $2 发送这 $1 行命令吗？ $3 风险：$4']);
+window.probexI18nZhPatterns.push([/^Send the remaining (\d+) of (\d+) lines to (.+)\? (.+) Risk: (.+)$/, '向 $3 发送剩余 $1/$2 行命令吗？ $4 风险：$5']);
+window.probexI18nZhPatterns.push([/^This command is marked dangerous and may change or erase device state\. Send it to (.+) anyway\?$/, '此命令被标记为危险，可能更改或清除设备状态。仍要发送到 $1 吗？']);
+window.probexI18nZhPatterns.push([/^safe · (.+)$/, '安全 · $1']);
+window.probexI18nZhPatterns.push([/^caution · (.+)$/, '谨慎 · $1']);
+window.probexI18nZhPatterns.push([/^dangerous · (.+)$/, '危险 · $1']);
+window.probexI18nZhPatterns.push([/^RDP connected to (.+)$/, 'RDP 已连接到 $1']);
+window.probexI18nZhPatterns.push([/^RDP connection failed: (.+)$/, 'RDP 连接失败：$1']);
+window.probexI18nZhPatterns.push([/^RDP connect failed: (.+)$/, 'RDP 连接失败：$1']);

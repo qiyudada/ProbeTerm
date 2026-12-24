@@ -378,7 +378,7 @@
       <!-- data-active-tab starts on the mode the app opens in, so the matching
            .header-context-group is visible on first paint instead of waiting
            for setActiveTab to run at the end of boot. -->
-      <main class="workspace" data-active-tab="home" data-toolset-back="false">
+      <main class="workspace" data-active-tab="home">
         <header class="workspace-header">
           <!-- One box for the whole workspace, and the only one on this line:
                the active mode's name, then whatever that mode contributes.
@@ -450,12 +450,6 @@
               <span class="info-copy info-copy-sm" id="usb-tree-head-status">Not loaded</span>
             </div>
 
-            <!-- The Tools rail button reopens the last tool directly. This is
-                 the deliberate way back to the card list when another tool is
-                 needed. -->
-            <button type="button" id="toolset-back-btn" class="icon-btn has-label toolset-back-btn hidden" title="Back to all tools" aria-controls="tools-drawer">
-              <svg class="icon"><use href="#i-grid"/></svg><span class="toolset-back-label">All tools</span>
-            </button>
           </div>
 
           <div class="header-toolbar" id="header-toolbar">
@@ -471,6 +465,11 @@
                 <button id="header-clear-terminal" class="menu-item">Clear Terminal</button>
                 <button id="header-clear-range" class="menu-item hidden" data-menu-clear-range>Clear Range</button>
                 <button id="header-export-log" class="menu-item">Export Log</button>
+                <button id="header-toggle-timestamps" class="menu-item menu-toggle-item header-compact-menu-item header-compact-toolbar" role="menuitemcheckbox" aria-checked="false">Toggle Timestamps</button>
+                <button id="header-toggle-log-shield" class="menu-item menu-toggle-item header-compact-menu-item header-compact-toolbar" role="menuitemcheckbox" aria-checked="true"><span>Toggle Log Shield</span><span id="header-log-shield-compact-count" class="header-compact-count hidden" aria-hidden="true"></span></button>
+                <button id="header-toggle-decode" class="menu-item menu-toggle-item header-compact-menu-item header-compact-toolbar" role="menuitemcheckbox" aria-checked="false">Toggle Numeral Decode</button>
+                <button id="header-split-terminal" class="menu-item header-compact-menu-item header-compact-row">Split Terminal</button>
+                <button id="header-launch-agent-menu" class="menu-item header-compact-menu-item header-compact-row">Launch AI Agent…</button>
                 <button id="header-focus-analysis" class="menu-item">Focus Analysis</button>
                 <button id="header-toggle-analysis" class="menu-item">Toggle Analysis Panel</button>
                 <button id="header-toggle-ai-panel" class="menu-item">Toggle AI Panel</button>
@@ -1503,13 +1502,19 @@
           <section id="assistant-chat" class="assistant-view ai-chat-view" data-assistant-view="chat" role="tabpanel"
                    aria-labelledby="assistant-tab-chat">
             <div class="ai-chat-toolbar">
+              <label class="ai-chat-tool-field" for="ai-chat-target">
+                <span>Target port</span>
+                <select id="ai-chat-target" class="compact-select" disabled>
+                  <option value="">Follow active terminal</option>
+                </select>
+              </label>
               <label class="ai-chat-tool-field" for="ai-chat-tool">
                 <span>Local model</span>
                 <select id="ai-chat-tool" class="compact-select" disabled>
                   <option value="">Checking local model…</option>
                 </select>
               </label>
-              <label class="ai-chat-include" title="Include the active terminal's recent output in the prompt">
+              <label class="ai-chat-include" title="Include the selected session's recent output in the prompt">
                 <input id="ai-chat-include-log" type="checkbox" checked>
                 <span>Recent log</span>
               </label>
@@ -1524,7 +1529,7 @@
             <div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite" aria-label="AI conversation">
               <div class="ai-chat-intro">
                 <strong>Ask about this session</strong>
-                <p>Ask AI runs on a local runtime for fast offline analysis. Download a GGUF model or use Ollama once, then the active session context, recent log and local knowledge can be processed without a network. External tool-capable agents are managed separately under Agents.</p>
+                <p>Ask AI runs on a local runtime for offline analysis. Choose a connected port or follow the active terminal, then combine its port details and recent log with local knowledge. Suggested commands are sent only after you confirm them; external tool-capable agents remain under Agents.</p>
                 <div class="ai-chat-suggestions" aria-label="Suggested questions">
                   <button type="button" class="ai-chat-suggestion" data-ai-chat-prompt="Summarize the recent terminal output and identify the first abnormal event.">Summarize the boot</button>
                   <button type="button" class="ai-chat-suggestion" data-ai-chat-prompt="Analyze the recent terminal output, rank the likely root causes, and give concrete next checks.">Find the likely fault</button>
@@ -1539,7 +1544,7 @@
                 <div id="ai-chat-history-list" class="ai-chat-history-list"></div>
               </div>
               <textarea id="ai-chat-input" class="compact-input" rows="3"
-                        placeholder="Ask about the active session, logs, AT commands or the board…"
+                        placeholder="Ask about the selected port, logs, AT commands or the board…"
                         aria-label="Ask AI"></textarea>
               <div class="ai-chat-composer-actions">
                 <span class="ai-chat-shortcut">Ctrl+Enter to send</span>
@@ -2450,6 +2455,17 @@
                     <div id="data-dir-path" class="info-copy">—</div>
                     <div class="settings-row-desc">The legacy directory name is retained so existing profiles, captures, grants and recent sessions remain available after the ProbeTerm rename.</div>
                   </div>
+                  <div class="settings-block">
+                    <div class="settings-row-desc">Logs, captures, recordings and configuration backups are cleaned automatically; WebView cache is trimmed above 256 MB on startup. Exports, downloaded models and knowledge are kept until you delete them.</div>
+                    <div id="storage-usage-summary" class="info-copy">Checking storage usage…</div>
+                    <div id="storage-usage-breakdown" class="info-copy">—</div>
+                    <div class="settings-card-head-actions">
+                      <button id="open-storage-captures-btn" class="action-btn action-small" type="button">Open Captures</button>
+                      <button id="storage-refresh-btn" class="action-btn action-small" type="button">Refresh Usage</button>
+                      <button id="storage-cleanup-btn" class="action-btn action-small" type="button">Clean Up Now</button>
+                    </div>
+                    <span id="storage-status" class="editor-test-status"></span>
+                  </div>
                 </div>
               </div>
 
@@ -2801,14 +2817,15 @@
             </div>
             <div class="ns-field">
               <span class="ns-field-label">Password</span>
-              <input id="ns-rdp-password" class="compact-input" type="password" placeholder="RDP password (xfreerdp)">
+              <input id="ns-rdp-password" class="compact-input" type="password" placeholder="RDP password">
             </div>
           </div>
           <div class="ns-config-row">
             <div class="ns-field">
-              <label class="toggle-label"><input id="ns-rdp-fullscreen" type="checkbox"> Fullscreen</label>
+              <label class="toggle-label"><input id="ns-rdp-external" type="checkbox"> Use external client</label>
             </div>
           </div>
+          <div id="ns-rdp-mode-note" class="ns-rdp-mode-note">Remote desktop opens in a ProbeTerm tab.</div>
           <div id="ns-rdp-command-display" class="ns-rdp-command hidden">
             <div class="ns-section-label">Native Command</div>
             <pre id="ns-rdp-command-text" class="ns-rdp-cmd"></pre>

@@ -62,7 +62,7 @@ pub async fn capabilities() -> Response {
         "sms": { "supported": true },
         "ssh": { "supported": true, "oneShot": true },
         "telnet": { "supported": true, "oneShot": true },
-        "rdp": { "supported": true, "externalClient": true },
+        "rdp": { "supported": true, "embedded": true, "externalClient": true },
         "ftp": { "supported": true },
         "sftp": { "supported": true },
         "iperf3": { "supported": true, "jsonReport": true, "client": true, "serverOneOff": true },

@@ -781,10 +781,23 @@ test('the compact Log Shield button shows its held count inside the same icon bo
       toggle(name, enabled) { if (enabled) classes.add(`count:${name}`); else classes.delete(`count:${name}`); },
     },
   };
+  const compactButton = {
+    attributes: {},
+    addEventListener() {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+  };
+  const compactCount = {
+    textContent: '',
+    classList: {
+      toggle(name, enabled) { if (enabled) classes.add(`compact-count:${name}`); else classes.delete(`compact-count:${name}`); },
+    },
+  };
   const probe = bootRenderer({
     elements: {
       'terminal-log-shield-toggle': () => button,
       'terminal-log-shield-count': () => count,
+      'header-toggle-log-shield': () => compactButton,
+      'header-log-shield-compact-count': () => compactCount,
     },
   });
   t.after(() => probe.cleanup());
@@ -804,5 +817,8 @@ test('the compact Log Shield button shows its held count inside the same icon bo
   assert.equal(classes.has('count:hidden'), false);
   assert.equal(classes.has('is-active'), true);
   assert.equal(attributes['aria-pressed'], 'true');
+  assert.equal(compactButton.attributes['aria-checked'], 'true');
+  assert.equal(compactCount.textContent, '23');
+  assert.equal(classes.has('compact-count:hidden'), false);
   assert.match(button.title, /Holding 23 background log lines/);
 });

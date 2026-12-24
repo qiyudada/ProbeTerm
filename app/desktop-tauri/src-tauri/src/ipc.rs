@@ -195,6 +195,31 @@ pub fn encode_data_frame(session_id: &str, sequence: u64, bytes: &[u8]) -> Vec<u
     out
 }
 
+#[allow(clippy::too_many_arguments)]
+pub fn encode_rdp_frame(
+    session_id: &str,
+    sequence: u64,
+    width: u16,
+    height: u16,
+    x: u16,
+    y: u16,
+    patch_width: u16,
+    patch_height: u16,
+    rgba: &[u8],
+) -> Vec<u8> {
+    let sid = session_id.as_bytes();
+    let mut out = Vec::with_capacity(27 + sid.len() + rgba.len());
+    out.push(2);
+    out.extend_from_slice(&sequence.to_le_bytes());
+    out.extend_from_slice(&(sid.len() as u16).to_le_bytes());
+    out.extend_from_slice(sid);
+    for value in [width, height, x, y, patch_width, patch_height] {
+        out.extend_from_slice(&value.to_le_bytes());
+    }
+    out.extend_from_slice(rgba);
+    out
+}
+
 #[tauri::command]
 pub fn events_subscribe(core: State<'_, Arc<Core>>, on_event: Channel<InvokeResponseBody>) -> u64 {
     let id = core.subscriptions.next.fetch_add(1, Ordering::SeqCst) + 1;
@@ -219,6 +244,32 @@ pub fn events_subscribe(core: State<'_, Arc<Core>>, on_event: Channel<InvokeResp
                     bytes,
                 }) => {
                     let frame = encode_data_frame(&session_id, sequence, &bytes);
+                    if on_event.send(InvokeResponseBody::Raw(frame)).is_err() {
+                        break;
+                    }
+                }
+                Ok(BusEvent::RdpFrame {
+                    session_id,
+                    sequence,
+                    width,
+                    height,
+                    x,
+                    y,
+                    patch_width,
+                    patch_height,
+                    rgba,
+                }) => {
+                    let frame = encode_rdp_frame(
+                        &session_id,
+                        sequence,
+                        width,
+                        height,
+                        x,
+                        y,
+                        patch_width,
+                        patch_height,
+                        &rgba,
+                    );
                     if on_event.send(InvokeResponseBody::Raw(frame)).is_err() {
                         break;
                     }
@@ -252,6 +303,34 @@ mod tests {
         assert_eq!(u16::from_le_bytes(frame[9..11].try_into().unwrap()), 2);
         assert_eq!(&frame[11..13], b"s1");
         assert_eq!(&frame[13..], b"hi");
+    }
+
+    #[test]
+    fn rdp_frame_layout_carries_region_and_rgba() {
+        let frame = super::encode_rdp_frame(
+            "rdp_1",
+            3,
+            1280,
+            800,
+            10,
+            20,
+            2,
+            1,
+            &[1, 2, 3, 4, 5, 6, 7, 8],
+        );
+        assert_eq!(frame[0], 2);
+        assert_eq!(u64::from_le_bytes(frame[1..9].try_into().unwrap()), 3);
+        let sid_len = usize::from(u16::from_le_bytes(frame[9..11].try_into().unwrap()));
+        assert_eq!(&frame[11..11 + sid_len], b"rdp_1");
+        let fields = 11 + sid_len;
+        let values: Vec<u16> = (0..6)
+            .map(|index| {
+                let start = fields + index * 2;
+                u16::from_le_bytes(frame[start..start + 2].try_into().unwrap())
+            })
+            .collect();
+        assert_eq!(values, [1280, 800, 10, 20, 2, 1]);
+        assert_eq!(&frame[fields + 12..], &[1, 2, 3, 4, 5, 6, 7, 8]);
     }
 
     #[test]

@@ -221,10 +221,20 @@ fn sanitize_chat(id: &str, input: &Value, existing: Option<&Value>, now: &str) -
                 .map(|value| clip(value.trim(), 120))
         })
         .unwrap_or_default();
+    let target_session_id = input["targetSessionId"]
+        .as_str()
+        .map(|value| clip(value.trim(), 120))
+        .or_else(|| {
+            existing
+                .and_then(|chat| chat["targetSessionId"].as_str())
+                .map(|value| clip(value.trim(), 120))
+        })
+        .unwrap_or_default();
     json!({
         "id": id,
         "title": title,
         "sessionId": session_id,
+        "targetSessionId": target_session_id,
         "createdAt": created,
         "updatedAt": updated,
         "messages": messages,
@@ -257,6 +267,8 @@ fn sanitize_message(input: &Value) -> Option<Value> {
                                 "cmd": cmd,
                                 "desc": clip(command["desc"].as_str().unwrap_or(""), 500),
                                 "risk": risk,
+                                "sentAt": clip(command["sentAt"].as_str().unwrap_or(""), 64),
+                                "sentLines": command["sentLines"].as_u64().unwrap_or(0).min(10_000),
                             }))
                         })
                         .collect()
@@ -281,6 +293,8 @@ fn sanitize_message(input: &Value) -> Option<Value> {
             Some(json!({
                 "role": "assistant",
                 "tool": clip(input["tool"].as_str().unwrap_or("local"), 40),
+                "sessionId": clip(input["sessionId"].as_str().unwrap_or(""), 120),
+                "targetLabel": clip(input["targetLabel"].as_str().unwrap_or(""), 200),
                 "text": clip(input["text"].as_str().unwrap_or(""), MAX_MESSAGE_CHARS),
                 "thinking": clip(input["thinking"].as_str().unwrap_or(""), MAX_MESSAGE_CHARS),
                 "commands": commands,
@@ -409,6 +423,46 @@ mod tests {
         let messages = loaded["messages"].as_array().unwrap();
         assert_eq!(messages.len(), 2, "unknown roles are dropped");
         assert!(messages[0]["text"].as_str().unwrap().chars().count() <= MAX_MESSAGE_CHARS);
+    }
+
+    #[test]
+    fn preserves_port_target_and_command_send_state() {
+        let dir = test_dir();
+        let input = json!({
+            "sessionId": "ser_6",
+            "targetSessionId": "ser_6",
+            "messages": [
+                { "role": "user", "text": "Check the signal." },
+                {
+                    "role": "assistant",
+                    "tool": "local",
+                    "sessionId": "ser_6",
+                    "targetLabel": "COM6 @ 921600",
+                    "text": "Run AT+CSQ.",
+                    "commands": [
+                        {
+                            "cmd": "AT+CSQ",
+                            "desc": "query signal quality",
+                            "risk": "safe",
+                            "sentAt": "2026-12-23T10:00:00.000Z",
+                            "sentLines": 1
+                        }
+                    ],
+                    "sources": [],
+                    "notes": ""
+                }
+            ]
+        });
+        save_ai_chat(dir.path(), "chat_port", &input).unwrap();
+        let loaded = get_ai_chat(dir.path(), "chat_port").unwrap();
+        assert_eq!(loaded["targetSessionId"], "ser_6");
+        assert_eq!(loaded["messages"][1]["sessionId"], "ser_6");
+        assert_eq!(loaded["messages"][1]["targetLabel"], "COM6 @ 921600");
+        assert_eq!(
+            loaded["messages"][1]["commands"][0]["sentAt"],
+            "2026-12-23T10:00:00.000Z"
+        );
+        assert_eq!(loaded["messages"][1]["commands"][0]["sentLines"], 1);
     }
 
     #[test]

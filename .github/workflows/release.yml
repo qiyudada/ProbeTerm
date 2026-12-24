@@ -75,6 +75,10 @@ jobs:
           # ProbeTerm.exe is also the CLI entry point. Never add the standalone
           # probeterm.exe: Windows treats both names as the same file.
           Copy-Item target/release/ProbeTerm.exe (Join-Path $stage "ProbeTerm.exe")
+          # Make the portable zip self-contained by default: data, WebView2
+          # state and temporary files stay under <app dir>/data. The NSIS
+          # installer is built from the same exe without this marker.
+          New-Item -ItemType File -Force -Path (Join-Path $stage "ProbeTerm.portable") | Out-Null
           $loader = Get-ChildItem -Path target -Filter WebView2Loader.dll -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($loader) { Copy-Item $loader.FullName (Join-Path $stage "WebView2Loader.dll") }
           $stageRoot = (Resolve-Path $stage).Path

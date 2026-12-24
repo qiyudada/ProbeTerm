@@ -62,6 +62,25 @@ window.probexI18n = (() => {
     if (cur !== out) node.nodeValue = out;
   }
 
+  /**
+   * Write an English source string into an element while keeping the source
+   * paired with its translated output. This avoids treating a language's own
+   * translated text as the source when a renderer later switches back.
+   */
+  function setText(element, text) {
+    if (!element) return;
+    const source = String(text ?? '');
+    element.textContent = source;
+    const node = element.firstChild;
+    if (!node || node.nodeType !== 3) {
+      const translated = t(source);
+      if (element.textContent !== translated) element.textContent = translated;
+      return;
+    }
+    textRecords.set(node, { en: source, out: source });
+    translateText(node);
+  }
+
   function translateAttr(el, attr) {
     const cur = el.getAttribute(attr);
     if (cur == null) return;
@@ -133,6 +152,7 @@ window.probexI18n = (() => {
     apply,
     t,
     lookup,
+    setText,
     get language() { return language; },
   };
 })();

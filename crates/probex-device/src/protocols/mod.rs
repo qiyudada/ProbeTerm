@@ -11,7 +11,7 @@
 //! | [`sftp`]    | `/api/sftp/*`, `/api/ssh/cwd`                                  |
 //! | [`ftp`]     | `/api/ftp/{list,upload,download,delete}`                       |
 //! | [`telnet`]  | `/api/telnet/connect`, `send-text`, `disconnect`               |
-//! | [`rdp`]     | `/api/rdp/preview`, `tool rdp`                                 |
+//! | [`rdp`]     | embedded RDP connect/input/redraw plus native-client launch    |
 //! | [`editor`]  | `/api/editor/{detect,test,open}`, `/api/system/open-path`      |
 //! | [`tools`]   | `probex tools` manifests and executable discovery              |
 //! | [`transfer`]| raw / XMODEM / YMODEM / ZMODEM serial file transfer framing    |

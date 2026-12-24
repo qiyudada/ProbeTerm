@@ -75,7 +75,7 @@ The desktop **ProbeTerm Assistant** has four views: `Ask AI / Agents / Knowledge
 1. In **Settings > AI & MCP > Local AI**, select Ollama or a loopback OpenAI-compatible `llama.cpp / LM Studio` endpoint.
 2. Pull an Ollama model, or download from a URL or import a local `.gguf` file in the GGUF library. URL downloads support an optional SHA-256 checksum.
 3. Import datasheets, pinmux tables, register maps or SDK notes into **Knowledge**. PDF, DOCX, Markdown, TXT, SVD, XML, RST and log files are extracted, chunked and searched locally.
-4. Ask AI includes the active session, recent terminal output and matching knowledge excerpts by default. Answers list the source file and line; log and knowledge context can be disabled independently above the composer.
+4. Ask AI follows the active terminal by default, or you can target any connected port from the top selector. The prompt includes that session's port parameters, recent log and matching knowledge excerpts. Answers cite the source file and line and can offer commands that are sent to the selected port only after you confirm them. Log and knowledge context can be disabled independently above the composer.
 
 Model endpoints are restricted to loopback HTTP. Terminal content and knowledge documents are not sent to services beyond the selected local model runtime.
 
@@ -214,7 +214,7 @@ The executable is `target/release/ProbeTerm`. To build a Debian package and an A
 npm run build
 ```
 
-Bundles are written under `target/release/bundle/deb/` and `target/release/bundle/appimage/`. Tauri's AppImage tooling may download extra components on the first build. A headless host can compile the app but cannot open the desktop window; use `probeterm serve`, `probeterm mcp` or the CLI there.
+Bundles are written under `target/release/bundle/deb/` and `target/release/bundle/appimage/`. Tauri's AppImage tooling may download extra components on the first build. A headless host can compile the app but cannot open the desktop window; use `ProbeTerm serve`, `ProbeTerm mcp` or build the standalone `probeterm` CLI there.
 
 On other Linux distributions, install the matching development packages for GTK 3, WebKitGTK 4.1, AppIndicator, librsvg, OpenSSL, udev and xdotool. Package names vary by distribution.
 
@@ -237,7 +237,7 @@ Build the release executable without an installer:
 npm run build:portable
 ```
 
-The main artifact is `target\release\ProbeTerm.exe`. Run it without arguments to open the desktop workbench, or with a CLI subcommand for headless operation. When distributing the portable build, keep any runtime files generated next to it; if `WebView2Loader.dll` or a similar dependency is present, package it with the executable. The Windows portable package should contain only `ProbeTerm.exe` and its runtime dependencies. Do not add the standalone `probeterm.exe` alongside it: Windows filenames are case-insensitive, so the two names collide and extraction reports that the file already exists.
+The main artifact is `target\release\ProbeTerm.exe`. Run it without arguments to open the desktop workbench, or with a CLI subcommand for headless operation. `npm run build:portable` writes a `ProbeTerm.portable` marker beside the artifact so a local build runs in portable mode; the published portable zip includes the same marker. In portable mode, profiles, WebView2 data, logs, captures and temporary files stay under `<app dir>/data`; deleting the whole extracted folder removes them. When distributing the portable build, keep any runtime files generated next to it; if `WebView2Loader.dll` or a similar dependency is present, package it with the executable. The Windows portable package should contain only `ProbeTerm.exe`, `ProbeTerm.portable` and its runtime dependencies. Do not add the standalone `probeterm.exe` alongside it: Windows filenames are case-insensitive, so the two names collide and extraction reports that the file already exists.
 
 Build the NSIS installer with:
 
@@ -246,6 +246,8 @@ npm run build
 ```
 
 The installer is written under `target\release\bundle\nsis\`. The bundle configuration uses a WebView2 bootstrapper when the runtime is absent, so the target machine needs access to Microsoft's download service unless the Evergreen Runtime is installed offline in advance. If `link.exe` cannot be found, reopen Visual Studio Developer PowerShell or verify that the C++ workload and Windows SDK are installed.
+
+During uninstall, ticking **Delete app data** also removes `%LOCALAPPDATA%\probeX`; leaving it unticked preserves user configuration. The uninstaller does not remove project or user-workspace `.probeX/` and `output/` folders, so project material is not deleted by accident.
 
 ### Release checks
 
@@ -281,8 +283,8 @@ Back up the private key and keep it secret. Replacing it prevents already-publis
 
 | Content | Default location |
 |---|---|
-| Profile, recent sessions, API token, MCP grants and audit log | `%LOCALAPPDATA%\probeX` on Windows; `~/.probeX` on Linux (compatibility path) |
-| Portable mode | A writable `ProbeTerm.portable` next to the executable stores data in `<app dir>/data` |
+| Profile, recent sessions, API token, MCP grants, audit log and WebView2 data | `%LOCALAPPDATA%\probeX` on Windows (including `webview/`); `~/.probeX` on Linux (compatibility path) |
+| Portable mode | A writable `ProbeTerm.portable` next to the executable stores all app data, workspace output and temporary files in `<app dir>/data` |
 | Workspace (quick commands, knowledge, tool manifests) | Project `.probeX/`, otherwise `~/.probeX/` (compatibility path) |
 | Output (logs, captures, reports, backups) | Project `output/`, otherwise `~/.probeX/output/` |
 
@@ -291,6 +293,8 @@ The following environment variables override the defaults:
 - `PROBEX_DATA_DIR`: user data.
 - `PROBEX_WORKSPACE_DIR`: workspace files.
 - `PROBEX_OUTPUT_DIR`: output artifacts.
+
+Housekeeping runs at startup and while the app stays open: logs, session output, reports, captures and recordings are retained for 30 days, and the oldest entries are removed once runtime artifacts exceed 1 GB. Configuration backups keep the newest 10 files, while temporary staging and abandoned model downloads are removed after 24 hours. When WebView's cache exceeds 256 MB, cache folders are trimmed on the next startup before the WebView opens, while Local Storage and the workspace-recovery snapshot are preserved. Active captures and recordings are never deleted. Explicit exports, downloaded models, knowledge files and Work Memory are outside this cleanup path (Work Memory keeps its own 90-day / 5 GB quota). The Data Directory card in Settings shows the breakdown and provides a **Clean Up Now** action.
 
 Built-in knowledge and tool manifests are compiled into the application; files with the same relative path in the workspace take precedence. `output/`, `target/`, `node_modules/` and cache directories are local artifacts and must not be committed.
 

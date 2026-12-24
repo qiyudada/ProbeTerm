@@ -38,6 +38,11 @@ pub const PORTABLE_MARKER: &str = "ProbeTerm.portable";
 pub const LEGACY_PORTABLE_MARKER: &str = "probeX.portable";
 pub const PORTABLE_DATA_DIR_NAME: &str = "data";
 pub const APP_DIR_NAME: &str = "probeX";
+pub const WEBVIEW_DATA_DIR_NAME: &str = "webview";
+pub const TEMP_DIR_NAME: &str = "tmp";
+/// Tauri uses the bundle identifier as its default app-local data directory.
+/// Keep this in sync with `app/desktop-tauri/src-tauri/tauri.conf.json`.
+pub const TAURI_APP_IDENTIFIER: &str = "com.saikia.probex";
 
 /// Per-user workspace directories used before the rename (migration sources only).
 pub const LEGACY_GLOBAL_WORKSPACE_DIR_NAMES: &[&str] = &[".ai-serial-debug-tool"];
@@ -126,6 +131,9 @@ pub struct PathEnv {
     pub exe_path: Option<PathBuf>,
     /// `%LOCALAPPDATA%`.
     pub local_app_data: Option<PathBuf>,
+    /// Platform local data dir (`dirs::data_local_dir`); Tauri's default
+    /// WebView data parent on Windows and Linux.
+    pub local_data_dir: Option<PathBuf>,
     /// `%APPDATA%` (Electron's `appData` on Windows).
     pub app_data: Option<PathBuf>,
     /// `$XDG_CONFIG_HOME` (Electron's `appData` on Linux).
@@ -152,6 +160,7 @@ impl PathEnv {
             cwd: std::env::current_dir().ok(),
             exe_path: std::env::current_exe().ok(),
             local_app_data: env_nonempty("LOCALAPPDATA").map(PathBuf::from),
+            local_data_dir: dirs::data_local_dir(),
             app_data: env_nonempty("APPDATA").map(PathBuf::from),
             xdg_config_home: env_nonempty("XDG_CONFIG_HOME").map(PathBuf::from),
             windows: cfg!(windows),
@@ -242,6 +251,20 @@ impl PathEnv {
         } else {
             self.home().join(GLOBAL_WORKSPACE_DIR_NAME)
         }
+    }
+
+    /// Where Tauri/WebView2 used to keep its browser profile before the
+    /// desktop shell pinned the WebView data directory under the app's own
+    /// data directory.
+    pub fn tauri_webview_data_dir(&self) -> Option<PathBuf> {
+        let base = if self.windows {
+            self.local_app_data
+                .clone()
+                .or_else(|| self.local_data_dir.clone())
+        } else {
+            self.local_data_dir.clone()
+        }?;
+        Some(base.join(TAURI_APP_IDENTIFIER))
     }
 
     /// Where the Electron app (userData for productName "probeX") kept its files.
@@ -520,6 +543,7 @@ pub struct AppPaths {
     pub portable: bool,
     pub project_root: Option<PathBuf>,
     pub legacy_user_data_dirs: Vec<PathBuf>,
+    pub legacy_webview_data_dir: Option<PathBuf>,
 }
 
 impl AppPaths {
@@ -560,6 +584,10 @@ impl AppPaths {
             .as_deref()
             .map(|o| env.expand_user(o))
             .unwrap_or_else(|| resolve_captures_dir(&output_dir));
+        let legacy_webview_data_dir = (!portable)
+            .then(|| env.tauri_webview_data_dir())
+            .flatten()
+            .filter(|legacy| legacy != &user_data_dir.join(WEBVIEW_DATA_DIR_NAME));
         Self {
             user_data_dir,
             workspace_dir,
@@ -568,6 +596,7 @@ impl AppPaths {
             portable,
             project_root,
             legacy_user_data_dirs: env.legacy_electron_user_data_dirs(),
+            legacy_webview_data_dir,
         }
     }
 
@@ -582,6 +611,7 @@ impl AppPaths {
             portable: false,
             project_root: None,
             legacy_user_data_dirs: Vec::new(),
+            legacy_webview_data_dir: None,
         }
     }
 
@@ -599,6 +629,18 @@ impl AppPaths {
 
     pub fn api_token_path(&self) -> PathBuf {
         self.user_data_dir.join(crate::token::API_TOKEN_FILE)
+    }
+
+    /// WebView2/WebKit data. Pinning this under the app's own data root makes
+    /// portable mode self-contained and lets installed builds be cleaned up by
+    /// removing one directory instead of hunting through the system profile.
+    pub fn webview_data_dir(&self) -> PathBuf {
+        self.user_data_dir.join(WEBVIEW_DATA_DIR_NAME)
+    }
+
+    /// App-owned temporary files (drag staging, abandoned downloads, etc.).
+    pub fn temp_dir(&self) -> PathBuf {
+        self.user_data_dir.join(TEMP_DIR_NAME)
     }
 
     /// `<user data>/backups` (pre-import profile backups).
@@ -677,6 +719,58 @@ pub fn migrate_legacy_user_data(paths: &AppPaths) -> Result<Vec<PathBuf>> {
     });
     crate::fsutil::write_atomic(&marker, crate::js::stringify_pretty(&record).as_bytes())?;
     Ok(copied)
+}
+
+/// Move Tauri's old WebView profile (`<local data>/com.saikia.probex`) into
+/// `<user data>/webview` once. Renaming preserves localStorage (including the
+/// workspace-recovery snapshot) and keeps the portable build self-contained.
+/// Across filesystems it falls back to copying into a sibling staging folder
+/// before publishing the destination atomically. If the destination already
+/// exists, the old directory is left untouched.
+pub fn migrate_legacy_webview_data(paths: &AppPaths) -> Result<Option<PathBuf>> {
+    migrate_legacy_webview_data_impl(paths, false)
+}
+
+fn migrate_legacy_webview_data_impl(paths: &AppPaths, force_copy: bool) -> Result<Option<PathBuf>> {
+    let Some(legacy) = paths.legacy_webview_data_dir.as_ref() else {
+        return Ok(None);
+    };
+    let destination = paths.webview_data_dir();
+    if !legacy.is_dir() || destination.exists() {
+        return Ok(None);
+    }
+    if let Some(parent) = destination.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    if !force_copy && fs::rename(legacy, &destination).is_ok() {
+        return Ok(Some(destination));
+    }
+
+    // A rename can fail with EXDEV when the configured data directory lives on
+    // another volume. Copy into a sibling first so a failed copy never creates
+    // a partial `webview` directory that makes the next boot skip migration and
+    // later housekeeping remove the untouched legacy profile.
+    let parent = destination.parent().ok_or_else(|| {
+        std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "webview path has no parent",
+        )
+    })?;
+    let staging = parent.join(format!(
+        ".webview-migrating-{}-{}",
+        std::process::id(),
+        rand::random::<u32>()
+    ));
+    if let Err(error) = copy_tree(legacy, &staging) {
+        let _ = fs::remove_dir_all(&staging);
+        return Err(error.into());
+    }
+    if let Err(error) = fs::rename(&staging, &destination) {
+        let _ = fs::remove_dir_all(&staging);
+        return Err(error.into());
+    }
+    let _ = fs::remove_dir_all(legacy);
+    Ok(Some(destination))
 }
 
 #[cfg(test)]
@@ -1079,5 +1173,121 @@ mod tests {
         fs::remove_file(data.join("desktop-profile.json")).unwrap();
         assert!(migrate_legacy_user_data(&paths).unwrap().is_empty());
         assert!(!data.join("desktop-profile.json").exists());
+    }
+
+    #[test]
+    fn webview_data_lives_under_user_data_for_portable_and_installed_builds() {
+        let tmp = test_dir();
+        let exe_dir = tmp.path().join("app");
+        fs::create_dir_all(&exe_dir).unwrap();
+        let env = PathEnv {
+            exe_path: Some(exe_dir.join("ProbeTerm.exe")),
+            windows: true,
+            local_app_data: Some(tmp.path().join("local")),
+            local_data_dir: Some(tmp.path().join("local")),
+            ..env_in(tmp.path())
+        };
+
+        let installed = AppPaths::resolve_with(&env);
+        assert_eq!(
+            installed.webview_data_dir(),
+            tmp.path().join("local").join("probeX").join("webview")
+        );
+        assert_eq!(
+            installed.legacy_webview_data_dir,
+            Some(tmp.path().join("local").join(TAURI_APP_IDENTIFIER))
+        );
+
+        fs::write(exe_dir.join(PORTABLE_MARKER), "").unwrap();
+        let portable = AppPaths::resolve_with(&env);
+        assert_eq!(
+            portable.webview_data_dir(),
+            exe_dir.join("data").join("webview")
+        );
+        assert_eq!(portable.legacy_webview_data_dir, None);
+    }
+
+    #[test]
+    fn legacy_webview_profile_is_renamed_once() {
+        let tmp = test_dir();
+        let data = tmp.path().join("data");
+        let legacy = tmp.path().join("com.saikia.probex");
+        fs::create_dir_all(legacy.join("EBWebView").join("Default")).unwrap();
+        fs::write(
+            legacy.join("EBWebView").join("Default").join("Preferences"),
+            "{}",
+        )
+        .unwrap();
+
+        let mut paths = AppPaths::from_dirs(
+            data.clone(),
+            tmp.path().join("workspace"),
+            tmp.path().join("output"),
+        );
+        paths.legacy_webview_data_dir = Some(legacy.clone());
+
+        let moved = migrate_legacy_webview_data(&paths).unwrap();
+        assert_eq!(moved, Some(data.join("webview")));
+        assert!(!legacy.exists());
+        assert!(data
+            .join("webview")
+            .join("EBWebView")
+            .join("Default")
+            .join("Preferences")
+            .is_file());
+        assert_eq!(migrate_legacy_webview_data(&paths).unwrap(), None);
+    }
+
+    #[test]
+    fn legacy_webview_profile_falls_back_to_copy_across_volumes() {
+        let tmp = test_dir();
+        let data = tmp.path().join("data");
+        let legacy = tmp.path().join("com.saikia.probex");
+        fs::create_dir_all(legacy.join("EBWebView").join("Default").join("Cache")).unwrap();
+        fs::write(
+            legacy
+                .join("EBWebView")
+                .join("Default")
+                .join("Cache")
+                .join("blob"),
+            b"profile bytes",
+        )
+        .unwrap();
+
+        let mut paths = AppPaths::from_dirs(
+            data.clone(),
+            tmp.path().join("workspace"),
+            tmp.path().join("output"),
+        );
+        paths.legacy_webview_data_dir = Some(legacy.clone());
+
+        let moved = migrate_legacy_webview_data_impl(&paths, true).unwrap();
+        assert_eq!(moved, Some(data.join("webview")));
+        assert!(!legacy.exists());
+        assert_eq!(
+            fs::read(
+                data.join("webview")
+                    .join("EBWebView")
+                    .join("Default")
+                    .join("Cache")
+                    .join("blob")
+            )
+            .unwrap(),
+            b"profile bytes"
+        );
+        let siblings: Vec<_> = fs::read_dir(&data)
+            .unwrap()
+            .flatten()
+            .filter(|entry| {
+                entry
+                    .file_name()
+                    .to_string_lossy()
+                    .starts_with(".webview-migrating-")
+            })
+            .collect();
+        assert!(
+            siblings.is_empty(),
+            "staging directory must not be left behind"
+        );
     }
 }

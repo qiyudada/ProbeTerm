@@ -2,7 +2,7 @@
 //!
 //! Entries are free-form session descriptions; what identifies one is its
 //! [`recent_session_key`] (`serial:<port>:<baud>`, `ssh:<host>:<port>:<user>`,
-//! `telnet:<host>:<port>`). Reads keep the file order (capped at
+//! `telnet:<host>:<port>`, `rdp:<host>:<port>:<user>`). Reads keep the file order (capped at
 //! [`MAX_RECENT_SESSIONS`]); writes also drop duplicate keys and serial entries
 //! whose "port" is really a network endpoint.
 
@@ -51,17 +51,24 @@ pub fn write_recent_sessions(user_data_dir: &Path, list: &[Value]) -> Result<()>
     )
 }
 
-/// Drops non-objects and serial entries whose port is a network endpoint.
+/// Drops non-objects, serial entries whose port is a network endpoint, and
+/// secrets that must never be persisted in Recent Sessions.
 pub fn sanitize_recent_sessions(list: &[Value]) -> Vec<Value> {
     list.iter()
-        .filter(|entry| {
+        .filter_map(|entry| {
             if !truthy(Some(entry)) || !is_object(Some(entry)) {
-                return false;
+                return None;
             }
             let is_serial = get(Some(entry), "type").and_then(Value::as_str) == Some("serial");
-            !(is_serial && is_likely_remote_endpoint(get(Some(entry), "port")))
+            if is_serial && is_likely_remote_endpoint(get(Some(entry), "port")) {
+                return None;
+            }
+            let mut entry = entry.clone();
+            if let Some(object) = entry.as_object_mut() {
+                object.remove("password");
+            }
+            Some(entry)
         })
-        .cloned()
         .collect()
 }
 
@@ -131,6 +138,22 @@ pub fn recent_session_key(entry: &Value) -> String {
                 String::new()
             } else {
                 format!("telnet:{host}:{}", or_default("telnetPort", 23))
+            }
+        }
+        Some("rdp") => {
+            let host = trim(&str_or_empty(g("host"))).to_string();
+            let user = trim(&str_or_empty(g("username"))).to_string();
+            let port = if truthy(g("rdpPort")) {
+                to_js_string(g("rdpPort"))
+            } else if truthy(g("sshPort")) {
+                to_js_string(g("sshPort"))
+            } else {
+                "3389".to_string()
+            };
+            if host.is_empty() {
+                String::new()
+            } else {
+                format!("rdp:{host}:{port}:{user}")
             }
         }
         _ => String::new(),
@@ -299,4 +322,29 @@ pub fn delete_recent_session_by_key(user_data_dir: &Path, key: &str) -> Result<V
         .collect();
     write_recent_sessions(user_data_dir, &filtered)?;
     Ok(json!({ "ok": true, "removed": filtered.len() < list.len() }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rdp_recent_entries_are_keyed_and_stored_without_credentials() {
+        let dir = tempfile::tempdir().unwrap();
+        let entry = json!({
+            "type": "rdp",
+            "host": "10.0.0.5",
+            "rdpPort": 3390,
+            "username": "admin",
+            "password": "must-not-survive",
+            "lastSessionId": "rdp_1"
+        });
+        assert_eq!(recent_session_key(&entry), "rdp:10.0.0.5:3390:admin");
+        add_recent_session(dir.path(), &entry).unwrap();
+        let stored = read_recent_sessions(dir.path());
+        assert_eq!(stored.len(), 1);
+        assert_eq!(stored[0]["type"], "rdp");
+        assert_eq!(stored[0]["rdpPort"], 3390);
+        assert!(stored[0].get("password").is_none());
+    }
 }

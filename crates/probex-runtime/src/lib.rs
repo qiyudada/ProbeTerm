@@ -1278,6 +1278,7 @@ impl ProbeXService {
                 "host": info.host,
                 "sshPort": if info.kind == "ssh" { json!(info.remote_port) } else { Value::Null },
                 "telnetPort": if info.kind == "telnet" { json!(info.remote_port) } else { Value::Null },
+                "rdpPort": if info.kind == "rdp" { json!(info.remote_port) } else { Value::Null },
                 "username": info.username,
             }));
         }

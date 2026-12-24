@@ -71,11 +71,71 @@ const TERMINAL_FONT_SIZE_STEP = 1;
 const SSH_LOGIN_SHELL_COMMAND = 'exec "${SHELL:-/bin/sh}" -l';
 
 function isRemoteSessionType(type) {
-  return ['adb', 'ssh', 'telnet'].includes(String(type || '').toLowerCase());
+  return ['adb', 'ssh', 'telnet', 'rdp'].includes(String(type || '').toLowerCase());
 }
 
 function isLocalSessionType(type) {
   return ['local', 'agent'].includes(String(type || '').toLowerCase());
+}
+
+// Browser KeyboardEvent.code → [RDP set-1 scancode, extended-key flag].
+// Physical codes keep shortcuts working on non-US layouts; printable text can
+// later be layered with Unicode events without changing the key-up pairing.
+const RDP_KEYMAP = Object.freeze({
+  Escape: [0x01, 0], Digit1: [0x02, 0], Digit2: [0x03, 0], Digit3: [0x04, 0],
+  Digit4: [0x05, 0], Digit5: [0x06, 0], Digit6: [0x07, 0], Digit7: [0x08, 0],
+  Digit8: [0x09, 0], Digit9: [0x0A, 0], Digit0: [0x0B, 0], Minus: [0x0C, 0],
+  Equal: [0x0D, 0], Backspace: [0x0E, 0], Tab: [0x0F, 0], KeyQ: [0x10, 0],
+  KeyW: [0x11, 0], KeyE: [0x12, 0], KeyR: [0x13, 0], KeyT: [0x14, 0],
+  KeyY: [0x15, 0], KeyU: [0x16, 0], KeyI: [0x17, 0], KeyO: [0x18, 0],
+  KeyP: [0x19, 0], BracketLeft: [0x1A, 0], BracketRight: [0x1B, 0],
+  Enter: [0x1C, 0], ControlLeft: [0x1D, 0], KeyA: [0x1E, 0], KeyS: [0x1F, 0],
+  KeyD: [0x20, 0], KeyF: [0x21, 0], KeyG: [0x22, 0], KeyH: [0x23, 0],
+  KeyJ: [0x24, 0], KeyK: [0x25, 0], KeyL: [0x26, 0], Semicolon: [0x27, 0],
+  Quote: [0x28, 0], Backquote: [0x29, 0], ShiftLeft: [0x2A, 0],
+  Backslash: [0x2B, 0], KeyZ: [0x2C, 0], KeyX: [0x2D, 0], KeyC: [0x2E, 0],
+  KeyV: [0x2F, 0], KeyB: [0x30, 0], KeyN: [0x31, 0], KeyM: [0x32, 0],
+  Comma: [0x33, 0], Period: [0x34, 0], Slash: [0x35, 0], ShiftRight: [0x36, 0],
+  NumpadMultiply: [0x37, 0], AltLeft: [0x38, 0], Space: [0x39, 0],
+  CapsLock: [0x3A, 0], F1: [0x3B, 0], F2: [0x3C, 0], F3: [0x3D, 0],
+  F4: [0x3E, 0], F5: [0x3F, 0], F6: [0x40, 0], F7: [0x41, 0],
+  F8: [0x42, 0], F9: [0x43, 0], F10: [0x44, 0], NumLock: [0x45, 0],
+  ScrollLock: [0x46, 0], Numpad7: [0x47, 0], Numpad8: [0x48, 0],
+  Numpad9: [0x49, 0], NumpadSubtract: [0x4A, 0], Numpad4: [0x4B, 0],
+  Numpad5: [0x4C, 0], Numpad6: [0x4D, 0], NumpadAdd: [0x4E, 0],
+  Numpad1: [0x4F, 0], Numpad2: [0x50, 0], Numpad3: [0x51, 0],
+  Numpad0: [0x52, 0], NumpadDecimal: [0x53, 0], IntlBackslash: [0x56, 0],
+  F11: [0x57, 0], F12: [0x58, 0], NumpadEqual: [0x59, 0],
+  F13: [0x64, 0], F14: [0x65, 0], F15: [0x66, 0], F16: [0x67, 0],
+  F17: [0x68, 0], F18: [0x69, 0], F19: [0x6A, 0], F20: [0x6B, 0],
+  F21: [0x6C, 0], F22: [0x6D, 0], F23: [0x6E, 0], F24: [0x6F, 0],
+  Home: [0x47, 1], ArrowUp: [0x48, 1], PageUp: [0x49, 1],
+  ArrowLeft: [0x4B, 1], ArrowRight: [0x4D, 1], End: [0x4F, 1],
+  ArrowDown: [0x50, 1], PageDown: [0x51, 1], Insert: [0x52, 1],
+  Delete: [0x53, 1], PrintScreen: [0x37, 1], NumpadDivide: [0x35, 1],
+  NumpadEnter: [0x1C, 1], ControlRight: [0x1D, 1], AltRight: [0x38, 1],
+  MetaLeft: [0x5B, 1], MetaRight: [0x5C, 1], ContextMenu: [0x5D, 1],
+});
+
+function rdpKeyForCode(code) {
+  return RDP_KEYMAP[String(code || '')] || null;
+}
+
+function rdpButtonMask(button) {
+  if (button === 0) return 1; // left → bit 0
+  if (button === 1) return 4; // middle → bit 2
+  if (button === 2) return 2; // right → bit 1
+  return 0;
+}
+
+function rdpPointerPoint(rect, width, height, clientX, clientY) {
+  const boxWidth = Number(rect?.width);
+  const boxHeight = Number(rect?.height);
+  if (!(boxWidth > 0) || !(boxHeight > 0) || !(width > 0) || !(height > 0)) return null;
+  return {
+    x: Math.max(0, Math.min(width - 1, Math.floor((clientX - rect.left) * width / boxWidth))),
+    y: Math.max(0, Math.min(height - 1, Math.floor((clientY - rect.top) * height / boxHeight))),
+  };
 }
 
 // The Analysis dock's height, mirroring `analysisPanelHeight` in the profile.
@@ -1048,14 +1108,10 @@ const state = {
     downloaded: 0,
     contentLength: 0,
   },
-  // The last workspace picked from the Tools page. The rail reopens this tab;
-  // the in-view All tools button opens the card list when another tool is
-  // needed. Empty means no tool has been chosen yet, so the rail shows the list.
+  // The last workspace picked from the Tools page. The rail reopens this tab
+  // alongside the card list. Empty means no tool has been chosen yet, so the
+  // rail shows the list only.
   lastTool: readLastToolTab(),
-  // The in-view All tools button belongs to the open Tools sidebar, not to a
-  // tool tab in general. It disappears with the picker, and direct routes into
-  // iPerf3 or another tool never leave it behind.
-  toolsetBackVisible: false,
   // Two to four session terminals side by side ('row'), stacked ('column') or
   // two by two ('grid'). panes holds the session ids in screen order; the
   // active session is always one of them, and sizes holds each pane's share of
@@ -1098,6 +1154,7 @@ const state = {
     controller: null,
     tools: [],
     tool: '',
+    targetSessionId: '',
     backendStatus: 'Checking local model…',
     backendTone: '',
     requestStatus: '',
@@ -1186,6 +1243,8 @@ const state = {
     reconnectMaxAttempts: 5,
   },
   portCatalog: new Map(),
+  storage: null,
+  storageBusy: false,
   profile: {
     serial: {},
     exports: {},
@@ -1193,6 +1252,7 @@ const state = {
     quickCommands: [],
   },
   sessionsCache: [],
+  sessionsLoaded: false,
   recentSessions: [],
   fileTransferSshSessionId: '',
   fileTransfer: {
@@ -1446,6 +1506,7 @@ const els = {
   aiChatHistoryToggle: document.getElementById('ai-chat-history-toggle'),
   aiChatHistory: document.getElementById('ai-chat-history'),
   aiChatHistoryList: document.getElementById('ai-chat-history-list'),
+  aiChatTarget: document.getElementById('ai-chat-target'),
   aiChatTool: document.getElementById('ai-chat-tool'),
   aiChatIncludeLog: document.getElementById('ai-chat-include-log'),
   aiChatIncludeKnowledge: document.getElementById('ai-chat-include-knowledge'),
@@ -1627,6 +1688,12 @@ const els = {
   openDataDirBtn: document.getElementById('open-data-dir-btn'),
   openExportsDirBtn: document.getElementById('open-exports-dir-btn'),
   dataDirPath: document.getElementById('data-dir-path'),
+  storageSummary: document.getElementById('storage-usage-summary'),
+  storageBreakdown: document.getElementById('storage-usage-breakdown'),
+  storageStatus: document.getElementById('storage-status'),
+  storageRefreshBtn: document.getElementById('storage-refresh-btn'),
+  storageCleanupBtn: document.getElementById('storage-cleanup-btn'),
+  openStorageCapturesBtn: document.getElementById('open-storage-captures-btn'),
   exportTerminalLogBtn: document.getElementById('export-terminal-log'),
   copyTerminalLogBtn: document.getElementById('copy-terminal-log'),
   terminalSplitToggle: document.getElementById('terminal-split-toggle'),
@@ -1639,7 +1706,6 @@ const els = {
   railButtons: Array.from(document.querySelectorAll('[data-rail-action]')),
   toolsDrawer: document.getElementById('tools-drawer'),
   toolsDrawerCloseBtn: document.getElementById('tools-drawer-close'),
-  toolsetBackBtn: document.getElementById('toolset-back-btn'),
   sidebarToggleBtn: document.getElementById('collapse-sidebar-btn'),
   explorerPath: document.getElementById('explorer-path'),
   explorerTree: document.getElementById('explorer-tree'),
@@ -1700,6 +1766,12 @@ const els = {
   headerClearTerminalBtn: document.getElementById('header-clear-terminal'),
   headerClearRangeBtn: document.getElementById('header-clear-range'),
   headerExportLogBtn: document.getElementById('header-export-log'),
+  headerToggleTimestampsBtn: document.getElementById('header-toggle-timestamps'),
+  headerToggleLogShieldBtn: document.getElementById('header-toggle-log-shield'),
+  headerToggleDecodeBtn: document.getElementById('header-toggle-decode'),
+  headerCompactLogShieldCount: document.getElementById('header-log-shield-compact-count'),
+  headerSplitTerminalBtn: document.getElementById('header-split-terminal'),
+  headerLaunchAgentMenuBtn: document.getElementById('header-launch-agent-menu'),
   headerFocusAnalysisBtn: document.getElementById('header-focus-analysis'),
   headerToggleAnalysisBtn: document.getElementById('header-toggle-analysis'),
   headerToggleAiPanelBtn: document.getElementById('header-toggle-ai-panel'),
@@ -2058,7 +2130,8 @@ const nsModal = {
   rdpPort: null,
   rdpUser: null,
   rdpPassword: null,
-  rdpFullscreen: null,
+  rdpExternal: null,
+  rdpModeNote: null,
   rdpCommandDisplay: null,
   rdpCommandText: null,
 };
@@ -3872,6 +3945,9 @@ function bindUi() {
   els.mcpWriteBtn?.addEventListener('click', () => void writeMcpConfig());
   els.openDataDirBtn?.addEventListener('click', () => void openAppPath('data'));
   els.openExportsDirBtn?.addEventListener('click', () => void openAppPath('exports'));
+  els.openStorageCapturesBtn?.addEventListener('click', () => void openAppPath('captures'));
+  els.storageRefreshBtn?.addEventListener('click', () => void loadStorageStatus());
+  els.storageCleanupBtn?.addEventListener('click', () => void runStorageCleanup());
   els.openCapturesDirBtn?.addEventListener('click', () => void openAppPath('captures'));
   void loadMcpInfo();
   els.logMonitorContextWindow?.addEventListener('change', () => {
@@ -4037,14 +4113,7 @@ function bindUi() {
   els.wmOpenDir?.addEventListener('click', () => void openWorkMemoryDirectory());
   els.wmClear?.addEventListener('click', () => void clearWorkMemory());
   els.aaOpenTrace?.addEventListener('click', () => openAnalysisDock('ai'));
-  els.headerLaunchAgent?.addEventListener('click', () => {
-    const active = (state.sessionsCache || []).find((session) => session.sessionId === state.sessionId);
-    if (active && String(active.type || '') === 'serial' && String(active.state || '').toLowerCase() === 'connected') {
-      void openAgentLaunchForSession(active.sessionId);
-    } else {
-      void openNewSessionModal('agent');
-    }
-  });
+  els.headerLaunchAgent?.addEventListener('click', launchHeaderAgent);
   setInterval(() => {
     if (!state.aiPanelCollapsed) renderMcpAttachments();
   }, 15000);
@@ -4550,7 +4619,6 @@ function setToolsDrawerVisible(visible) {
     setBlockExpanded('');
   }
   els.toolsDrawer.classList.toggle('hidden', !visible);
-  setToolsetBackVisible(visible);
 }
 
 function bindToolsDrawerButtons() {
@@ -4558,21 +4626,12 @@ function bindToolsDrawerButtons() {
     setToolsDrawerVisible(false);
     highlightRailAction(state.activeTab);
   });
-  els.toolsetBackBtn?.addEventListener('click', showToolset);
 }
 
 function showToolset() {
   setToolsDrawerVisible(true);
   highlightRailAction('tools');
   updateSummary('Tools', 'Ready', 'iPerf3, SMS PDU, File Transfer, USB Device Tree');
-}
-
-function setToolsetBackVisible(visible) {
-  state.toolsetBackVisible = Boolean(visible && TOOL_RAIL_ACTIONS.has(state.activeTab));
-  els.toolsetBackBtn?.classList.toggle('hidden', !state.toolsetBackVisible);
-  if (els.workspace) {
-    els.workspace.dataset.toolsetBack = state.toolsetBackVisible ? 'true' : 'false';
-  }
 }
 
 function bindSessionDrawerButtons() {
@@ -4590,6 +4649,15 @@ function bindSessionDrawerButtons() {
     void openNewSessionModal();
   });
   bindSessionDrawerLists();
+}
+
+function launchHeaderAgent() {
+  const active = (state.sessionsCache || []).find((session) => session.sessionId === state.sessionId);
+  if (active && String(active.type || '') === 'serial' && String(active.state || '').toLowerCase() === 'connected') {
+    void openAgentLaunchForSession(active.sessionId);
+  } else {
+    void openNewSessionModal('agent');
+  }
 }
 
 function bindHeaderToolbar() {
@@ -4635,6 +4703,37 @@ function bindHeaderToolbar() {
 
   els.headerExportLogBtn?.addEventListener('click', () => {
     void exportTerminalLog();
+    els.headerOverflowMenu?.classList.add('hidden');
+  });
+
+  // Narrow-width replacements for the toolbar and the terminal row. Each runs
+  // the same action as the direct control it replaces, so folding it into ⋯
+  // never removes the capability.
+  els.headerToggleTimestampsBtn?.addEventListener('click', () => {
+    setTerminalTimestamps(!state.terminalTimestamps);
+    els.headerOverflowMenu?.classList.add('hidden');
+  });
+
+  els.headerToggleLogShieldBtn?.addEventListener('click', () => {
+    setTerminalLogShield(!state.terminalLogShield);
+    els.headerOverflowMenu?.classList.add('hidden');
+  });
+
+  els.headerToggleDecodeBtn?.addEventListener('click', () => {
+    toggleNumeralDecode();
+    els.headerOverflowMenu?.classList.add('hidden');
+  });
+
+  els.headerSplitTerminalBtn?.addEventListener('click', (event) => {
+    // The document-level click closer would otherwise hide the submenu opened
+    // below as soon as this click bubbles out of the overflow menu.
+    event.stopPropagation();
+    els.headerOverflowMenu?.classList.add('hidden');
+    showTerminalSplitMenu(els.headerMoreBtn);
+  });
+
+  els.headerLaunchAgentMenuBtn?.addEventListener('click', () => {
+    launchHeaderAgent();
     els.headerOverflowMenu?.classList.add('hidden');
   });
 
@@ -5565,7 +5664,7 @@ function fitAndSnapTerminal(term, fitAddon) {
 function fitAllTerminals() {
   fitAndSnapTerminal(xterm, xtermFit);
   for (const [, entry] of terminalMap) {
-    fitAndSnapTerminal(entry.xterm, entry.xtermFit);
+    if (!entry.rdp) fitAndSnapTerminal(entry.xterm, entry.xtermFit);
   }
   updateTerminalSessionBadge();
   scheduleLiveLineNumberRefresh();
@@ -5984,6 +6083,10 @@ function initXterm() {
     if (document.visibilityState !== 'visible') { return; }
     var activeTerm = (terminalMap.get(state.activeTerminalKey) || terminalMap.get('') || {}).xterm || xterm;
     if (!activeTerm) { return; }
+    if (terminalMap.get(state.activeTerminalKey)?.rdp) {
+      requestRdpRedraw(state.activeTerminalKey);
+      return;
+    }
     // fit() triggers a layout recompute which forces re-render
     var activeFit = (terminalMap.get(state.activeTerminalKey) || {}).xtermFit || xtermFit;
     fitAndSnapTerminal(activeTerm, activeFit);
@@ -6084,6 +6187,376 @@ function createSessionTerminal(sessionId, port) {
   return entry;
 }
 
+function rdpPayloadPixels(payload) {
+  const pixels = payload?.pixels;
+  if (!pixels) return new Uint8ClampedArray(0);
+  if (pixels instanceof Uint8ClampedArray) return pixels;
+  if (pixels instanceof Uint8Array || ArrayBuffer.isView(pixels)) {
+    return new Uint8ClampedArray(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+  }
+  return new Uint8ClampedArray(pixels);
+}
+
+function scheduleRdpCanvasDraw(view) {
+  if (!view || view.drawScheduled) return;
+  view.drawScheduled = true;
+  const draw = () => {
+    view.drawScheduled = false;
+    view.drawRaf = 0;
+    if (!view.ctx || !view.offscreen) return;
+    view.ctx.drawImage(view.offscreen, 0, 0);
+  };
+  const raf = window.requestAnimationFrame || ((callback) => setTimeout(callback, 16));
+  view.drawRaf = raf(draw);
+}
+
+function layoutRdpCanvas(view) {
+  if (!view || !view.width || !view.height || !view.canvas || !view.surface) return;
+  const box = view.surface.getBoundingClientRect();
+  if (!(box.width > 0) || !(box.height > 0)) return;
+  const scale = Math.min(box.width / view.width, box.height / view.height);
+  view.canvas.style.width = `${Math.max(1, Math.floor(view.width * scale))}px`;
+  view.canvas.style.height = `${Math.max(1, Math.floor(view.height * scale))}px`;
+}
+
+function setRdpSurfaceStatus(sessionId, message = '', visible = true) {
+  const view = terminalMap.get(sessionId)?.rdp;
+  if (!view?.status) return;
+  view.status.textContent = message;
+  view.status.classList.toggle('hidden', !visible);
+  view.status.classList.toggle('is-error', Boolean(visible && message));
+}
+
+function requestRdpRedraw(sessionId, delay = 50) {
+  const view = terminalMap.get(sessionId)?.rdp;
+  if (!view || view.redrawTimer) return;
+  view.redrawTimer = setTimeout(() => {
+    view.redrawTimer = 0;
+    if (!terminalMap.has(sessionId)) return;
+    void requestJson(`/api/rdp/${encodeURIComponent(sessionId)}/redraw`, {
+      method: 'POST',
+      body: {},
+    }).catch(() => {});
+  }, delay);
+}
+
+const rdpInputChains = new Map();
+
+function sendRdpInput(sessionId, body) {
+  const previous = rdpInputChains.get(sessionId) || Promise.resolve();
+  const next = previous.catch(() => {}).then(() => requestJson(`/api/rdp/${encodeURIComponent(sessionId)}/input`, {
+    method: 'POST',
+    body,
+  })).catch(() => {});
+  rdpInputChains.set(sessionId, next);
+  next.finally(() => {
+    if (rdpInputChains.get(sessionId) === next) rdpInputChains.delete(sessionId);
+  });
+  return next;
+}
+
+function cancelRdpPendingMove(view) {
+  if (!view) return;
+  const cancel = window.cancelAnimationFrame || clearTimeout;
+  if (view.moveRaf) cancel(view.moveRaf);
+  view.moveRaf = 0;
+  view.moveScheduled = false;
+  view.pendingMove = null;
+}
+
+function releaseRdpButtons(sessionId, view) {
+  if (!view?.buttons) return;
+  cancelRdpPendingMove(view);
+  const point = view.lastPoint || { x: 0, y: 0 };
+  let buttons = view.buttons;
+  for (const [mask, button] of [[1, 0], [2, 2], [4, 1]]) {
+    if (!(buttons & mask)) continue;
+    buttons &= ~mask;
+    void sendRdpInput(sessionId, {
+      type: 'mouse',
+      action: 'up',
+      button,
+      buttons,
+      x: point.x,
+      y: point.y,
+    });
+  }
+  view.buttons = 0;
+}
+
+function bindRdpInput(sessionId, entry, view) {
+  const canvas = view.canvas;
+  const pointerMode = typeof window.PointerEvent === 'function';
+  const downEvent = pointerMode ? 'pointerdown' : 'mousedown';
+  const moveEvent = pointerMode ? 'pointermove' : 'mousemove';
+  const upEvent = pointerMode ? 'pointerup' : 'mouseup';
+  const pointFor = (event) => rdpPointerPoint(
+    canvas.getBoundingClientRect(),
+    view.width,
+    view.height,
+    event.clientX,
+    event.clientY,
+  );
+  const queueMove = (event) => {
+    const point = pointFor(event);
+    if (!point) return;
+    view.lastPoint = point;
+    view.pendingMove = { ...point, buttons: Number(event.buttons || 0) };
+    if (view.moveScheduled) return;
+    view.moveScheduled = true;
+    const run = () => {
+      view.moveScheduled = false;
+      view.moveRaf = 0;
+      const move = view.pendingMove;
+      view.pendingMove = null;
+      if (!move || !terminalMap.has(sessionId)) return;
+      void sendRdpInput(sessionId, {
+        type: 'mouse',
+        action: 'move',
+        x: move.x,
+        y: move.y,
+        buttons: move.buttons,
+      });
+    };
+    const raf = window.requestAnimationFrame || ((callback) => setTimeout(callback, 16));
+    view.moveRaf = raf(run);
+  };
+
+  canvas.addEventListener(moveEvent, queueMove);
+  canvas.addEventListener(downEvent, (event) => {
+    if (event.button > 2) return;
+    event.preventDefault();
+    const point = pointFor(event);
+    if (!point) return;
+    cancelRdpPendingMove(view);
+    view.lastPoint = point;
+    try { canvas.focus?.(); } catch (_) { /* ignore */ }
+    if (pointerMode) {
+      try { canvas.setPointerCapture?.(event.pointerId); } catch (_) { /* ignore */ }
+    }
+    const mask = rdpButtonMask(event.button);
+    view.buttons |= mask;
+    void sendRdpInput(sessionId, {
+      type: 'mouse',
+      action: 'down',
+      button: event.button,
+      buttons: Number(event.buttons || 0) | mask,
+      x: point.x,
+      y: point.y,
+    });
+  });
+  canvas.addEventListener(upEvent, (event) => {
+    if (event.button > 2) return;
+    event.preventDefault();
+    const point = pointFor(event);
+    if (!point) return;
+    cancelRdpPendingMove(view);
+    view.lastPoint = point;
+    const mask = rdpButtonMask(event.button);
+    view.buttons &= ~mask;
+    void sendRdpInput(sessionId, {
+      type: 'mouse',
+      action: 'up',
+      button: event.button,
+      buttons: Number(event.buttons || 0) & ~mask,
+      x: point.x,
+      y: point.y,
+    });
+  });
+  if (pointerMode) {
+    canvas.addEventListener('pointercancel', () => releaseRdpButtons(sessionId, view));
+    canvas.addEventListener('lostpointercapture', () => releaseRdpButtons(sessionId, view));
+  }
+  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+  canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const point = pointFor(event);
+    if (!point) return;
+    cancelRdpPendingMove(view);
+    view.lastPoint = point;
+    void sendRdpInput(sessionId, {
+      type: 'mouse',
+      action: 'wheel',
+      wheel: event.deltaY > 0 ? -120 : 120,
+      x: point.x,
+      y: point.y,
+    });
+  }, { passive: false });
+  canvas.addEventListener('keydown', (event) => {
+    const key = rdpKeyForCode(event.code);
+    if (!key) return;
+    event.preventDefault();
+    event.stopPropagation();
+    view.downKeys.add(event.code);
+    void sendRdpInput(sessionId, {
+      type: 'key',
+      scancode: key[0],
+      extended: key[1] === 1,
+      down: true,
+    });
+  });
+  canvas.addEventListener('keyup', (event) => {
+    const key = rdpKeyForCode(event.code);
+    if (!key) return;
+    event.preventDefault();
+    event.stopPropagation();
+    view.downKeys.delete(event.code);
+    void sendRdpInput(sessionId, {
+      type: 'key',
+      scancode: key[0],
+      extended: key[1] === 1,
+      down: false,
+    });
+  });
+  canvas.addEventListener('blur', () => {
+    for (const code of view.downKeys) {
+      const key = rdpKeyForCode(code);
+      if (!key) continue;
+      void sendRdpInput(sessionId, {
+        type: 'key',
+        scancode: key[0],
+        extended: key[1] === 1,
+        down: false,
+      });
+    }
+    view.downKeys.clear();
+    releaseRdpButtons(sessionId, view);
+  });
+}
+
+function ensureRdpView(sessionId) {
+  let entry = terminalMap.get(sessionId);
+  if (!entry) {
+    const info = (state.sessionsCache || []).find((session) => session.sessionId === sessionId);
+    entry = createSessionTerminal(sessionId, info?.port || '');
+  }
+  if (!entry?.slot) return null;
+  if (entry.rdp) return entry.rdp;
+  if (typeof document.createElement !== 'function') return null;
+
+  const surface = document.createElement('div');
+  surface.className = 'rdp-surface';
+  const canvas = document.createElement('canvas');
+  canvas.className = 'rdp-canvas';
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute('aria-label', 'RDP remote desktop');
+  const status = document.createElement('div');
+  status.className = 'rdp-surface-status hidden';
+  const offscreen = document.createElement('canvas');
+  surface.appendChild(canvas);
+  surface.appendChild(status);
+  entry.slot.appendChild(surface);
+  entry.slot.classList.add('is-rdp');
+  const view = {
+    sessionId,
+    surface,
+    canvas,
+    ctx: canvas.getContext('2d', { alpha: false }),
+    offscreen,
+    offCtx: offscreen.getContext('2d', { alpha: false }),
+    status,
+    width: 0,
+    height: 0,
+    sequence: 0,
+    drawScheduled: false,
+    drawRaf: 0,
+    moveScheduled: false,
+    moveRaf: 0,
+    pendingMove: null,
+    buttons: 0,
+    lastPoint: null,
+    redrawTimer: 0,
+    downKeys: new Set(),
+  };
+  entry.rdp = view;
+  if (typeof ResizeObserver === 'function') {
+    view.resizeObserver = new ResizeObserver(() => layoutRdpCanvas(view));
+    view.resizeObserver.observe(view.surface);
+  }
+  bindRdpInput(sessionId, entry, view);
+  if (sessionId === state.sessionId) {
+    syncRdpTerminalChrome();
+    try { view.canvas.focus?.(); } catch (_) { /* ignore */ }
+  }
+  return view;
+}
+
+function applyRdpFrame(sessionId, payload) {
+  const view = ensureRdpView(sessionId);
+  if (!view || view.disposed || !view.offCtx || !view.ctx) return;
+  const width = Number(payload.width) || 0;
+  const height = Number(payload.height) || 0;
+  const patchWidth = Number(payload.patchWidth) || 0;
+  const patchHeight = Number(payload.patchHeight) || 0;
+  const x = Number(payload.x) || 0;
+  const y = Number(payload.y) || 0;
+  if (!(width > 0) || !(height > 0) || !(patchWidth > 0) || !(patchHeight > 0)) return;
+  const sequence = Number(payload.sequence) || 0;
+  if (view.width !== width || view.height !== height) {
+    view.width = width;
+    view.height = height;
+    view.canvas.width = width;
+    view.canvas.height = height;
+    view.offscreen.width = width;
+    view.offscreen.height = height;
+    view.sequence = 0;
+    layoutRdpCanvas(view);
+  }
+  if (sequence && view.sequence && sequence <= view.sequence) return;
+  const firstPatchIncomplete = !view.sequence
+    && (x !== 0 || y !== 0 || patchWidth !== width || patchHeight !== height);
+  const pixels = rdpPayloadPixels(payload);
+  const expected = patchWidth * patchHeight * 4;
+  if (pixels.byteLength < expected) return;
+  const image = view.offCtx.createImageData(patchWidth, patchHeight);
+  image.data.set(pixels.subarray(0, expected));
+  view.offCtx.putImageData(image, x, y);
+  view.sequence = sequence;
+  view.canvas.classList.remove('hidden');
+  setRdpSurfaceStatus(sessionId, '', false);
+  scheduleRdpCanvasDraw(view);
+  if (Number(payload.gap) > 0 || firstPatchIncomplete) requestRdpRedraw(sessionId);
+}
+
+function cleanupRdpView(entry) {
+  const view = entry?.rdp;
+  if (!view) return;
+  if (view.disposed) return;
+  view.disposed = true;
+  if (view.redrawTimer) clearTimeout(view.redrawTimer);
+  view.redrawTimer = 0;
+  const cancel = window.cancelAnimationFrame || clearTimeout;
+  if (view.drawRaf) cancel(view.drawRaf);
+  if (view.moveRaf) cancel(view.moveRaf);
+  view.drawRaf = 0;
+  view.moveRaf = 0;
+  try { view.resizeObserver?.disconnect?.(); } catch (_) { /* ignore */ }
+  view.resizeObserver = null;
+  rdpInputChains.delete(view.sessionId || '');
+  view.downKeys?.clear?.();
+}
+
+/** Terminal-only chrome (line numbers, markers, find, AT dock) cannot act on a
+    remote desktop surface, so it steps aside while an RDP pane is active. */
+function syncRdpTerminalChrome() {
+  const activeEntry = terminalMap.get(state.activeTerminalKey);
+  const activeInfo = (state.sessionsCache || []).find((session) => session.sessionId === state.activeTerminalKey);
+  const activeRdp = Boolean(activeEntry?.rdp)
+    || String(activeInfo?.type || '').toLowerCase() === 'rdp';
+  const livePanel = els.xtermHost?.closest?.('.terminal-live-panel');
+  const liveBody = els.xtermHost?.closest?.('.terminal-live-body');
+  livePanel?.classList.toggle('is-rdp', activeRdp);
+  liveBody?.classList.toggle('is-rdp', activeRdp);
+  els.xtermHost?.classList.toggle('is-rdp-active', activeRdp);
+  els.workspace?.classList.toggle('is-rdp-active', activeRdp);
+  if (!activeRdp) return;
+  if (els.findBar && !els.findBar.classList.contains('hidden')) closeFindBar();
+  if (state.lineJump.barOpen) closeLineJumpBar();
+  hideDecodePopup(true);
+  if (state.atPanelVisible) setAtPanelVisible(false);
+}
+
 function activateSessionTerminal(sessionId) {
   const currentKey = state.activeTerminalKey;
   const switchedSession = currentKey !== sessionId;
@@ -6133,7 +6606,7 @@ function activateSessionTerminal(sessionId) {
   state.logMonitor.pendingLine = '';
   state.logMonitor.pendingPosition = null;
 
-  fitAndSnapTerminal(xterm, xtermFit);
+  if (!entry.rdp) fitAndSnapTerminal(xterm, xtermFit);
   syncTerminalScreen(sessionId, { force: true });
 
   // Restore this session's text state
@@ -6151,7 +6624,9 @@ function activateSessionTerminal(sessionId) {
   scheduleAnalysisRefresh();
   scheduleLiveLineNumberRefresh();
   syncTerminalLogShieldButton();
-  if (xterm && typeof xterm.focus === 'function') xterm.focus();
+  syncRdpTerminalChrome();
+  const focusTarget = entry.rdp?.canvas || xterm;
+  if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
 }
 
 // ── Split terminal ─────────────────────────────────────────────────────
@@ -6543,6 +7018,7 @@ function setTerminalTimestamps(enabled, { persist = true } = {}) {
     els.terminalTimestampToggle.setAttribute('aria-label', title);
     els.terminalTimestampToggle.title = title;
   }
+  els.headerToggleTimestampsBtn?.setAttribute('aria-checked', String(state.terminalTimestamps));
   if (persist) void saveProfile();
 }
 
@@ -6776,15 +7252,21 @@ function releaseShieldedTerminalLogs(sessionId, term, { disabled = false } = {})
 
 function syncTerminalLogShieldButton() {
   const button = els.terminalLogShieldToggle;
-  if (!button) { return; }
   const entry = terminalMap.get(state.activeTerminalKey);
   const hidden = Number(entry?.shieldState?.hiddenLines || 0);
   const translate = window.probexI18n?.t?.bind(window.probexI18n) ?? ((value) => value);
-  button.classList.toggle('is-active', state.terminalLogShield);
-  button.setAttribute('aria-pressed', String(state.terminalLogShield));
+  if (button) {
+    button.classList.toggle('is-active', state.terminalLogShield);
+    button.setAttribute('aria-pressed', String(state.terminalLogShield));
+  }
   if (els.terminalLogShieldCount) {
     els.terminalLogShieldCount.textContent = hidden > 999 ? '999+' : (hidden > 0 ? String(hidden) : '');
     els.terminalLogShieldCount.classList.toggle('hidden', hidden <= 0);
+  }
+  els.headerToggleLogShieldBtn?.setAttribute('aria-checked', String(state.terminalLogShield));
+  if (els.headerCompactLogShieldCount) {
+    els.headerCompactLogShieldCount.textContent = hidden > 999 ? '999+' : (hidden > 0 ? String(hidden) : '');
+    els.headerCompactLogShieldCount.classList.toggle('hidden', hidden <= 0);
   }
   const title = state.terminalLogShield
     ? (hidden > 0
@@ -6792,8 +7274,10 @@ function syncTerminalLogShieldButton() {
       : 'Hold background kernel and driver logs while a full-screen terminal app is open')
     : 'Log Shield off';
   const translatedTitle = translate(title);
-  button.title = translatedTitle;
-  button.setAttribute('aria-label', translatedTitle);
+  if (button) {
+    button.title = translatedTitle;
+    button.setAttribute('aria-label', translatedTitle);
+  }
 }
 
 function setTerminalLogShield(enabled) {
@@ -7066,6 +7550,7 @@ async function _refreshSessionsInternal() {
     const payload = await requestJson('/api/sessions');
     const sessions = mergeClientOnlySessions(payload.sessions || []);
     state.sessionsCache = sessions;
+    state.sessionsLoaded = true;
     updateSessionCapacityNotice(sessions);
     ensureActiveSessionSelection(sessions);
     renderSessions(sessions);
@@ -7649,13 +8134,17 @@ async function disconnectSession(sessionId) {
     const session = getActiveSessionInfo(sessionId);
     const protocol = session && isRemoteSessionType(session.type) ? session.type : 'serial';
     const clientOnly = session?.clientOnly === true || terminalMap.get(sessionId)?.clientOnly === true;
+    let disconnectResult = null;
     if (clientOnly) {
       // A failed serial open lives only in the renderer so its terminal can
       // carry the error and retry. The backend never created this session, so
       // asking it to disconnect would fail and leave the capsule stuck.
       state.sessionsCache = (state.sessionsCache || []).filter((item) => item.sessionId !== sessionId);
     } else {
-      await requestJson(`/api/${protocol}/${encodeURIComponent(sessionId)}/disconnect`, { method: 'POST', body: {} });
+      disconnectResult = await requestJson(`/api/${protocol}/${encodeURIComponent(sessionId)}/disconnect`, { method: 'POST', body: {} });
+    }
+    if (protocol === 'rdp' && disconnectResult?.closed === false) {
+      appendTerminalForSession('[rdp] The close request was sent, but the RDP client did not confirm shutdown within 2 seconds.', sessionId);
     }
     appendTerminalForSession(`[app] disconnected ${sessionId}`, sessionId);
     const successor = destroySessionTerminal(sessionId);
@@ -8214,8 +8703,100 @@ const AI_TOOL_LABELS = {
 const AI_CHAT_MAX_MESSAGES = 30;
 let aiStatusPromise = null;
 
+function aiPortProtocol(session) {
+  const protocol = String(session?.type || '').toLowerCase();
+  return ['serial', 'ssh', 'telnet', 'adb'].includes(protocol) ? protocol : '';
+}
+
+function aiSendableSession(session) {
+  return Boolean(aiPortProtocol(session))
+    && String(session?.state || '').toLowerCase() === 'connected';
+}
+
+function aiBoardSessions() {
+  return (Array.isArray(state.sessionsCache) ? state.sessionsCache : []).filter((session) => {
+    if (!session?.sessionId || !aiPortProtocol(session)) return false;
+    const status = String(session.state || '').toLowerCase();
+    return !status || ['connected', 'connecting'].includes(status);
+  });
+}
+
+function aiSessionLabel(session) {
+  if (!session) return '';
+  if (String(session.type || '').toLowerCase() === 'serial') {
+    const port = String(session.port || session.sessionId || '');
+    const baud = Number(session.baudrate) > 0 ? ` @ ${session.baudrate}` : '';
+    return `${port}${baud}`;
+  }
+  if (isRemoteSessionType(session.type)) {
+    const protocol = String(session.type || '').toLowerCase();
+    const host = String(session.host || session.adbSerial || session.port || session.sessionId || '');
+    if (protocol === 'adb') return `adb://${host}`;
+    const port = Number(session.sshPort || 0);
+    return `${protocol}://${host}${port > 0 ? `:${port}` : ''}`;
+  }
+  return String(liveSessionTargetName(session) || session.port || session.sessionId || '');
+}
+
+function aiTargetLabel(session, sessions = aiBoardSessions()) {
+  return `${aiSessionLabel(session)}${sessionInstanceTag(session, sessions)}`;
+}
+
+function aiMessageTargetLabel(message) {
+  if (message?.targetLabel) return String(message.targetLabel);
+  const session = getActiveSessionInfo(message?.sessionId || '');
+  return session ? aiTargetLabel(session) : '';
+}
+
+function resolveAiTargetSession() {
+  if (state.aiChat.targetSessionId) {
+    const chosen = aiBoardSessions().find((session) => session.sessionId === state.aiChat.targetSessionId);
+    if (chosen) return chosen;
+    if (!state.sessionsLoaded) return { sessionId: state.aiChat.targetSessionId };
+    state.aiChat.targetSessionId = '';
+  }
+  const activeId = state.sessionId || '';
+  if (!activeId) return null;
+  // The session list can lag behind an activation by a tick. Keeping the id
+  // here preserves "follow active terminal" without inventing a port label.
+  return getActiveSessionInfo(activeId) || { sessionId: activeId };
+}
+
+function renderAiTargetOptions() {
+  const select = els.aiChatTarget;
+  if (!select) return;
+  const sessions = aiBoardSessions();
+  if (state.sessionsLoaded && state.aiChat.targetSessionId
+      && !sessions.some((session) => session.sessionId === state.aiChat.targetSessionId)) {
+    state.aiChat.targetSessionId = '';
+  }
+  const activeId = state.sessionId || '';
+  const active = activeId ? getActiveSessionInfo(activeId) : null;
+  const activeLabel = active && !isLocalSessionType(active.type) ? aiSessionLabel(active) : '';
+  select.textContent = '';
+  const followLabel = activeLabel ? `Follow active terminal · ${activeLabel}` : 'Follow active terminal';
+  let selectedLabel = followLabel;
+  select.appendChild(new Option(followLabel, ''));
+  for (const session of sessions) {
+    let label = aiTargetLabel(session, sessions);
+    const status = String(session.state || '').toLowerCase();
+    if (status && status !== 'connected') label += ` · ${status}`;
+    if (session.sessionId === activeId) label += ' · current';
+    if (session.sessionId === state.aiChat.targetSessionId) selectedLabel = label;
+    select.appendChild(new Option(label, session.sessionId));
+  }
+  select.value = state.aiChat.targetSessionId;
+  select.title = selectedLabel;
+  select.disabled = false;
+}
+
 function aiToolLabel(name) {
   return AI_TOOL_LABELS[name] || name || 'AI';
+}
+
+function aiRiskLabel(value) {
+  const risk = String(value || '').toLowerCase();
+  return risk ? (window.probexI18n?.t?.(risk) ?? risk) : '';
 }
 
 function setAiChatStatus(text, tone = '') {
@@ -8244,6 +8825,7 @@ function renderAiBackendOptions() {
   if (!select) return;
   const tools = state.aiChat.tools || [];
   select.textContent = '';
+  select.title = '';
   if (!tools.length) {
     select.appendChild(new Option('No local model ready', ''));
     select.disabled = true;
@@ -8263,6 +8845,10 @@ function renderAiBackendOptions() {
     : tools[0].name;
   state.aiChat.tool = selected;
   select.value = selected;
+  const selectedTool = tools.find((tool) => tool.name === selected);
+  select.title = selectedTool?.model
+    ? `${selectedTool.provider === 'openai' ? 'Local server' : 'Ollama'} · ${selectedTool.model}`
+    : '';
   select.disabled = false;
   syncAiChatControls();
 }
@@ -8323,7 +8909,7 @@ function aiChatIntroMarkup() {
   return `
     <div class="ai-chat-intro">
       <strong>Ask about this session</strong>
-      <p>Ask AI runs on a local runtime for fast offline analysis. Download a GGUF model or use Ollama once, then the active session context, recent log and local knowledge can be processed without a network. External tool-capable agents are managed separately under Agents.</p>
+      <p>Ask AI runs on a local runtime for offline analysis. Choose a connected port or follow the active terminal, then combine its port details and recent log with local knowledge. Suggested commands are sent only after you confirm them; external tool-capable agents remain under Agents.</p>
       <div class="ai-chat-suggestions" aria-label="Suggested questions">
         <button type="button" class="ai-chat-suggestion" data-ai-chat-prompt="Summarize the recent terminal output and identify the first abnormal event.">Summarize the boot</button>
         <button type="button" class="ai-chat-suggestion" data-ai-chat-prompt="Analyze the recent terminal output, rank the likely root causes, and give concrete next checks.">Find the likely fault</button>
@@ -8343,7 +8929,9 @@ function aiChatMessageNode(message) {
 
   const meta = document.createElement('div');
   meta.className = 'ai-chat-message-meta';
-  meta.textContent = message.role === 'user' ? 'You' : aiToolLabel(message.tool);
+  meta.textContent = message.role === 'user'
+    ? 'You'
+    : [aiToolLabel(message.tool), aiMessageTargetLabel(message)].filter(Boolean).join(' · ');
   article.appendChild(meta);
 
   if (message.thinking) {
@@ -8373,6 +8961,9 @@ function aiChatMessageNode(message) {
   if (Array.isArray(message.commands) && message.commands.length) {
     const commands = document.createElement('div');
     commands.className = 'ai-chat-commands';
+    const targetLabel = aiMessageTargetLabel(message);
+    const targetSession = message.sessionId ? getActiveSessionInfo(message.sessionId) : null;
+    const canSend = aiSendableSession(targetSession);
     for (const command of message.commands.slice(0, 8)) {
       if (!command?.cmd) continue;
       const row = document.createElement('div');
@@ -8382,6 +8973,42 @@ function aiChatMessageNode(message) {
       const note = document.createElement('small');
       note.textContent = [command.risk, command.desc].filter(Boolean).join(' · ');
       row.append(code, note);
+      if (message.sessionId) {
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'action-btn action-small action-neutral ai-chat-command-send';
+        const totalLines = aiCommandLines(command.cmd).length;
+        const sentLines = Math.max(0, Math.min(
+          totalLines,
+          Math.trunc(Number(command.sentLines) || 0),
+        ));
+        const delivered = Boolean(command.sentAt) || (totalLines > 0 && sentLines >= totalLines);
+        if (delivered) {
+          action.textContent = targetLabel ? `Sent to ${targetLabel}` : 'Sent';
+          action.disabled = true;
+        } else {
+          const remaining = totalLines - sentLines;
+          action.textContent = sentLines > 0
+            ? (targetLabel
+              ? `Send remaining ${remaining}/${totalLines} to ${targetLabel}`
+              : `Send remaining ${remaining}/${totalLines}`)
+            : (targetLabel ? `Send to ${targetLabel}` : 'Send to port');
+          action.disabled = !canSend;
+          action.title = canSend
+            ? (sentLines > 0
+              ? `Resume sending the remaining lines to ${targetLabel || 'the selected port'}`
+              : `Send this command to ${targetLabel || 'the selected port'} after confirmation`)
+            : 'The selected port is no longer connected';
+          action.addEventListener('click', () => void sendAiSuggestedCommand(message, command, action));
+        }
+        row.appendChild(action);
+      }
+      if (command.sendError) {
+        const error = document.createElement('small');
+        error.className = 'ai-chat-command-error';
+        error.textContent = `Send failed: ${command.sendError}`;
+        row.appendChild(error);
+      }
       commands.appendChild(row);
     }
     article.appendChild(commands);
@@ -8496,7 +9123,8 @@ function aiChatForStorage() {
   return {
     id: state.aiChat.chatId,
     title: '',
-    sessionId: state.sessionId || '',
+    sessionId: state.aiChat.targetSessionId || state.sessionId || '',
+    targetSessionId: state.aiChat.targetSessionId || '',
     createdAt: state.aiChat.chatCreatedAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     messages: state.aiChat.messages
@@ -8506,9 +9134,19 @@ function aiChatForStorage() {
         : {
             role: 'assistant',
             tool: message.tool || 'local',
+            sessionId: String(message.sessionId || ''),
+            targetLabel: String(message.targetLabel || ''),
             text: String(message.text || ''),
             thinking: String(message.thinking || ''),
-            commands: Array.isArray(message.commands) ? message.commands : [],
+            commands: Array.isArray(message.commands)
+              ? message.commands.map((command) => ({
+                  cmd: String(command?.cmd || ''),
+                  desc: String(command?.desc || ''),
+                  risk: String(command?.risk || ''),
+                  sentAt: String(command?.sentAt || ''),
+                  sentLines: Math.max(0, Math.trunc(Number(command?.sentLines) || 0)),
+                })).filter((command) => command.cmd)
+              : [],
             sources: Array.isArray(message.sources) ? message.sources : [],
             notes: String(message.notes || ''),
             error: Boolean(message.error),
@@ -8604,7 +9242,9 @@ async function openAiChat(id) {
       thinkingTouched: false,
     }));
     state.aiChat.activeChatId = state.aiChat.chatId;
+    state.aiChat.targetSessionId = String(chat.targetSessionId || '');
     state.aiChat.historyOpen = false;
+    renderAiTargetOptions();
     renderAiChat();
     renderAiChatHistory();
     void requestJson('/api/ai/chats/active', {
@@ -8655,12 +9295,16 @@ async function sendAiChatQuestion() {
     state.aiChat.chatId = newAiChatId();
     state.aiChat.chatCreatedAt = new Date().toISOString();
   }
+  const targetSession = resolveAiTargetSession();
+  const targetSessionId = String(targetSession?.sessionId || '');
+  const targetLabel = targetSession ? aiTargetLabel(targetSession) : '';
   const previousHistory = aiChatPreviousHistory();
   const controller = new AbortController();
   state.aiChat.controller = controller;
   state.aiChat.messages.push({ role: 'user', text: question });
   const answer = {
-    role: 'assistant', tool, text: '', thinking: '', thinkingOpen: false, thinkingTouched: false,
+    role: 'assistant', tool, sessionId: targetSessionId, targetLabel,
+    text: '', thinking: '', thinkingOpen: false, thinkingTouched: false,
     commands: [], notes: '', pending: true, error: false, raw: '',
   };
   state.aiChat.messages.push(answer);
@@ -8675,7 +9319,7 @@ async function sendAiChatQuestion() {
     await requestSseStream('/api/ai/ask', {
       question,
       tool,
-      sessionId: state.sessionId || undefined,
+      sessionId: targetSessionId || undefined,
       includeHwinfo: true,
       includeLog: state.aiChat.includeLog,
       includeKnowledge: state.aiChat.includeKnowledge,
@@ -8759,6 +9403,145 @@ async function sendAiChatQuestion() {
   }
 }
 
+async function sendAiSessionTextNow(sessionId, text) {
+  const session = getActiveSessionInfo(sessionId);
+  if (!session) throw new Error('The selected port session no longer exists.');
+  const protocol = aiPortProtocol(session);
+  if (!protocol) {
+    throw new Error('Ask AI can only send commands to a connected port session.');
+  }
+  if (isRemoteSessionType(protocol)) {
+    await requestJson(`/api/${protocol}/${encodeURIComponent(sessionId)}/send-text`, {
+      method: 'POST',
+      body: { text: `${text}\n` },
+    });
+    appendTerminalForSession(`[tx] ${text}`, sessionId);
+    return;
+  }
+  const atPort = isLikelyAtPort(session.port);
+  if (atPort) {
+    if (writeLocalAtCommandEcho(sessionId, text)) rememberAtCommandEcho(sessionId, text);
+  }
+  try {
+    await requestJson(`/api/serial/${encodeURIComponent(sessionId)}/send-text`, {
+      method: 'POST',
+      body: {
+        text,
+        lineEnding: String(session.lineEnding || state.serialConfig.lineEnding || 'crlf'),
+      },
+    });
+    appendTerminalForSession(`[tx] ${text}`, sessionId);
+  } catch (error) {
+    if (atPort) discardPendingAtCommandEcho(sessionId, text);
+    throw error;
+  }
+}
+
+function enqueueAiSessionText(sessionId, text) {
+  const previous = rawSendChains.get(sessionId);
+  const current = previous
+    ? previous.then(() => sendAiSessionTextNow(sessionId, text))
+    : sendAiSessionTextNow(sessionId, text);
+  rawSendChains.set(sessionId, current);
+  return current.finally(() => {
+    if (rawSendChains.get(sessionId) === current) rawSendChains.delete(sessionId);
+  });
+}
+
+async function sendSessionText(sessionId, text) {
+  const session = getActiveSessionInfo(sessionId);
+  if (!session) throw new Error('The selected port session no longer exists.');
+  if (String(session.state || '').toLowerCase() !== 'connected') {
+    throw new Error(`${aiSessionLabel(session)} is not connected.`);
+  }
+  if (!aiPortProtocol(session)) {
+    throw new Error('Ask AI can only send commands to a connected port session.');
+  }
+  if (state.serialFileTransfer.active && state.serialFileTransfer.sessionId === sessionId) {
+    throw new Error(`${aiSessionLabel(session)} is busy with a file transfer.`);
+  }
+  if (queuedTerminalInputs.has(sessionId)) await flushQueuedTerminalInput(sessionId);
+  return enqueueAiSessionText(sessionId, text);
+}
+
+async function sendAiSuggestedCommand(message, command, button) {
+  if (!command || command.sending || command.sentAt) return;
+  const sessionId = String(message?.sessionId || '');
+  const lines = aiCommandLines(command.cmd);
+  if (!sessionId || !lines.length || !lines.some((line) => line.trim())) return;
+  const totalLines = lines.length;
+  const start = Math.max(0, Math.min(
+    totalLines,
+    Math.trunc(Number(command.sentLines) || 0),
+  ));
+  const remaining = lines.slice(start);
+  if (!remaining.length) {
+    command.sentAt = new Date().toISOString();
+    void saveCurrentAiChat();
+    renderAiChat({ scroll: false });
+    return;
+  }
+  const session = getActiveSessionInfo(sessionId);
+  const label = aiMessageTargetLabel(message) || (session ? aiSessionLabel(session) : sessionId);
+  if (!session) {
+    command.sendError = 'The selected port session is no longer available.';
+    renderAiChat({ scroll: false });
+    return;
+  }
+  if (String(session.state || '').toLowerCase() !== 'connected') {
+    command.sendError = `${aiSessionLabel(session)} is not connected.`;
+    renderAiChat({ scroll: false });
+    return;
+  }
+  const risk = String(command?.risk || 'caution').toLowerCase();
+  const riskLabel = aiRiskLabel(risk);
+  let prompt;
+  if (start > 0) {
+    prompt = `Send the remaining ${remaining.length} of ${totalLines} lines to ${label}?\n\n${remaining.join('\n')}\n\nRisk: ${riskLabel}`;
+  } else if (totalLines === 1) {
+    prompt = `Send this command to ${label}?\n\n${lines[0]}\n\nRisk: ${riskLabel}`;
+  } else {
+    prompt = `Send these ${totalLines} lines to ${label}?\n\n${lines.join('\n')}\n\nRisk: ${riskLabel}`;
+  }
+  if (!confirm(prompt)) return;
+  if (risk === 'dangerous'
+      && !confirm(`This command is marked dangerous and may change or erase device state. Send it to ${label} anyway?`)) {
+    return;
+  }
+  command.sending = true;
+  command.sendError = '';
+  command.sentLines = start;
+  if (button) {
+    button.disabled = true;
+    button.textContent = start > 0
+      ? `Sending remaining to ${label}…`
+      : `Sending to ${label}…`;
+  }
+  try {
+    for (let index = start; index < lines.length; index += 1) {
+      await sendSessionText(sessionId, lines[index]);
+      command.sentLines = index + 1;
+    }
+    command.sentAt = new Date().toISOString();
+    setAiChatStatus(`Sent to ${label}`, 'ok');
+    void saveCurrentAiChat();
+  } catch (error) {
+    command.sendError = error?.message || String(error);
+    setAiChatStatus(`Send failed: ${command.sendError}`, 'error');
+    appendTerminalForSession(`[ai] send failed: ${command.sendError}`, sessionId);
+    void saveCurrentAiChat();
+  } finally {
+    command.sending = false;
+    renderAiChat({ scroll: false });
+  }
+}
+
+function aiCommandLines(text) {
+  const lines = String(text || '').split(/\r\n|\r|\n/);
+  while (lines.length && lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
 function bindAiChat() {
   els.aiChatForm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -8770,6 +9553,10 @@ function bindAiChat() {
       event.preventDefault();
       void sendAiChatQuestion();
     }
+  });
+  els.aiChatTarget?.addEventListener('change', () => {
+    state.aiChat.targetSessionId = els.aiChatTarget.value || '';
+    renderAiTargetOptions();
   });
   els.aiChatTool?.addEventListener('change', () => {
     state.aiChat.tool = els.aiChatTool.value;
@@ -8811,6 +9598,7 @@ function bindAiChat() {
     syncAiChatControls();
     els.aiChatInput.focus();
   });
+  renderAiTargetOptions();
   renderAiChat();
   renderAiChatHistory();
 }
@@ -10574,9 +11362,144 @@ function handleExternalAgentEvent(payload) {
 async function openAppPath(kind) {
   try {
     const result = await requestJson('/api/system/open-path', { method: 'POST', body: { kind } });
-    if (els.dataDirPath) { els.dataDirPath.textContent = result.path; }
+    if (kind === 'data' && els.dataDirPath) { els.dataDirPath.textContent = result.path; }
   } catch (error) {
     appendTerminal(`[app] open ${kind} directory failed: ${error.message}`);
+  }
+}
+
+// ── Runtime storage ───────────────────────────────────────────────────
+
+const STORAGE_CATEGORY_LABELS = {
+  config: 'Config',
+  webview: 'WebView data',
+  workMemory: 'Work Memory',
+  models: 'Models',
+  knowledge: 'Knowledge',
+  tools: 'Tools',
+  commands: 'Commands',
+  backups: 'Backups',
+  captures: 'Captures',
+  exports: 'Exports',
+  logs: 'Logs',
+  sessions: 'Sessions',
+  reports: 'Reports',
+  temporary: 'Temporary',
+  legacyWebview: 'Legacy WebView',
+};
+
+function setStorageText(element, text) {
+  if (!element) return;
+  if (window.probexI18n?.setText) {
+    window.probexI18n.setText(element, text);
+    return;
+  }
+  element.textContent = window.probexI18n?.t?.(text) ?? text;
+}
+
+function appendStoragePart(host, text, translated = false) {
+  const part = document.createElement('span');
+  if (translated) setStorageText(part, text);
+  else part.textContent = text;
+  host.appendChild(part);
+  return part;
+}
+
+function renderStorageStatus(status) {
+  if (!status || typeof status !== 'object') return;
+  const total = Number(status.totalBytes) || 0;
+  const retentionDays = Number(status.retentionDays) || 0;
+  const maxBytes = Number(status.runtimeMaxBytes) || 0;
+  if (els.storageSummary) {
+    const policy = retentionDays > 0 && maxBytes > 0
+      ? ` · automatic cleanup: ${retentionDays} days / ${formatRecordingBytes(maxBytes)}`
+      : '';
+    const mode = status.portable ? ' · portable mode' : '';
+    setStorageText(
+      els.storageSummary,
+      `Storage used: ${formatRecordingBytes(total)}${mode}${policy}`,
+    );
+  }
+  const categories = (Array.isArray(status.categories) ? status.categories : [])
+    .filter((item) => Number(item?.bytes) > 0)
+    .sort((a, b) => Number(b.bytes) - Number(a.bytes));
+  if (els.storageBreakdown) {
+    els.storageBreakdown.textContent = '';
+    if (!categories.length) {
+      setStorageText(els.storageBreakdown, 'No local app data yet.');
+    } else {
+      categories.forEach((item, index) => {
+        if (index > 0) appendStoragePart(els.storageBreakdown, ' · ');
+        appendStoragePart(
+          els.storageBreakdown,
+          STORAGE_CATEGORY_LABELS[item.key] || item.key,
+          true,
+        );
+        appendStoragePart(
+          els.storageBreakdown,
+          ` ${formatRecordingBytes(Number(item.bytes) || 0)}`,
+        );
+      });
+    }
+  }
+}
+
+async function loadStorageStatus({ quiet = false } = {}) {
+  if (els.storageSummary && !quiet) setStorageText(els.storageSummary, 'Checking storage usage…');
+  try {
+    const status = await requestJson('/api/storage/status');
+    state.storage = status;
+    renderStorageStatus(status);
+    if (els.storageStatus) {
+      els.storageStatus.textContent = '';
+      els.storageStatus.classList?.remove('ok', 'err');
+    }
+    return status;
+  } catch (error) {
+    if (els.storageSummary) setStorageText(els.storageSummary, 'Storage usage unavailable.');
+    if (els.storageStatus) {
+      setStorageText(els.storageStatus, `Cannot read storage: ${error.message}`);
+      els.storageStatus.classList?.remove('ok');
+      els.storageStatus.classList?.add('err');
+    }
+    return null;
+  }
+}
+
+async function runStorageCleanup() {
+  if (state.storageBusy) return;
+  if (!window.confirm('Clean up old logs, captures, recordings, backups and temporary files now? Active recordings, exports, models and knowledge are kept.')) return;
+  state.storageBusy = true;
+  if (els.storageCleanupBtn) els.storageCleanupBtn.disabled = true;
+  if (els.storageStatus) {
+    setStorageText(els.storageStatus, 'Cleaning up…');
+    els.storageStatus.classList?.remove('ok', 'err');
+  }
+  try {
+    const result = await requestJson('/api/storage/cleanup', { method: 'POST', body: {} });
+    const storage = result.storage ? { ...result.storage, portable: result.portable === true } : null;
+    state.storage = storage;
+    renderStorageStatus(storage);
+    const removed = Number(result.removedEntries) || 0;
+    const bytes = Number(result.reclaimedBytes) || 0;
+    if (els.storageStatus) {
+      setStorageText(els.storageStatus, removed > 0
+        ? `Cleaned up ${removed} item${removed === 1 ? '' : 's'} and reclaimed ${formatRecordingBytes(bytes)}.`
+        : 'No old runtime files needed cleanup.');
+      els.storageStatus.classList?.remove('err');
+      els.storageStatus.classList?.add('ok');
+    }
+    return result;
+  } catch (error) {
+    if (els.storageStatus) {
+      setStorageText(els.storageStatus, `Cleanup failed: ${error.message}`);
+      els.storageStatus.classList?.remove('ok');
+      els.storageStatus.classList?.add('err');
+    }
+    return null;
+  } finally {
+    state.storageBusy = false;
+    if (els.storageCleanupBtn) els.storageCleanupBtn.disabled = false;
   }
 }
 
@@ -13528,6 +14451,7 @@ function setAppLanguage(value, { persist = true } = {}) {
     renderUsbNodeDetail(state.usbTreeDetails.get(state.usbTreeSelected));
   }
   if (nsModal.ports?.length && nsModal.portList) renderModalPorts();
+  if (state.storage) renderStorageStatus(state.storage);
   // Setup text comes from the core, so an open hand-over must be fetched again
   // in the newly selected language rather than keeping the previous language's
   // agent instructions on screen.
@@ -14257,7 +15181,8 @@ function initNewSessionModal() {
   nsModal.rdpPort = document.getElementById('ns-rdp-port');
   nsModal.rdpUser = document.getElementById('ns-rdp-user');
   nsModal.rdpPassword = document.getElementById('ns-rdp-password');
-  nsModal.rdpFullscreen = document.getElementById('ns-rdp-fullscreen');
+  nsModal.rdpExternal = document.getElementById('ns-rdp-external');
+  nsModal.rdpModeNote = document.getElementById('ns-rdp-mode-note');
   nsModal.rdpCommandDisplay = document.getElementById('ns-rdp-command-display');
   nsModal.rdpCommandText = document.getElementById('ns-rdp-command-text');
 
@@ -14348,11 +15273,13 @@ function initNewSessionModal() {
   nsModal.agentCommand?.addEventListener('input', updateModalConnect);
   nsModal.agentArgs?.addEventListener('input', updateModalConnect);
 
-  // RDP preview button
-  nsModal.rdpHost?.addEventListener('input', () => void previewRdpCommand());
-  nsModal.rdpPort?.addEventListener('input', () => void previewRdpCommand());
-  nsModal.rdpUser?.addEventListener('input', () => void previewRdpCommand());
-  nsModal.rdpFullscreen?.addEventListener('change', () => void previewRdpCommand());
+  // RDP connection mode: embedded by default, external client on request.
+  nsModal.rdpUser?.addEventListener('input', updateModalConnect);
+  nsModal.rdpPassword?.addEventListener('input', updateModalConnect);
+  nsModal.rdpExternal?.addEventListener('change', syncRdpMode);
+  nsModal.rdpHost?.addEventListener('input', () => { if (nsModal.rdpExternal?.checked) void previewRdpCommand(); });
+  nsModal.rdpPort?.addEventListener('input', () => { if (nsModal.rdpExternal?.checked) void previewRdpCommand(); });
+  nsModal.rdpUser?.addEventListener('input', () => { if (nsModal.rdpExternal?.checked) void previewRdpCommand(); });
 }
 
 function switchNsSessionType(type) {
@@ -14367,8 +15294,7 @@ function switchNsSessionType(type) {
   document.getElementById('ns-rdp-fields')?.classList.toggle('hidden', type !== 'rdp');
   document.getElementById('ns-local-fields')?.classList.toggle('hidden', type !== 'local');
   document.getElementById('ns-agent-fields')?.classList.toggle('hidden', type !== 'agent');
-  // RDP hands off to an external client, and Local/Agent targets are not
-  // saved as recent serial sessions.
+  // RDP and Local/Agent targets are not saved as recent serial sessions.
   const hideName = type === 'rdp' || type === 'local' || type === 'agent';
   document.getElementById('ns-name-row')?.classList.toggle('hidden', hideName);
 
@@ -14383,7 +15309,7 @@ function switchNsSessionType(type) {
   // Update connect button text
   if (nsModal.connectBtn) {
     nsModal.connectBtn.textContent = type === 'rdp'
-      ? 'Launch RDP'
+      ? (nsModal.rdpExternal?.checked ? 'Launch RDP' : 'Connect RDP')
       : type === 'local'
         ? 'Open Shell'
         : type === 'agent'
@@ -14391,8 +15317,9 @@ function switchNsSessionType(type) {
           : 'Connect';
   }
 
-  // Reset RDP command display
-  if (type === 'rdp' && nsModal.rdpCommandDisplay) {
+  if (type === 'rdp') {
+    syncRdpMode();
+  } else if (nsModal.rdpCommandDisplay) {
     nsModal.rdpCommandDisplay.classList.add('hidden');
   }
 
@@ -14597,6 +15524,7 @@ async function openNewSessionModal(initialType = 'serial', options = {}) {
   nsModal.adbDevicesLoaded = false;
   nsModal.nameTouched = false;
   if (nsModal.sessionName) nsModal.sessionName.value = '';
+  if (initialType === 'rdp' && nsModal.rdpExternal) nsModal.rdpExternal.checked = false;
   nsModal.el.classList.remove('hidden');
   updateNewSessionMode();
 
@@ -14627,14 +15555,15 @@ async function openNewSessionModal(initialType = 'serial', options = {}) {
 
   updateModalConnect();
   renderModalRecents();
-  if (!isLocalSessionType(nsModal.sessionType)) {
+  const rdpModal = nsModal.sessionType === 'rdp';
+  if (!isLocalSessionType(nsModal.sessionType) && !rdpModal) {
     await loadModalPorts();
   }
   if (nsModal.editingRecentKey === String(options.editKey || '')) {
     selectModalRecent(nsModal.editingRecentKey);
   }
 
-  if (isLocalSessionType(nsModal.sessionType)) return;
+  if (isLocalSessionType(nsModal.sessionType) || rdpModal) return;
   // poll for newly plugged ports while the modal is open. Uses the fast
   // pyserial-only pass (forced, so cache TTL cannot hide a fresh plug) — it is
   // cheap enough to run every 2.5s and does not block on module enrichment.
@@ -15056,7 +15985,12 @@ function renderModalRecents() {
     } else if (type === 'telnet') {
       label = escapeHtml(entry.host || '') + ':' + (entry.telnetPort || 23);
     } else if (type === 'rdp') {
-      label = escapeHtml(entry.host || '');
+      var rdpPort = entry.rdpPort || entry.sshPort || 3389;
+      var rdpUser = entry.username ? entry.username + '@' : '';
+      label = escapeHtml(rdpUser + (entry.host || '') + ':' + rdpPort);
+      isSelected = Boolean(nsModal.rdpHost && entry.host && nsModal.rdpHost.value.trim() === entry.host
+        && String(nsModal.rdpPort ? nsModal.rdpPort.value : 3389) === String(rdpPort)
+        && (nsModal.rdpUser ? nsModal.rdpUser.value.trim() : '') === (entry.username || ''));
     } else {
       label = escapeHtml(entry.port || entry.host || '');
     }
@@ -15141,8 +16075,11 @@ function selectModalRecent(dedupKey) {
   } else if (type === 'rdp') {
     switchNsSessionType('rdp');
     if (nsModal.rdpHost) nsModal.rdpHost.value = entry.host || '';
-    if (nsModal.rdpPort) nsModal.rdpPort.value = String(entry.port || 3389);
+    if (nsModal.rdpPort) nsModal.rdpPort.value = String(entry.rdpPort || entry.sshPort || 3389);
     if (nsModal.rdpUser) nsModal.rdpUser.value = entry.username || '';
+    if (nsModal.rdpPassword) nsModal.rdpPassword.value = '';
+    if (nsModal.rdpExternal) nsModal.rdpExternal.checked = false;
+    syncRdpMode();
   }
 
   fillModalSessionName(entry);
@@ -15177,6 +16114,15 @@ function modalSessionTarget() {
   if (type === 'telnet') {
     const host = (nsModal.telnetHost?.value || '').trim();
     return host ? { type, host, telnetPort: Number(nsModal.telnetPort?.value || 23) } : null;
+  }
+  if (type === 'rdp') {
+    const host = (nsModal.rdpHost?.value || '').trim();
+    return host ? {
+      type,
+      host,
+      rdpPort: Number(nsModal.rdpPort?.value || 3389),
+      username: (nsModal.rdpUser?.value || '').trim(),
+    } : null;
   }
   return null;
 }
@@ -15249,6 +16195,16 @@ function editedRecentSessionPayload() {
       encoding: nsModal.telnetEncoding?.value || 'utf-8',
     };
   }
+  if (type === 'rdp') {
+    const host = (nsModal.rdpHost?.value || '').trim();
+    if (!host) return null;
+    return {
+      type,
+      host,
+      rdpPort: Number(nsModal.rdpPort?.value || 3389),
+      username: (nsModal.rdpUser?.value || '').trim(),
+    };
+  }
   return null;
 }
 
@@ -15314,7 +16270,11 @@ function updateModalConnect() {
     const cmd = (nsModal.telnetCommand?.value || '').trim();
     nsModal.connectBtn.disabled = !host || !cmd;
   } else if (type === 'rdp') {
-    nsModal.connectBtn.disabled = !(nsModal.rdpHost?.value || '').trim();
+    const host = (nsModal.rdpHost?.value || '').trim();
+    const username = (nsModal.rdpUser?.value || '').trim();
+    const password = nsModal.rdpPassword?.value || '';
+    const external = nsModal.rdpExternal?.checked === true;
+    nsModal.connectBtn.disabled = !host || (!external && (!username || !password));
   } else if (type === 'local') {
     nsModal.connectBtn.disabled = false;
     updateLocalModalSummary();
@@ -15542,30 +16502,78 @@ async function connectTelnetFromModal() {
   }
 }
 
+function syncRdpMode() {
+  const external = nsModal.rdpExternal?.checked === true;
+  nsModal.rdpModeNote?.classList.toggle('hidden', external);
+  if (!external) nsModal.rdpCommandDisplay?.classList.add('hidden');
+  if (nsModal.connectBtn && nsModal.sessionType === 'rdp') {
+    nsModal.connectBtn.textContent = external ? 'Launch RDP' : 'Connect RDP';
+  }
+  updateModalConnect();
+  if (external) void previewRdpCommand();
+}
+
+function rdpRequestedSize() {
+  const rect = els.xtermHost?.getBoundingClientRect?.();
+  const width = Number(rect?.width) || 1280;
+  const height = Number(rect?.height) || 800;
+  const even = (value, min, max) => Math.max(min, Math.min(max, Math.floor(value / 2) * 2));
+  return {
+    width: even(width - 15, 640, 3840),
+    height: even(height - 14, 480, 2160),
+  };
+}
+
 async function launchRdpFromModal() {
   const host = (nsModal.rdpHost?.value || '').trim();
   if (!host) return;
+  const port = Number(nsModal.rdpPort?.value || 3389);
+  const username = (nsModal.rdpUser?.value || '').trim();
+  const password = nsModal.rdpPassword?.value || '';
+  const external = nsModal.rdpExternal?.checked === true;
 
-  // Show the native command first, then launch
+  if (external) {
+    const body = { host, port, username, password, fullscreen: false };
+    try {
+      const result = await requestJson('/api/rdp/launch', { method: 'POST', body });
+      closeNewSessionModal();
+      if (nsModal.rdpPassword) nsModal.rdpPassword.value = '';
+      const label = `${host}:${port}`;
+      const pid = result?.pid ? ` (pid=${result.pid})` : '';
+      appendTerminal(`[app] RDP client launched for ${label}${pid}`);
+      showEditorToast(`RDP client launched for ${label}`, 'success');
+    } catch (err) {
+      appendTerminal(`[app] RDP launch failed: ${err.message}`);
+      showEditorToast(`RDP launch failed: ${err.message}`, 'error');
+    }
+    return;
+  }
+
+  const size = rdpRequestedSize();
   const body = {
     host,
-    port: Number(nsModal.rdpPort?.value || 3389),
-    username: (nsModal.rdpUser?.value || '').trim(),
-    password: nsModal.rdpPassword?.value || '',
-    fullscreen: nsModal.rdpFullscreen?.checked || false,
+    port,
+    username,
+    password,
+    width: size.width,
+    height: size.height,
   };
-
   try {
-    const result = await requestJson('/api/rdp/preview', { method: 'POST', body });
-    appendTerminal(`[app] RDP client command (run it in your terminal to connect): ${result.clientCommand}`);
+    const result = await requestJson('/api/rdp/connect', { method: 'POST', body });
+    closeNewSessionModal();
+    if (nsModal.rdpPassword) nsModal.rdpPassword.value = '';
+    adoptOpenedSession(result);
+    appendTerminal(`[app] RDP connecting to ${host}:${port}. Session: ${result.sessionId}`);
+    await refreshSessions();
   } catch (err) {
-    appendTerminal(`[app] RDP preview failed: ${err.message}`);
+    appendTerminal(`[app] RDP connect failed: ${err.message}`);
+    showEditorToast(`RDP connect failed: ${err.message}`, 'error');
   }
 }
 
 async function previewRdpCommand() {
   const host = (nsModal.rdpHost?.value || '').trim();
-  if (!host || !nsModal.rdpCommandText || !nsModal.rdpCommandDisplay) return;
+  if (!host || !nsModal.rdpCommandText || !nsModal.rdpCommandDisplay || !nsModal.rdpExternal?.checked) return;
 
   try {
     const result = await requestJson('/api/rdp/preview', {
@@ -15574,7 +16582,7 @@ async function previewRdpCommand() {
         host,
         port: Number(nsModal.rdpPort?.value || 3389),
         username: (nsModal.rdpUser?.value || '').trim(),
-        fullscreen: nsModal.rdpFullscreen?.checked || false,
+        fullscreen: false,
       },
     });
     nsModal.rdpCommandText.textContent = result.clientCommand || '';
@@ -16857,6 +17865,13 @@ async function handleSocketMessage(payload) {
     await refreshExplorerForSshSession(session);
     return;
   }
+  if (payload.type === 'rdp.frame' && payload.sessionId) {
+    const rdpSessionId = String(payload.sessionId);
+    const known = terminalMap.has(rdpSessionId)
+      || (state.sessionsCache || []).some((session) => session.sessionId === rdpSessionId);
+    if (known) applyRdpFrame(rdpSessionId, payload);
+    return;
+  }
   if (payload.type === 'serial.data' && (payload.data || payload.bytes)) {
     if (serialFileFrameSuppressed(payload.sessionId)) {
       return;
@@ -16900,6 +17915,8 @@ async function handleSocketMessage(payload) {
     // Immediately patch the matching session in cache so badge updates instantly.
     var sid = payload.sessionId;
     var cached = (state.sessionsCache || []).find(function(s) { return s.sessionId === sid; });
+    var wasState = cached ? String(cached.state || '').toLowerCase() : '';
+    const rdpView = terminalMap.get(sid)?.rdp;
     if (cached) {
       cached.state = payload.state;
       if (payload.code !== undefined) { cached.exitCode = payload.code; }
@@ -16929,9 +17946,34 @@ async function handleSocketMessage(payload) {
         }
       }
     }
+    const currentSession = (state.sessionsCache || []).find(function(s) { return s.sessionId === sid; });
+    const isRdpSession = String(currentSession?.type || cached?.type || '').toLowerCase() === 'rdp' || Boolean(rdpView);
+    if (isRdpSession) {
+      if (payload.state === 'connected') {
+        setRdpSurfaceStatus(sid, '', false);
+        if (wasState !== 'connected') {
+          const label = currentSession?.host
+            ? `${currentSession.host}:${currentSession.sshPort || 3389}`
+            : (currentSession?.port || sid);
+          showEditorToast(`RDP connected to ${label}`, 'success');
+        }
+      } else if (payload.state === 'failed' || payload.state === 'closed' || payload.state === 'disconnected') {
+        const manualClose = Date.now() <= Number(state.suppressReconnectUntil || 0);
+        if (!manualClose) {
+          const message = payload.message || `RDP ${payload.state}`;
+          appendTerminalForSession(`[rdp] ${message}`, sid);
+          setRdpSurfaceStatus(sid, message, true);
+          if (payload.state === 'failed') {
+            showEditorToast(`RDP connection failed: ${message}`, 'error');
+          }
+        }
+      }
+    }
     void syncExplorerWithActiveSession();
+    const failedRdp = isRdpSession;
     if ((payload.state === 'failed' || payload.state === 'disconnected' || payload.state === 'closed')
       && payload.sessionId === state.sessionId
+      && !failedRdp
       && Date.now() > state.suppressReconnectUntil) {
       discardQueuedTerminalInput(payload.sessionId);
       state.sessionId = '';
@@ -16981,6 +18023,7 @@ async function handleSocketMessage(payload) {
     // A bridge that fails to open a port reports here, asynchronously, long
     // after the connect call returned 200.
     appendTerminalForSession(`[stderr] ${payload.message.trim()}`, payload.sessionId);
+    setRdpSurfaceStatus(payload.sessionId, payload.message.trim(), true);
   }
   if (payload.type === 'session.input_error' && payload.message) {
     appendTerminal(`[app] terminal input failed: ${payload.message}`);
@@ -17277,7 +18320,6 @@ function setActiveTab(tab) {
     item.style.removeProperty('display');
   });
   if (els.workspace) els.workspace.dataset.activeTab = nextTab;
-  setToolsetBackVisible(isToolsDrawerOpen());
   // Show mode group only on terminal tab
   if (els.modeGroup) {
     els.modeGroup.style.display = nextTab === 'terminal' ? '' : 'none';
@@ -17319,6 +18361,13 @@ function setActiveTab(tab) {
 }
 
 function renderSessions(sessions) {
+  renderAiTargetOptions();
+  // A restored chat can render before the session list arrives, and a port can
+  // later move from connecting to connected. Repaint command actions from the
+  // fresh session state so Send becomes available without reopening the chat.
+  if (state.aiChat.messages.length && els.aiChatMessages) {
+    renderAiChat({ scroll: false });
+  }
   if (!els.sessionList) {
     return;
   }
@@ -17433,6 +18482,7 @@ function selectSessionForView(sessionId) {
   state.sessionId = sessionId;
   activateSessionTerminal(sessionId);
   refreshActiveSessionItemClass();
+  renderAiTargetOptions();
   // Pills and Session Controls cards are two views of one selection. Repaint
   // the cards from state so a concurrent refresh cannot leave a stale highlight.
   renderSessionControls(state.sessionsCache);
@@ -17494,6 +18544,10 @@ function retrySession(sessionId) {
     openRetryTelnetModal(session);
     return;
   }
+  if (type === 'rdp') {
+    void openRetryRdpModal(session);
+    return;
+  }
   if (type === 'local') {
     void openNewSessionModal('local', { shell: session.shell, cwd: session.cwd || '' });
     return;
@@ -17550,6 +18604,17 @@ async function openRetryTelnetModal(session) {
   if (nsModal.telnetPassword) nsModal.telnetPassword.value = '';
   updateModalConnect();
   nsModal.telnetPassword?.focus();
+}
+
+async function openRetryRdpModal(session) {
+  await openNewSessionModal('rdp');
+  if (nsModal.rdpHost) nsModal.rdpHost.value = session.host || '';
+  if (nsModal.rdpPort) nsModal.rdpPort.value = String(session.rdpPort || session.sshPort || session.remotePort || 3389);
+  if (nsModal.rdpUser) nsModal.rdpUser.value = session.username || '';
+  if (nsModal.rdpPassword) nsModal.rdpPassword.value = '';
+  if (nsModal.rdpExternal) nsModal.rdpExternal.checked = false;
+  syncRdpMode();
+  nsModal.rdpPassword?.focus();
 }
 
 async function refreshDrawerSessions() {
@@ -17786,6 +18851,10 @@ async function duplicateSession(sessionId) {
   if (!session) return;
   const type = String(session.type || '').toLowerCase();
   if (!isRemoteSessionType(type)) return;
+  if (type === 'rdp') {
+    void openRetryRdpModal(session);
+    return;
+  }
   const portFromLabel = Number(String(session.port || '').split(':').pop()) || 0;
   const body = type === 'adb'
     ? {
@@ -18044,6 +19113,14 @@ function recentEntryTargetLabels(entry) {
       icon: 'link',
     };
   }
+  if (typeLabel === 'rdp') {
+    const port = entry.rdpPort || entry.sshPort || 3389;
+    return {
+      name: 'rdp://' + ((entry.username ? entry.username + '@' : '') + (entry.host || '') + ':' + port),
+      meta: '',
+      icon: 'link',
+    };
+  }
   return { name: entry.port || entry.host || '', meta: '', icon: 'link' };
 }
 
@@ -18161,6 +19238,9 @@ function recentEntryDedupKey(entry) {
   if (entry.type === 'telnet') {
     return 'telnet:' + (entry.host || '').trim() + ':' + (entry.telnetPort || 23);
   }
+  if (entry.type === 'rdp') {
+    return 'rdp:' + (entry.host || '').trim() + ':' + (entry.rdpPort || entry.sshPort || 3389) + ':' + (entry.username || '').trim();
+  }
   return '';
 }
 
@@ -18204,6 +19284,11 @@ function sessionAliasKey(item) {
     const host = String(item.host || '').trim();
     if (!host) return '';
     return `telnet:${host}:${Number(item.telnetPort) || Number(item.sshPort) || portFromLabel || 23}`;
+  }
+  if (type === 'rdp') {
+    const host = String(item.host || '').trim();
+    if (!host) return '';
+    return `rdp:${host}:${Number(item.rdpPort) || Number(item.sshPort) || portFromLabel || 3389}:${String(item.username || '').trim()}`;
   }
   const port = String(item.port || '').trim();
   return port ? `serial:${port}` : '';
@@ -18357,6 +19442,10 @@ async function reconnectFromRecent(key) {
     } catch (err) {
       appendTerminal('[app] Telnet reconnect failed: ' + err.message);
     }
+  } else if (entry.type === 'rdp') {
+    // Passwords are never persisted, so a recent RDP target reopens the
+    // credential form with host, port and username already filled in.
+    await openRetryRdpModal(entry);
   }
 }
 
@@ -18422,6 +19511,7 @@ function destroySessionTerminal(sessionId) {
   }
   const entry = terminalMap.get(sessionId);
   if (!entry) return;
+  cleanupRdpView(entry);
   try { entry.observer?.disconnect(); } catch { /* ignore */ }
   try { entry.xterm?.dispose?.(); } catch { /* ignore */ }
   try { entry.slot?.remove?.(); } catch { /* ignore */ }
@@ -18779,7 +19869,7 @@ function renderSessionControls(sessions) {
       captureHtml = `
         <button class="device-card-action action-record-stop" data-device-sid="${sid}" data-recording-id="${escapeHtml(recording.recordingId)}">Stop Capture</button>
         <button class="device-card-action action-record-open" data-device-sid="${sid}">Open Log</button>`;
-    } else if (isConnected && !isLocal) {
+    } else if (isConnected && !isLocal && String(session.type || '').toLowerCase() !== 'rdp') {
       captureHtml = `
         <button class="device-card-action action-record-start" data-device-sid="${sid}" title="Record every byte received from now until you stop, regardless of the terminal buffer">${iconMarkup('scan')}Start Capture</button>
         ${result ? `<button class="device-card-action action-record-open" data-device-sid="${sid}">Open Log</button>` : ''}`;
@@ -22834,6 +23924,10 @@ function enqueueRawSend(text, sessionId, protocolOverride = '') {
 async function sendRawDataNow(text, sessionId, protocolOverride = '') {
   const activeSession = getActiveSessionInfo(sessionId);
   const protocol = protocolOverride || activeSession?.type || 'serial';
+  if (protocol === 'rdp') {
+    appendTerminalForSession('[app] Use the RDP canvas for keyboard and mouse input.', sessionId);
+    return;
+  }
   if (protocol === 'adb' && sendRawInputOverEventSocket(text, sessionId)) return;
   try {
     if (isLocalSessionType(protocol)) {
@@ -25271,6 +26365,7 @@ function filterSettingsSections(query) {
 function openSettingsModal() {
   refreshSettingsElementRefs();
   syncWorkspaceRecoveryPolicyControls();
+  void loadStorageStatus({ quiet: true });
   // Sync reconnect fields from state
   if (els.settingAutoReconnect) els.settingAutoReconnect.checked = state.serialConfig.autoReconnect;
   if (els.settingReconnectDelay) els.settingReconnectDelay.value = state.serialConfig.reconnectDelayMs;
@@ -29473,24 +30568,28 @@ function handleDecodeCopyClick(event) {
   }).catch(() => { /* clipboard unavailable */ });
 }
 
+function toggleNumeralDecode() {
+  state.decodeEnabled = !state.decodeEnabled;
+  els.decodeToggleBtn?.setAttribute('aria-pressed', String(state.decodeEnabled));
+  els.headerToggleDecodeBtn?.setAttribute('aria-checked', String(state.decodeEnabled));
+  if (!els.decodeToggleBtn) { return; }
+  if (state.decodeEnabled) {
+    els.decodeToggleBtn.classList.add('active');
+    if (xterm && typeof xterm.focus === 'function') {
+      try { xterm.focus(); } catch (e) { /* ignore */ }
+    }
+  } else {
+    els.decodeToggleBtn.classList.remove('active');
+    hideDecodePopup(true);
+  }
+}
+
 // ── Event wiring ─────────────────────────────────────────────
 function bindDecodePopup() {
   if (!els.decodeToggleBtn) { return; }
 
   // Toggle button
-  els.decodeToggleBtn.addEventListener('click', () => {
-    state.decodeEnabled = !state.decodeEnabled;
-    els.decodeToggleBtn.setAttribute('aria-pressed', String(state.decodeEnabled));
-    if (state.decodeEnabled) {
-      els.decodeToggleBtn.classList.add('active');
-      if (xterm && typeof xterm.focus === 'function') {
-        try { xterm.focus(); } catch (e) { /* ignore */ }
-      }
-    } else {
-      els.decodeToggleBtn.classList.remove('active');
-      hideDecodePopup(true);
-    }
-  });
+  els.decodeToggleBtn.addEventListener('click', toggleNumeralDecode);
 
   // Hover on terminal
   if (els.xtermHost) {

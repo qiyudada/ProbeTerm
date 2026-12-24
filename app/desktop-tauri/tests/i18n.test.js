@@ -6,18 +6,46 @@ const vm = require('node:vm');
 
 const appRoot = path.resolve(__dirname, '..', 'src');
 
-function loadI18n({ initialLanguage } = {}) {
+function loadI18n({ initialLanguage, withDom = false } = {}) {
   const asked = [];
   const window = {
     probexDesktop: { initialLanguage },
     confirm: (message) => { asked.push(message); return true; },
   };
   window.window = window;
-  const context = vm.createContext({ window, document: {}, console });
+  let document = {};
+  let element = null;
+  let Node = undefined;
+  let NodeFilter = undefined;
+  if (withDom) {
+    const textNode = { nodeType: 3, nodeValue: '', parentElement: null };
+    element = {
+      nodeType: 1,
+      get firstChild() { return textNode; },
+      get textContent() { return textNode.nodeValue; },
+      set textContent(value) { textNode.nodeValue = String(value ?? ''); },
+      getAttribute() { return null; },
+      setAttribute() {},
+      matches() { return false; },
+      closest() { return null; },
+    };
+    textNode.parentElement = element;
+    document = {
+      documentElement: { lang: '', dataset: {} },
+      body: element,
+      createTreeWalker() {
+        let done = false;
+        return { nextNode() { if (done) return null; done = true; return textNode; } };
+      },
+    };
+    Node = { ELEMENT_NODE: 1, TEXT_NODE: 3, DOCUMENT_NODE: 9 };
+    NodeFilter = { SHOW_ELEMENT: 1, SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 };
+  }
+  const context = vm.createContext({ window, document, Node, NodeFilter, console });
   for (const file of ['i18n-zh.js', 'i18n.js']) {
     vm.runInContext(fs.readFileSync(path.join(appRoot, file), 'utf8'), context, { filename: file });
   }
-  return { i18n: window.probexI18n, window, asked };
+  return { i18n: window.probexI18n, window, asked, element };
 }
 
 test('unknown languages fall back to English, which passes text through', () => {
@@ -50,4 +78,17 @@ test('messages with runtime values are translated through patterns, dialogs incl
   assert.equal(i18n.t('Downloading ProbeTerm v0.6.0… 40% (4.0 MB of 10.0 MB)'), '正在下载 ProbeTerm v0.6.0… 40%（4.0 MB / 10.0 MB）');
   window.confirm('Discard unsaved changes to /etc/hosts?');
   assert.deepEqual(asked, ['放弃对 /etc/hosts 的未保存更改？']);
+});
+
+test('dynamically written text keeps its English source when switching back', () => {
+  const { i18n, element } = loadI18n({ initialLanguage: 'zh', withDom: true });
+  i18n.setText(element, 'Settings');
+  assert.equal(element.textContent, '设置');
+  i18n.apply('en');
+  assert.equal(element.textContent, 'Settings');
+  i18n.setText(element, 'Storage used: 1.50 GB · automatic cleanup: 30 days / 1.00 GB');
+  i18n.apply('zh');
+  assert.equal(element.textContent, '已用存储：1.50 GB · 自动清理：30 天 / 1.00 GB');
+  i18n.apply('en');
+  assert.equal(element.textContent, 'Storage used: 1.50 GB · automatic cleanup: 30 days / 1.00 GB');
 });

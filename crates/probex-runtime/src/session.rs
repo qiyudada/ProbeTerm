@@ -19,6 +19,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use bytes::Bytes;
+use probex_device::protocols::rdp::RdpClientHandle;
 use probex_domain::{redact_args, Actor, ErrorCode, ProbeXError};
 use serde_json::{json, Map, Value};
 use tokio::sync::mpsc;
@@ -50,6 +51,8 @@ pub enum Transport {
     Remote(Arc<dyn RemoteTransport>),
     /// A local process running in a real PTY (local shell or in-app Agent).
     Local(Arc<crate::local_pty::LocalPty>),
+    /// An in-process RDP protocol client (embedded remote desktop).
+    Rdp(Arc<RdpClientHandle>),
 }
 
 /// Per-session live failure detector: `(session_id, new_text)` → the
@@ -377,6 +380,11 @@ impl Session {
         }
     }
 
+    /// Total bytes received without cloning the in-memory tail.
+    pub fn log_total(&self) -> u64 {
+        self.log.lock().unwrap().total
+    }
+
     /// Total bytes received and the in-memory tail.
     pub fn log_snapshot(&self) -> (u64, Vec<u8>) {
         let log = self.log.lock().unwrap();
@@ -439,6 +447,9 @@ impl Session {
                 .map_err(|e| ProbeXError::app(format!("Serial writer panicked: {e}")))?,
             Transport::Remote(remote) => remote.write(bytes).await,
             Transport::Local(local) => local.write(bytes).await,
+            Transport::Rdp(_) => Err(ProbeXError::bad_request(
+                "RDP sessions accept keyboard and mouse input, not raw bytes",
+            )),
         };
         if let (Some(audit), Some(preview)) = (&self.audit, audit_preview) {
             audit.record(
@@ -511,6 +522,14 @@ impl Session {
             Some(Transport::Serial(link)) => link.close(),
             Some(Transport::Remote(remote)) => remote.close(),
             Some(Transport::Local(local)) => local.close(),
+            Some(Transport::Rdp(rdp)) => {
+                let confirmed = rdp.close_and_wait(std::time::Duration::from_secs(2));
+                if confirmed {
+                    tracing::debug!(session_id = %self.id, "RDP client closed cleanly");
+                } else {
+                    tracing::warn!(session_id = %self.id, "RDP client did not confirm shutdown in time");
+                }
+            }
             None => {}
         }
         self.taps.lock().unwrap().clear();
@@ -576,6 +595,12 @@ impl Session {
             obj.insert("sshPort".into(), json!(info.remote_port));
             obj.insert("username".into(), json!(info.username));
             obj.insert("command".into(), json!(info.command));
+        }
+        if info.kind == "rdp" {
+            obj.insert("host".into(), json!(info.host));
+            obj.insert("rdpPort".into(), json!(info.remote_port));
+            obj.insert("sshPort".into(), json!(info.remote_port));
+            obj.insert("username".into(), json!(info.username));
         }
         if matches!(info.kind.as_str(), "local" | "agent") {
             obj.insert("shell".into(), json!(info.shell));
@@ -665,11 +690,13 @@ mod tests {
             match rx.recv().await.unwrap() {
                 crate::bus::BusEvent::Data { sequence, .. } => seqs.push(sequence),
                 crate::bus::BusEvent::Json(v) => states.push(v["state"].clone()),
+                crate::bus::BusEvent::RdpFrame { .. } => {}
             }
         }
         assert_eq!(seqs, vec![1, 2]);
         assert_eq!(states, vec![json!("connected")]);
         let (total, tail) = session.log_snapshot();
+        assert_eq!(session.log_total(), total);
         assert_eq!(total, 11);
         assert_eq!(tail, b"hello world");
     }

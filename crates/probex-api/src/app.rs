@@ -138,6 +138,32 @@ fn source_for(kind: &str, meta: &Value) -> CaptureSource {
 pub fn boot(options: BootOptions) -> Result<ApiState, ProbeXError> {
     let paths = options.paths.unwrap_or_else(AppPaths::resolve);
     paths.ensure_user_data_dir()?;
+    if let Err(err) = probex_storage::migrate_legacy_webview_data(&paths) {
+        tracing::warn!("legacy WebView data migration skipped: {}", err.message);
+    }
+    let (webview_entries, webview_bytes) = probex_storage::prune_webview_cache(
+        &paths,
+        probex_storage::maintenance::DEFAULT_WEBVIEW_CACHE_MAX_BYTES,
+    );
+    if webview_entries > 0 {
+        tracing::info!(
+            "webview cache housekeeping removed {} cache folders and reclaimed {} bytes",
+            webview_entries,
+            webview_bytes
+        );
+    }
+    let housekeeping = probex_storage::run_housekeeping(
+        &paths,
+        &probex_storage::MaintenancePolicy::default(),
+        &[],
+    );
+    if housekeeping.removed_entries > 0 {
+        tracing::info!(
+            "storage housekeeping removed {} entries and reclaimed {} bytes",
+            housekeeping.removed_entries,
+            housekeeping.reclaimed_bytes
+        );
+    }
     if options.migrate_legacy {
         if let Err(err) = probex_storage::migrate_legacy_user_data(&paths) {
             tracing::warn!("legacy data migration skipped: {}", err.message);
@@ -223,11 +249,7 @@ pub fn boot(options: BootOptions) -> Result<ApiState, ProbeXError> {
                 .map_err(|e| e.message)
         })
     });
-    Ok(ApiState::new(
-        service,
-        paths.workspace_dir.clone(),
-        open_path,
-    ))
+    Ok(ApiState::new(service, paths, open_path))
 }
 
 #[cfg(test)]
