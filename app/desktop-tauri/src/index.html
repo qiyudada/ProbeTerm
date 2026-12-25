@@ -944,61 +944,63 @@
                 </div>
 
                 <div id="iperf-output-column" class="iperf-column iperf-output-column">
-                  <!-- iperf3's own console and live measurements, mirrored as
-                       they arrive. The live curve belongs beside the stream so
-                       the page can be watched before the final report exists. -->
-                  <div id="iperf-live-output-card" class="iperf-card">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Live output</span>
-                      <span id="iperf-console-meta" class="info-copy info-copy-sm">iperf3 stdout / stderr</span>
-                      <span class="iperf-head-actions">
-                        <label class="toggle-label iperf-toggle"><input id="iperf-console-follow" type="checkbox" checked> Follow</label>
-                        <button id="iperf-console-copy" class="icon-btn" type="button" title="Copy output"><svg class="icon"><use href="#i-copy"/></svg></button>
-                        <button id="iperf-console-clear" class="action-btn action-small action-neutral" type="button">Clear</button>
-                      </span>
-                    </div>
-                    <div class="file-xfer-card-body">
-                      <pre id="iperf-console" class="iperf-console" tabindex="0">Output of the next run appears here.</pre>
-                      <div id="iperf-live-summary" class="summary-card iperf-summary iperf-live-summary hidden"></div>
-                      <div id="iperf-chart-block" class="iperf-chart-block hidden">
-                        <div class="iperf-chart-head">
-                          <span id="iperf-chart-title" class="iperf-chart-title">Throughput per interval</span>
-                          <span id="iperf-chart-legend" class="iperf-chart-legend"></span>
-                          <span class="iperf-chart-hint" title="Mouse wheel zooms at the pointer. Drag left or right to pan. Double-click resets.">Wheel: zoom · drag: pan · double-click: reset</span>
-                          <button id="iperf-chart-reset" class="action-btn action-small action-neutral" type="button" disabled>Reset zoom</button>
-                          <button id="iperf-chart-table-toggle" class="action-btn action-small action-neutral" type="button" aria-pressed="false">Table</button>
+                  <div id="iperf-main-stack" class="iperf-main-stack">
+                    <!-- iperf3's own live measurements and console, mirrored as
+                         they arrive. The curve comes first so the stream sits
+                         underneath it while the test is running. -->
+                    <div id="iperf-live-output-card" class="iperf-card">
+                      <div class="file-xfer-card-head">
+                        <span class="section-label">Live output</span>
+                        <span id="iperf-console-meta" class="info-copy info-copy-sm">iperf3 stdout / stderr</span>
+                        <span class="iperf-head-actions">
+                          <label class="toggle-label iperf-toggle"><input id="iperf-console-follow" type="checkbox" checked> Follow</label>
+                          <button id="iperf-console-copy" class="icon-btn" type="button" title="Copy output"><svg class="icon"><use href="#i-copy"/></svg></button>
+                          <button id="iperf-console-clear" class="action-btn action-small action-neutral" type="button">Clear</button>
+                        </span>
+                      </div>
+                      <div class="file-xfer-card-body">
+                        <div id="iperf-live-summary" class="summary-card iperf-summary iperf-live-summary hidden"></div>
+                        <div id="iperf-chart-block" class="iperf-chart-block hidden">
+                          <div class="iperf-chart-head">
+                            <span id="iperf-chart-title" class="iperf-chart-title">Throughput per interval</span>
+                            <span id="iperf-chart-legend" class="iperf-chart-legend"></span>
+                            <span class="iperf-chart-hint" title="Mouse wheel zooms at the pointer. Drag left or right to pan. Double-click resets.">Wheel: zoom · drag: pan · double-click: reset</span>
+                            <button id="iperf-chart-reset" class="action-btn action-small action-neutral" type="button" disabled>Reset zoom</button>
+                            <button id="iperf-chart-table-toggle" class="action-btn action-small action-neutral" type="button" aria-pressed="false">Table</button>
+                          </div>
+                          <div id="iperf-chart" class="iperf-chart" aria-label="Throughput per interval"></div>
+                          <div id="iperf-chart-tooltip" class="iperf-chart-tooltip hidden" role="status"></div>
+                          <div id="iperf-chart-table-wrap" class="iperf-chart-table-wrap hidden">
+                            <table id="iperf-interval-table" class="iperf-interval-table"></table>
+                          </div>
                         </div>
-                        <div id="iperf-chart" class="iperf-chart" aria-label="Throughput per interval"></div>
-                        <div id="iperf-chart-tooltip" class="iperf-chart-tooltip hidden" role="status"></div>
-                        <div id="iperf-chart-table-wrap" class="iperf-chart-table-wrap hidden">
-                          <table id="iperf-interval-table" class="iperf-interval-table"></table>
-                        </div>
+                        <pre id="iperf-console" class="iperf-console" tabindex="0">Output of the next run appears here.</pre>
                       </div>
                     </div>
-                  </div>
 
-                  <!-- Result: final KPI tiles, both flows and the findings. One
-                       card, read top to bottom, because the final numbers and
-                       what they mean belong together. -->
-                  <div id="iperf-result-card" class="iperf-card iperf-result-card">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Result</span>
-                      <span id="iperf-result-meta" class="info-copy info-copy-sm">No test yet</span>
-                    </div>
-                    <div class="file-xfer-card-body">
-                      <div class="summary-card iperf-summary" id="iperf-summary">Run a test, or import iperf3 JSON below, to see the measurement.</div>
-                      <div id="iperf-flows" class="iperf-flows hidden"></div>
-                      <div id="iperf-findings" class="iperf-finding-list"></div>
-                      <div class="iperf-actions-row iperf-report-actions">
-                        <button id="iperf-copy-report" class="action-btn action-small action-neutral" type="button" disabled>Copy report</button>
-                        <button id="iperf-download-report" class="action-btn action-small action-neutral" type="button" disabled>Download .md</button>
-                        <button id="iperf-save-report" class="action-btn action-small action-neutral" type="button" disabled>Save to exports</button>
-                        <button id="iperf-open-exports" class="action-btn action-small action-neutral" type="button">Open exports folder</button>
+                    <!-- Result: final KPI tiles, both flows and the findings. One
+                         card, read top to bottom, because the final numbers and
+                         what they mean belong together. -->
+                    <div id="iperf-result-card" class="iperf-card iperf-result-card">
+                      <div class="file-xfer-card-head">
+                        <span class="section-label">Result</span>
+                        <span id="iperf-result-meta" class="info-copy info-copy-sm">No test yet</span>
                       </div>
-                      <details class="iperf-details">
-                        <summary>Report preview (Markdown)</summary>
-                        <pre id="iperf-report" class="iperf-report hidden"></pre>
-                      </details>
+                      <div class="file-xfer-card-body">
+                        <div class="summary-card iperf-summary" id="iperf-summary">Run a test, or import iperf3 JSON below, to see the measurement.</div>
+                        <div id="iperf-flows" class="iperf-flows hidden"></div>
+                        <div id="iperf-findings" class="iperf-finding-list"></div>
+                        <div class="iperf-actions-row iperf-report-actions">
+                          <button id="iperf-copy-report" class="action-btn action-small action-neutral" type="button" disabled>Copy report</button>
+                          <button id="iperf-download-report" class="action-btn action-small action-neutral" type="button" disabled>Download .md</button>
+                          <button id="iperf-save-report" class="action-btn action-small action-neutral" type="button" disabled>Save to exports</button>
+                          <button id="iperf-open-exports" class="action-btn action-small action-neutral" type="button">Open exports folder</button>
+                        </div>
+                        <details class="iperf-details">
+                          <summary>Report preview (Markdown)</summary>
+                          <pre id="iperf-report" class="iperf-report hidden"></pre>
+                        </details>
+                      </div>
                     </div>
                   </div>
 
@@ -1012,7 +1014,9 @@
                       <div id="iperf-monitor-kpis" class="iperf-kpi-row"></div>
                       <div id="iperf-monitor-chart" class="iperf-monitor-chart" aria-label="CPU over time"></div>
                       <div id="iperf-monitor-legend" class="iperf-chart-legend"></div>
-                      <table id="iperf-monitor-table" class="iperf-interval-table iperf-monitor-table"></table>
+                      <div id="iperf-monitor-table-wrap" class="iperf-monitor-table-wrap" tabindex="0" aria-label="Process activity">
+                        <table id="iperf-monitor-table" class="iperf-interval-table iperf-monitor-table"></table>
+                      </div>
                       <details class="iperf-details">
                         <summary>Extra command output</summary>
                         <pre id="iperf-monitor-custom" class="iperf-console iperf-console-small">—</pre>
@@ -1799,7 +1803,7 @@
     </div>
 
     <footer class="status-bar" aria-label="Runtime status">
-      <span class="status-item" id="footer-runtime"><span class="status-dot"></span>ProbeTerm</span>
+      <span class="status-item" id="footer-runtime"><span class="status-dot"></span>ProbeTerm<b id="footer-runtime-busy" class="hidden">busy</b></span>
       <span class="status-item status-session state-idle" id="footer-session"><span class="status-dot"></span><span class="status-session-text">No session</span></span>
       <span class="status-spacer"></span>
       <button id="footer-markers" class="status-item status-markers-btn" type="button"

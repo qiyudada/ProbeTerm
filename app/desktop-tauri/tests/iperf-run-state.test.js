@@ -56,15 +56,44 @@ function controllableStream() {
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
-test('Live output sits above the result and its report preview', () => {
+test('Live output and Result share one stack beside a scrollable Monitor', () => {
   const html = fs.readFileSync(path.join(appRoot, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(appRoot, 'styles-iperf.css'), 'utf8');
   const live = html.indexOf('id="iperf-live-output-card"');
   const chart = html.indexOf('id="iperf-chart-block"');
+  const consoleOutput = html.indexOf('id="iperf-console"');
   const result = html.indexOf('class="iperf-card iperf-result-card"');
+  const mainStack = html.indexOf('id="iperf-main-stack"');
+  const monitor = html.indexOf('id="iperf-monitor-card"');
+  const monitorTable = html.indexOf('id="iperf-monitor-table-wrap"');
   const report = html.indexOf('<summary>Report preview (Markdown)</summary>');
-  assert.ok(live >= 0 && chart >= 0 && result >= 0 && report >= 0, 'the iPerf output elements must exist');
-  assert.ok(live < chart && chart < result && result < report,
-    'Live throughput must sit inside Live output and before the final Result card');
+  assert.ok(mainStack >= 0 && live >= 0 && chart >= 0 && consoleOutput >= 0
+    && result >= 0 && monitor >= 0 && monitorTable >= 0 && report >= 0,
+    'the iPerf output elements must exist');
+  assert.ok(mainStack < live && live < chart && chart < consoleOutput,
+    'the live console output must sit below the throughput chart');
+  assert.ok(consoleOutput < result && result < report,
+    'Result must follow Live output and keep its report preview');
+  const mainStackMarkup = html.slice(mainStack, monitor);
+  assert.match(mainStackMarkup, /id="iperf-live-output-card"/);
+  assert.match(mainStackMarkup, /id="iperf-result-card"/);
+  assert.doesNotMatch(mainStackMarkup, /id="iperf-monitor-card"/,
+    'Monitor must stay outside the Live output / Result stack');
+  assert.equal((mainStackMarkup.match(/<div\b/g) || []).length,
+    (mainStackMarkup.match(/<\/div>/g) || []).length,
+    'the main stack must close before Monitor begins');
+  assert.match(html,
+    /<div id="iperf-monitor-table-wrap"[^>]*>\s*<table id="iperf-monitor-table"/);
+  assert.match(css, /grid-template-areas:\s*"main monitor"\s*"import import"/,
+    'wide runs must keep Monitor beside the Live output / Result stack');
+  assert.match(css, /\.iperf-chart-table-wrap,\s*\.iperf-monitor-table-wrap\s*\{[^}]*overflow:\s*auto/s,
+    'the process table needs its own horizontal scroll area');
+  assert.match(css, /\.iperf-setup-column\s*\{[^}]*grid-template-columns:\s*repeat\(2/s,
+    'setup cards must form a compact board instead of one tall stack');
+  assert.match(css, /@container \(min-width:\s*700px\)/,
+    'the output split must follow the workspace width rather than the browser width');
+  assert.match(css, /@media \(max-height:\s*820px\)/,
+    'short desktop windows need compact chart and log heights');
 });
 
 test('a successful iperf3 probe collapses to a compact ready line', () => {
@@ -110,7 +139,7 @@ function bootIperf() {
     'iperf-setup-column', 'iperf-output-column', 'iperf-setup-toggle',
     'iperf-runbar-state', 'iperf-runbar-path', 'iperf-runbar-throughput', 'iperf-runbar-cpu',
     'iperf-runbar-watch', 'iperf-runbar-stop', 'iperf-runbar-progress',
-    'iperf-runbar-progress-bar', 'iperf-monitor-card',
+    'iperf-runbar-progress-bar', 'iperf-monitor-card', 'iperf-monitor-table',
   ];
   const elements = Object.fromEntries(ids.map((id) => [id, () => fakeElement()]));
   elements['iperf-host'] = () => fakeElement('10.0.0.2');
@@ -320,11 +349,13 @@ test('a running test collapses setup and keeps throughput and monitor vitals on 
       index: 1,
       series: { start: 0, end: 1, clientToServer: 200e6, serverToClient: 0, retransmits: 0 },
     });
+    const longProcess = 'vendor.wifi.service_extra_long_process_name_with_suffix_1234567890';
     probe.call('appendIperfMonitorSample', {
       ok: true,
       source: 'adb',
       cpuUsed: 42.5,
       watched: [{ name: 'iperf3', found: true, cpu: 12.3, pids: [123], mem: '1.2%' }],
+      top: [{ name: longProcess, pid: 9876, cpu: 72.5, mem: '12.4%' }],
     });
     await new Promise((resolve) => setTimeout(resolve, 320));
 
@@ -332,6 +363,8 @@ test('a running test collapses setup and keeps throughput and monitor vitals on 
     assert.equal(el('iperf-runbar-cpu').textContent, '42.5 %');
     assert.match(el('iperf-runbar-watch').textContent, /iperf3 12\.3 %/);
     assert.equal(el('iperf-output-column').classList.contains('has-live-monitor'), true);
+    assert.ok(el('iperf-monitor-table').innerHTML.includes(longProcess),
+      'process rows keep their full name now that the table scrolls horizontally');
     assert.match(el('iperf-runbar-path').textContent, /10\.0\.0\.2:5201/);
 
     stream.end();

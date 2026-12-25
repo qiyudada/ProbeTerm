@@ -1698,6 +1698,7 @@ const els = {
   copyTerminalLogBtn: document.getElementById('copy-terminal-log'),
   terminalSplitToggle: document.getElementById('terminal-split-toggle'),
   footerRuntime: document.getElementById('footer-runtime'),
+  footerRuntimeBusy: document.getElementById('footer-runtime-busy'),
   footerSession: document.getElementById('footer-session'),
   footerMarkers: document.getElementById('footer-markers'),
   footerMode: document.getElementById('footer-mode'),
@@ -2139,8 +2140,39 @@ const nsModal = {
 // sessionId → { xterm, xtermFit, observer, vpEl, slot, text, logEntries, nextLogLineNo, streamRemainder }
 const terminalMap = new Map();
 let nsModalPollTimer = null;
-let interactionLightTimer = null;
-const INTERACTION_LIGHT_MS = 180;
+
+// The bottom-left ProbeTerm LED breathes at a sleeping rate while the app is
+// idle. Pointer, wheel and keyboard input add energy to an exponentially
+// decaying pool; the resulting input rate raises the same continuous CSS
+// animation from 6 breaths/min up to 40/min during intense activity. Updating
+// playbackRate keeps the current breath phase instead of restarting the pulse.
+const BREATH_RESTING_BPM = 6;
+const BREATH_MAX_BPM = 40;
+const BREATH_ENERGY_DECAY_S = 2;
+const BREATH_RATE_SMOOTHING_S = 0.35;
+const BREATH_TICK_MS = 100;
+const BREATH_STOP_ENERGY = 0.15;
+const BREATH_MAX_ENERGY = 40;
+const BREATH_POINTER_MOVE_MIN_PX = 6;
+const BREATH_POINTER_MOVE_MIN_MS = 120;
+const BREATH_INPUT_WEIGHTS = Object.freeze({
+  pointerDown: 1,
+  keyDown: 1,
+  wheel: 0.5,
+  pointerMove: 0.2,
+});
+const breathState = {
+  energy: 0,
+  bpm: BREATH_RESTING_BPM,
+  timer: null,
+  lastEnergyAt: 0,
+  lastSmoothAt: 0,
+  animation: null,
+  dot: null,
+  lastPointerX: null,
+  lastPointerY: null,
+  lastPointerMoveAt: -Infinity,
+};
 
 // The version shows once, bottom-right in the status bar. The top bar stays
 // icon + wordmark only so the workspace keeps the vertical space.
@@ -3792,24 +3824,121 @@ function openAssistantDisclosure(bodyId) {
   }
 }
 
-// The two status LEDs report user activity rather than staying lit forever.
-// Pointer, keyboard and wheel input share one short hold so typing or scrolling
-// reads as continuous activity instead of a stream of individual flashes.
-function flashInteractionLights() {
-  const statusBar = document.querySelector('.status-bar');
-  if (!statusBar) return;
-  statusBar.classList.add('is-user-active');
-  if (interactionLightTimer !== null) window.clearTimeout(interactionLightTimer);
-  interactionLightTimer = window.setTimeout(() => {
-    document.querySelector('.status-bar')?.classList.remove('is-user-active');
-    interactionLightTimer = null;
-  }, INTERACTION_LIGHT_MS);
+// Saturating curve: one input unit per second lands near normal breathing,
+// sustained fast typing reaches the low 30s, and heavy input approaches 40/min.
+function breathBpmForActivityRate(eventsPerSecond) {
+  const rate = Math.max(0, Number(eventsPerSecond) || 0);
+  if (rate <= 0) return BREATH_RESTING_BPM;
+  const span = BREATH_MAX_BPM - BREATH_RESTING_BPM;
+  return Math.min(BREATH_MAX_BPM, BREATH_RESTING_BPM + span * (1 - Math.exp(-rate / 3)));
+}
+
+function resolveBreathAnimation() {
+  if (breathState.animation) return breathState.animation;
+  const dot = breathState.dot;
+  if (!dot || typeof dot.getAnimations !== 'function') return null;
+  const animations = dot.getAnimations();
+  if (!animations) return null;
+  for (const animation of animations) {
+    if (animation?.animationName === 'probeterm-breath') {
+      breathState.animation = animation;
+      return animation;
+    }
+  }
+  return null;
+}
+
+function applyBreathRate(bpm) {
+  const bounded = Math.min(BREATH_MAX_BPM, Math.max(BREATH_RESTING_BPM, Number(bpm) || BREATH_RESTING_BPM));
+  breathState.bpm = bounded;
+  const dot = breathState.dot;
+  if (!dot || !dot.style) return;
+  dot.style.setProperty?.('--breath-bpm', bounded.toFixed(1));
+  const animation = resolveBreathAnimation();
+  if (animation) {
+    // A previous fallback may have written an inline duration; clear it so the
+    // base 10-second cycle and playbackRate do not multiply each other.
+    dot.style.animationDuration = '';
+    animation.playbackRate = bounded / BREATH_RESTING_BPM;
+    return;
+  }
+  // Older WebViews without getAnimations() still breathe, though a rate change
+  // there adjusts the CSS duration directly and may move the current phase.
+  dot.style.animationDuration = `${(60 / bounded).toFixed(3)}s`;
+}
+
+function tickBreathing(now = Date.now()) {
+  const energyElapsedSeconds = Math.max(0, now - breathState.lastEnergyAt) / 1000;
+  breathState.lastEnergyAt = now;
+  if (energyElapsedSeconds > 0) {
+    breathState.energy *= Math.exp(-energyElapsedSeconds / BREATH_ENERGY_DECAY_S);
+  }
+  if (breathState.energy <= BREATH_STOP_ENERGY) {
+    breathState.energy = 0;
+    breathState.lastEnergyAt = 0;
+    breathState.lastSmoothAt = 0;
+    applyBreathRate(BREATH_RESTING_BPM);
+    if (breathState.timer !== null) {
+      window.clearInterval(breathState.timer);
+      breathState.timer = null;
+    }
+    return;
+  }
+  const activityRate = breathState.energy / BREATH_ENERGY_DECAY_S;
+  const targetBpm = breathBpmForActivityRate(activityRate);
+  const smoothElapsedSeconds = Math.max(0, now - breathState.lastSmoothAt) / 1000;
+  breathState.lastSmoothAt = now;
+  const blend = smoothElapsedSeconds > 0 ? 1 - Math.exp(-smoothElapsedSeconds / BREATH_RATE_SMOOTHING_S) : 0;
+  applyBreathRate(breathState.bpm + (targetBpm - breathState.bpm) * blend);
+}
+
+function recordUserActivity(weight = 1, now = Date.now()) {
+  const amount = Math.max(0, Number(weight) || 0);
+  if (amount <= 0) return;
+  // Decay first so an input arriving after a throttled background timer still
+  // gets the full reaction instead of being wiped out with stale energy.
+  if (breathState.timer !== null && now > breathState.lastEnergyAt) {
+    const elapsedSeconds = (now - breathState.lastEnergyAt) / 1000;
+    breathState.energy *= Math.exp(-elapsedSeconds / BREATH_ENERGY_DECAY_S);
+    breathState.lastEnergyAt = now;
+  }
+  breathState.energy = Math.min(BREATH_MAX_ENERGY, breathState.energy + amount);
+  if (breathState.timer === null) {
+    breathState.lastEnergyAt = now;
+    breathState.lastSmoothAt = now;
+    breathState.timer = window.setInterval(tickBreathing, BREATH_TICK_MS);
+  }
 }
 
 function bindInteractionLights() {
-  document.addEventListener('pointerdown', flashInteractionLights, { capture: true, passive: true });
-  document.addEventListener('keydown', flashInteractionLights, { capture: true });
-  document.addEventListener('wheel', flashInteractionLights, { capture: true, passive: true });
+  breathState.dot = document.querySelector('#footer-runtime .status-dot');
+  document.addEventListener('pointerdown', () => {
+    recordUserActivity(BREATH_INPUT_WEIGHTS.pointerDown);
+  }, { capture: true, passive: true });
+  document.addEventListener('keydown', (event) => {
+    if (event?.repeat) return;
+    recordUserActivity(BREATH_INPUT_WEIGHTS.keyDown);
+  }, { capture: true });
+  document.addEventListener('wheel', () => {
+    recordUserActivity(BREATH_INPUT_WEIGHTS.wheel);
+  }, { capture: true, passive: true });
+  document.addEventListener('pointermove', (event) => {
+    if (!event || event.pointerType === 'touch') return;
+    const x = Number(event.clientX);
+    const y = Number(event.clientY);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const now = Date.now();
+    if (breathState.lastPointerX !== null) {
+      const dx = x - breathState.lastPointerX;
+      const dy = y - breathState.lastPointerY;
+      if (dx * dx + dy * dy < BREATH_POINTER_MOVE_MIN_PX * BREATH_POINTER_MOVE_MIN_PX) return;
+    }
+    if (now - breathState.lastPointerMoveAt < BREATH_POINTER_MOVE_MIN_MS) return;
+    breathState.lastPointerMoveAt = now;
+    breathState.lastPointerX = x;
+    breathState.lastPointerY = y;
+    recordUserActivity(BREATH_INPUT_WEIGHTS.pointerMove, now);
+  }, { capture: true, passive: true });
 }
 
 function openExternalUrl(url) {
@@ -21868,7 +21997,8 @@ function renderIperfMonitorSample(sample) {
 function iperfMonitorRow(row) {
   const cpu = Number(row.cpu);
   const hot = Number.isFinite(cpu) && cpu >= 50;
-  return `<tr><td title="${escapeHtml(row.name)}">${escapeHtml(String(row.name).slice(0, 48))}</td><td>${escapeHtml(row.pid)}</td>`
+  const name = String(row.name ?? '');
+  return `<tr><td title="${escapeHtml(name)}">${escapeHtml(name)}</td><td>${escapeHtml(row.pid)}</td>`
     + `<td class="${hot ? 'is-hot' : ''}">${escapeHtml(formatIperfCpu(row.cpu))}</td><td>${escapeHtml(row.mem || '')}</td></tr>`;
 }
 
@@ -23421,11 +23551,9 @@ function setBusy(isBusy, label = 'Running') {
 }
 
 function updateFooterStatus() {
-  if (els.footerRuntime) {
-    els.footerRuntime.innerHTML = state.isBusy
-      ? '<span class="status-dot"></span>ProbeTerm <b>busy</b>'
-      : '<span class="status-dot"></span>ProbeTerm';
-  }
+  // Keep the runtime LED in place: replacing it would restart the breathing
+  // animation and drop the renderer's reference to its Animation object.
+  els.footerRuntimeBusy?.classList.toggle('hidden', !state.isBusy);
   renderFooterSession();
   updateFooterMarkers();
   if (els.footerMode) {

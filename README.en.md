@@ -11,7 +11,7 @@
 ![Tauri](https://img.shields.io/badge/Tauri-2-24c8db)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[Download](../../releases) | [Capabilities](#capabilities) | [Quick Start](#quick-start) | [AI and Agents](#ai-and-agents) | [Architecture](#architecture) | [Build from Source](#build-from-source) | [Project Layout](#project-layout)
+[Download](../../releases) | [Capabilities](#capabilities) | [User Guide](USAGE.en.md) | [Quick Start](#quick-start) | [AI and Agents](#ai-and-agents) | [Architecture](#architecture) | [Build from Source](#build-from-source) | [Project Layout](#project-layout)
 
 ProbeTerm is a desktop serial workbench for modules, embedded devices and debugging labs. It combines multi-session terminals, lossless capture, USB device discovery, log analysis, a local AI knowledge base and MCP agent access in one application, with matching command-line and headless modes.
 
@@ -33,7 +33,7 @@ The desktop app uses **Tauri 2 + Rust Core + native WebView + xterm.js**. Device
 
 ### Download
 
-Download the Windows 10/11 x64 or Linux x86_64 installer from [Releases](../../releases). Windows targets need WebView2 Runtime. Linux targets need GTK 3, WebKitGTK 4.1 and a graphical session.
+Download the Windows 10/11 x64 or Linux x86_64 installer from [Releases](../../releases). Windows targets need WebView2 Runtime. Linux targets need GTK 3, WebKitGTK 4.1 and a graphical session. After installation, see the [ProbeTerm User Guide](USAGE.en.md) for complete workflows, screenshots and feature walkthroughs.
 
 ### Run from source
 
@@ -67,6 +67,8 @@ probeterm version
 `probex` remains available as a compatibility CLI entry point.
 
 ## AI and Agents
+
+For illustrated steps covering external-agent authorization, remote SSH tunnels, Claude Code / Codex registration and hand-over, see [Connect an External Agent](USAGE.en.md#connect-an-external-agent) in the user guide.
 
 ### Local AI and knowledge
 

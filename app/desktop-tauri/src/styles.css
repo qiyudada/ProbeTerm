@@ -1590,12 +1590,33 @@ html:not(.has-custom-titlebar) .system-menu > .app-menu-popup {
 }
 
 .session-item.is-active {
+  position: relative;
+  isolation: isolate;
   border-color: rgba(var(--accent-rgb), 0.58);
   background: color-mix(in srgb, var(--accent) 7%, var(--bg-elev));
   box-shadow:
     inset 2px 0 0 var(--accent),
     0 0 24px rgba(var(--accent-rgb), 0.16),
     0 0 48px rgba(var(--accent-rgb), 0.06);
+}
+.session-item.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(var(--accent-rgb), 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--accent-rgb), 0.85),
+    inset 0 0 18px rgba(var(--accent-rgb), 0.28),
+    0 0 20px rgba(var(--accent-rgb), 0.28);
+  opacity: 0.12;
+  pointer-events: none;
+  animation: session-item-breathe 2.4s ease-in-out infinite;
+}
+@keyframes session-item-breathe {
+  0%, 100% { opacity: 0.12; }
+  50%      { opacity: 1; }
 }
 .session-item.is-active:hover {
   background: color-mix(in srgb, var(--accent) 10%, var(--bg-elev));
@@ -1615,7 +1636,7 @@ html:not(.has-custom-titlebar) .system-menu > .app-menu-popup {
   box-shadow:
     0 0 6px rgba(var(--connected-rgb), 0.5),
     0 0 14px rgba(var(--connected-rgb), 0.18);
-  animation: session-dot-breathe 2.8s ease-in-out infinite;
+  animation: session-dot-breathe 2.4s ease-in-out infinite;
 }
 .session-item.is-active .session-status-dot.mid {
   box-shadow:
@@ -1627,10 +1648,27 @@ html:not(.has-custom-titlebar) .system-menu > .app-menu-popup {
     0 0 6px rgba(239, 95, 113, 0.5),
     0 0 14px rgba(239, 95, 113, 0.18);
 }
-/* Subtle breathing animation on active dot */
+/* The selected session's status LED breathes in step with its row. */
 @keyframes session-dot-breathe {
-  0%, 100% { filter: brightness(1); }
-  50%      { filter: brightness(1.35); }
+  0%, 100% {
+    filter: brightness(1);
+    transform: scale(1);
+    box-shadow: 0 0 4px rgba(var(--connected-rgb), 0.38);
+  }
+  50% {
+    filter: brightness(1.55);
+    transform: scale(1.4);
+    box-shadow:
+      0 0 8px rgba(var(--connected-rgb), 0.9),
+      0 0 16px rgba(var(--connected-rgb), 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-item.is-active::after,
+  .session-item.is-active .session-status-dot.on {
+    animation: none;
+  }
 }
 
 .session-item.is-dragging {
@@ -1986,8 +2024,9 @@ input[type="checkbox"] {
   margin-right: 5px;
 }
 
-/* The two LEDs at the left of the status bar are activity lights. They stay
-   dim while the app is idle and share one brief glow for user input. */
+/* Status LEDs carry state colours. The ProbeTerm LED also breathes on a
+   native CSS animation whose playback rate the renderer adjusts from recent
+   input energy, so idle breathing costs no per-frame JavaScript. */
 .status-bar .status-dot {
   transition: opacity 120ms ease, box-shadow 120ms ease, transform 120ms ease;
   transform-origin: center;
@@ -1999,8 +2038,30 @@ input[type="checkbox"] {
 
 #footer-runtime .status-dot {
   background: var(--status-led-color);
-  opacity: 0.3;
+  opacity: 0.26;
   box-shadow: none;
+  animation: probeterm-breath 10s ease-in-out infinite;
+}
+
+@keyframes probeterm-breath {
+  0%, 100% {
+    opacity: 0.26;
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(var(--accent-rgb), 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.24);
+    box-shadow: 0 0 4px rgba(var(--accent-rgb), 0.85), 0 0 10px rgba(var(--accent-rgb), 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #footer-runtime .status-dot {
+    animation: none;
+    opacity: 0.8;
+    box-shadow: 0 0 5px rgba(var(--accent-rgb), 0.55);
+  }
 }
 
 .monitor-active .status-dot {
@@ -2106,12 +2167,62 @@ input[type="checkbox"] {
   background: rgba(var(--surface-hover-rgb), 0.98);
 }
 
+@property --device-card-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .device-card.is-active {
+  position: relative;
   border-color: rgba(var(--accent-rgb), 0.52);
   background: rgba(var(--accent-rgb), 0.05);
   box-shadow:
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.08),
     0 0 18px rgba(var(--accent-rgb), 0.12);
+}
+.device-card.is-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: conic-gradient(
+    from var(--device-card-beam-angle, 0deg),
+    transparent 0deg,
+    transparent 235deg,
+    rgba(var(--accent-rgb), 0.08) 265deg,
+    rgba(var(--accent-rgb), 0.58) 315deg,
+    rgb(var(--accent-rgb)) 338deg,
+    color-mix(in srgb, var(--accent) 45%, white) 348deg,
+    rgba(var(--accent-rgb), 0.55) 356deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.65));
+  pointer-events: none;
+  animation: device-card-border-beam 2.8s linear infinite;
+}
+
+@keyframes device-card-border-beam {
+  from { --device-card-beam-angle: 0deg; }
+  to { --device-card-beam-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-card.is-active::before {
+    animation: none;
+    background: rgba(var(--accent-rgb), 0.5);
+    filter: none;
+  }
 }
 
 .device-card.is-active:hover {
@@ -7412,7 +7523,46 @@ input[type="checkbox"] {
 
 .terminal-session-tab.is-active {
   font-weight: 800;
-  box-shadow: inset 0 -2px 0 currentColor;
+  box-shadow:
+    inset 0 -2px 0 currentColor,
+    0 0 0 1px color-mix(in srgb, currentColor 12%, transparent),
+    0 0 7px color-mix(in srgb, currentColor 18%, transparent);
+  animation: terminal-session-breathe 2.2s ease-in-out infinite;
+}
+.terminal-session-tab.is-active::before {
+  animation: terminal-session-dot-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes terminal-session-breathe {
+  0%, 100% {
+    border-color: color-mix(in srgb, currentColor 34%, transparent);
+    background-color: color-mix(in srgb, currentColor 9%, transparent);
+    box-shadow:
+      inset 0 -2px 0 currentColor,
+      0 0 0 1px color-mix(in srgb, currentColor 12%, transparent),
+      0 0 7px color-mix(in srgb, currentColor 18%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, currentColor 78%, transparent);
+    background-color: color-mix(in srgb, currentColor 22%, transparent);
+    box-shadow:
+      inset 0 -2px 0 currentColor,
+      0 0 0 1px color-mix(in srgb, currentColor 32%, transparent),
+      0 0 16px color-mix(in srgb, currentColor 55%, transparent);
+  }
+}
+
+@keyframes terminal-session-dot-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 2px currentColor;
+  }
+  50% {
+    transform: scale(1.45);
+    box-shadow:
+      0 0 6px currentColor,
+      0 0 12px color-mix(in srgb, currentColor 55%, transparent);
+  }
 }
 
 .terminal-session-tab:not(.is-active) {
@@ -7546,6 +7696,14 @@ input[type="checkbox"] {
 .terminal-session-badge.state-closed::before,
 .terminal-session-badge.state-disconnected::before {
   background: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-session-tab.is-active,
+  .terminal-session-tab.is-active::before,
+  .terminal-session-badge.state-connecting::before {
+    animation: none;
+  }
 }
 
 /* AT port indicator inside badge */
@@ -8154,8 +8312,24 @@ input[type="checkbox"] {
 .status-session.state-connected .status-dot {
   --status-led-color: var(--accent);
   background: var(--status-led-color);
-  opacity: 0.32;
-  box-shadow: none;
+  opacity: 0.42;
+  box-shadow: 0 0 3px var(--status-led-color);
+  animation: port-status-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes port-status-breathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(1);
+    box-shadow: 0 0 2px var(--status-led-color);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+    box-shadow:
+      0 0 5px var(--status-led-color),
+      0 0 11px var(--status-led-color);
+  }
 }
 
 .status-session.state-connecting .status-dot {
@@ -8172,12 +8346,12 @@ input[type="checkbox"] {
   box-shadow: none;
 }
 
-.status-bar.is-user-active #footer-runtime .status-dot,
-.status-bar.is-user-active #footer-session .status-dot {
-  background: var(--status-led-color);
-  opacity: 1;
-  box-shadow: 0 0 4px var(--status-led-color), 0 0 9px var(--status-led-color);
-  transform: scale(1.25);
+@media (prefers-reduced-motion: reduce) {
+  .status-session.state-connected .status-dot {
+    animation: none;
+    opacity: 0.85;
+    box-shadow: 0 0 5px var(--status-led-color);
+  }
 }
 
 .status-spacer {

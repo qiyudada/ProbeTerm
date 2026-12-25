@@ -11,7 +11,7 @@
 ![Tauri](https://img.shields.io/badge/Tauri-2-24c8db)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[下载](../../releases) | [核心能力](#核心能力) | [快速开始](#快速开始) | [AI 与 Agent](#ai-与-agent) | [技术架构](#技术架构) | [从源码构建](#从源码构建) | [项目结构](#项目结构)
+[下载](../../releases) | [核心能力](#核心能力) | [使用指南](USAGE.md) | [快速开始](#快速开始) | [AI 与 Agent](#ai-与-agent) | [技术架构](#技术架构) | [从源码构建](#从源码构建) | [项目结构](#项目结构)
 
 ProbeTerm 是面向模组、嵌入式设备和调试实验室的桌面串口工作台。它把多会话终端、无损采集、USB 设备识别、日志分析、本地 AI 知识库和 MCP Agent 接入集中在一个应用中，同时提供命令行与无界面服务。
 
@@ -33,7 +33,7 @@ ProbeTerm 是面向模组、嵌入式设备和调试实验室的桌面串口工�
 
 ### 下载安装
 
-从 [Releases](../../releases) 下载 Windows 10/11 x64 或 Linux x86_64 安装包。Windows 目标机需要 WebView2 Runtime；Linux 目标机需要 GTK 3、WebKitGTK 4.1 和图形会话。
+从 [Releases](../../releases) 下载 Windows 10/11 x64 或 Linux x86_64 安装包。Windows 目标机需要 WebView2 Runtime；Linux 目标机需要 GTK 3、WebKitGTK 4.1 和图形会话。安装后的完整操作流程、界面截图和特殊功能说明见 [ProbeTerm 使用指南](USAGE.md)。
 
 ### 从源码运行
 
@@ -67,6 +67,8 @@ probeterm version
 `probex` 仍作为兼容命令行入口保留。
 
 ## AI 与 Agent
+
+外部 Agent 授权、远程 SSH 隧道、Claude Code / Codex 注册和交接流程的图文步骤见 [使用指南 · 接入外部 Agent](USAGE.md#接入外部-agent)。
 
 ### 本地 AI 与知识库
 
