@@ -1436,6 +1436,7 @@ Object.assign(window.probexI18nZh, {
   "App": "应用",
   "From date": "开始日期",
   "To date": "结束日期",
+  "Any date": "任意日期",
   "Rename": "重命名",
 });
 
@@ -1720,3 +1721,42 @@ window.probexI18nZhPatterns.push([/^dangerous · (.+)$/, '危险 · $1']);
 window.probexI18nZhPatterns.push([/^RDP connected to (.+)$/, 'RDP 已连接到 $1']);
 window.probexI18nZhPatterns.push([/^RDP connection failed: (.+)$/, 'RDP 连接失败：$1']);
 window.probexI18nZhPatterns.push([/^RDP connect failed: (.+)$/, 'RDP 连接失败：$1']);
+
+Object.assign(window.probexI18nZh, {
+  "Open a session to create its board timeline.": "打开会话后会创建板卡时间线。",
+  "Choose a board and enter a search term.": "请选择板卡并输入搜索内容。",
+  "No matching events.": "没有匹配事件。",
+  "No visible records": "没有可见记录",
+  "Load earlier records": "加载更早记录",
+  "No earlier records.": "没有更早记录。",
+  "Work Memory resumed.": "工作记忆已恢复。",
+  "Work Memory paused; captures continue.": "工作记忆已暂停；捕获仍在继续。",
+  "Board identity updated; a unique USB identity can follow a renamed COM port.": "板卡身份已更新；唯一的 USB 身份可在 COM 端口改名后继续跟随。",
+  "Board name cannot be empty.": "板卡名称不能为空。",
+  "Board renamed.": "板卡已重命名。",
+  "Work Memory cleared.": "工作记忆已清除。",
+  "Work Memory exported as JSON Lines.": "工作记忆已导出为 JSON Lines。",
+});
+window.probexI18nZhPatterns.push([/^· (\d+) days · (\d+) events · (\d+) today · (\d+) resets\/24h · (\d+) failures\/24h · (.+)$/, '· $1\u00a0天 · $2\u00a0条事件 · 今日\u00a0$3\u00a0条 · 24\u00a0小时复位\u00a0$4\u00a0次 · 24\u00a0小时故障\u00a0$5\u00a0次 · $6']);
+window.probexI18nZhPatterns.push([/^(\d+) matching events? · surrounding context is collapsed$/, '$1 个匹配事件 · 周边上下文已折叠']);
+window.probexI18nZhPatterns.push([/^Showing (\d+) of (\d+) grouped records · (\d+) raw events loaded · older records available$/, '显示 $1 / $2\u00a0条分组记录 · 已加载\u00a0$3\u00a0条原始事件 · 还有更早记录']);
+window.probexI18nZhPatterns.push([/^Showing (\d+) of (\d+) grouped records · (\d+) raw events loaded$/, '显示 $1 / $2\u00a0条分组记录 · 已加载\u00a0$3\u00a0条原始事件']);
+window.probexI18nZhPatterns.push([/^Show (\d+) earlier groups$/, '显示更早的 $1 组']);
+window.probexI18nZhPatterns.push([/^(\d+) match(?:es)?\.$/, '$1 个匹配。']);
+window.probexI18nZhPatterns.push([/^Loaded (\d+) earlier events?\.$/, '已加载 $1 条更早事件。']);
+window.probexI18nZhPatterns.push([/^Exported (\d+) compact records? for (.+)\.$/, '已导出 $2 的 $1 条紧凑记录。']);
+window.probexI18nZhPatterns.push([/^Cannot read Work Memory: (.*)$/, '无法读取工作记忆：$1']);
+window.probexI18nZhPatterns.push([/^Work Memory unavailable: (.*)$/, '工作记忆不可用：$1']);
+window.probexI18nZhPatterns.push([/^Search failed: (.*)$/, '搜索失败：$1']);
+window.probexI18nZhPatterns.push([/^Cannot load earlier records: (.*)$/, '无法加载更早记录：$1']);
+window.probexI18nZhPatterns.push([/^Cannot change Work Memory: (.*)$/, '无法更改工作记忆：$1']);
+window.probexI18nZhPatterns.push([/^Fingerprint JSON is invalid: (.*)$/, '指纹 JSON 无效：$1']);
+window.probexI18nZhPatterns.push([/^Identity update failed: (.*)$/, '身份更新失败：$1']);
+window.probexI18nZhPatterns.push([/^Rename failed: (.*)$/, '重命名失败：$1']);
+window.probexI18nZhPatterns.push([/^Delete all Work Memory events for “(.+)”\? Capture evidence and audit logs are not removed\.$/, '删除“$1”的全部工作记忆事件吗？捕获证据和审计日志不会被删除。']);
+window.probexI18nZhPatterns.push([/^Clear failed: (.*)$/, '清除失败：$1']);
+window.probexI18nZhPatterns.push([/^Export failed: (.*)$/, '导出失败：$1']);
+window.probexI18nZhPatterns.push([/^Day export failed: (.*)$/, '当天日志导出失败：$1']);
+window.probexI18nZhPatterns.push([/^Cannot open folder: (.*)$/, '无法打开文件夹：$1']);
+window.probexI18nZh["kernel panic, login failed…"] = "内核崩溃、登录失败…";
+window.probexI18nZhPatterns.push([/^(.+) \(paused\)$/, '$1（已暂停）']);

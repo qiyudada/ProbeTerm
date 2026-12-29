@@ -92,3 +92,27 @@ test('dynamically written text keeps its English source when switching back', ()
   i18n.apply('en');
   assert.equal(element.textContent, 'Storage used: 1.50 GB · automatic cleanup: 30 days / 1.00 GB');
 });
+
+test('Work Memory summaries, pagination and statuses follow the selected language', () => {
+  const { i18n } = loadI18n({ initialLanguage: 'zh' });
+  assert.equal(
+    i18n.t(' · 3 days · 130 events · 73 today · 102 resets/24h · 2 failures/24h · 41.5 KB'),
+    ' · 3\u00a0天 · 130\u00a0条事件 · 今日\u00a073\u00a0条 · 24\u00a0小时复位\u00a0102\u00a0次 · 24\u00a0小时故障\u00a02\u00a0次 · 41.5 KB',
+  );
+  assert.equal(
+    i18n.t('Showing 24 of 97 grouped records · 100 raw events loaded · older records available'),
+    '显示 24 / 97\u00a0条分组记录 · 已加载\u00a0100\u00a0条原始事件 · 还有更早记录',
+  );
+  assert.equal(
+    i18n.t('1 matching event · surrounding context is collapsed'),
+    '1 个匹配事件 · 周边上下文已折叠',
+  );
+  assert.equal(i18n.t('Show 24 earlier groups'), '显示更早的 24 组');
+  assert.equal(i18n.t('Loaded 30 earlier events.'), '已加载 30 条更早事件。');
+  assert.equal(i18n.t('1 match.'), '1 个匹配。');
+  assert.equal(i18n.t('2 matches.'), '2 个匹配。');
+  assert.equal(
+    i18n.t('Delete all Work Memory events for “EC200A bench A”? Capture evidence and audit logs are not removed.'),
+    '删除“EC200A bench A”的全部工作记忆事件吗？捕获证据和审计日志不会被删除。',
+  );
+});

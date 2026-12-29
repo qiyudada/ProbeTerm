@@ -6,7 +6,8 @@ pub const USAGE: &str =
     "usage: probeterm mcp [-h] [--session-endpoint SESSION_ENDPOINT] [--session-id SESSION_ID]
                   [--agent-id AGENT_ID] [--session-port SESSION_PORT]
                   [--session-baud SESSION_BAUD] [--session-targets SESSION_TARGETS]
-                  [--memory-boards JSON] [--timeout TIMEOUT] [--token-env TOKEN_ENV]
+                  [--memory-boards JSON] [--memory-file-access] [--timeout TIMEOUT]
+                  [--token-env TOKEN_ENV]
 
 Serve the ProbeTerm tools over MCP on stdio. With no options the tools open serial
 ports themselves; with --session-endpoint they drive serial sessions the ProbeTerm
@@ -32,6 +33,9 @@ options:
                         attachment may select. (env PROBEX_SESSION_TARGETS)
   --memory-boards JSON  JSON list of Work Memory board ids this attachment may query.
                         (env PROBEX_MEMORY_BOARDS)
+  --memory-file-access  The agent runs on this host and can grep Work Memory day files.
+                        Keeps only work_memory_info in the MCP tool list.
+                        (env PROBEX_MEMORY_FILE_ACCESS)
   --timeout TIMEOUT     Seconds to wait for the desktop app before giving up (default 300).
                         (env PROBEX_SESSION_TIMEOUT)
   --token-env TOKEN_ENV
@@ -52,6 +56,7 @@ pub struct McpArgs {
     pub session_baud: String,
     pub session_targets: String,
     pub memory_boards: String,
+    pub memory_file_access: bool,
     pub timeout_s: f64,
     pub token_env: String,
     /// The value of `token_env` at parse time.
@@ -69,6 +74,7 @@ impl std::fmt::Debug for McpArgs {
             .field("session_baud", &self.session_baud)
             .field("session_targets", &self.session_targets)
             .field("memory_boards", &self.memory_boards)
+            .field("memory_file_access", &self.memory_file_access)
             .field("timeout_s", &self.timeout_s)
             .field("token_env", &self.token_env)
             .field(
@@ -106,6 +112,8 @@ impl McpArgs {
             session_baud: env_or("PROBEX_SESSION_BAUD"),
             session_targets: env_or("PROBEX_SESSION_TARGETS"),
             memory_boards: env_or("PROBEX_MEMORY_BOARDS"),
+            memory_file_access: env("PROBEX_MEMORY_FILE_ACCESS")
+                .is_some_and(|value| truthy_env(&value)),
             timeout_s: 300.0,
             token_env: "PROBEX_SESSION_TOKEN".into(),
             token: String::new(),
@@ -124,6 +132,13 @@ impl McpArgs {
                 Some((flag, value)) if arg.starts_with("--") => (flag, Some(value.to_string())),
                 _ => (arg.as_str(), None),
             };
+            if flag == "--memory-file-access" {
+                parsed.memory_file_access = match inline.as_deref() {
+                    Some(value) => parse_bool(value)?,
+                    None => true,
+                };
+                continue;
+            }
             let known = [
                 "--session-endpoint",
                 "--session-id",
@@ -183,6 +198,7 @@ impl McpArgs {
                 || !self.agent_id.is_empty()
                 || !self.session_targets.is_empty()
                 || !self.memory_boards.is_empty()
+                || self.memory_file_access
             {
                 return Err(
                     "--session-id/--agent-id/--session-targets are only meaningful with --session-endpoint"
@@ -229,7 +245,23 @@ impl McpArgs {
             targets,
             memory_access: !self.memory_boards.trim().is_empty(),
             memory_board_ids: parse_memory_boards(&self.memory_boards)?,
+            memory_file_access: self.memory_file_access,
         }))
+    }
+}
+
+fn truthy_env(value: &str) -> bool {
+    matches!(
+        value.trim().to_ascii_lowercase().as_str(),
+        "1" | "true" | "yes" | "on"
+    )
+}
+
+fn parse_bool(value: &str) -> Result<bool, String> {
+    match value.trim().to_ascii_lowercase().as_str() {
+        "1" | "true" | "yes" | "on" => Ok(true),
+        "0" | "false" | "no" | "off" => Ok(false),
+        _ => Err(format!("invalid boolean value: '{value}'")),
     }
 }
 
@@ -340,5 +372,41 @@ mod tests {
 
         let err = McpArgs::parse_with_env(&argv(&["--session-id", "sess_x"]), env).unwrap_err();
         assert!(err.contains("must include --session-id"));
+    }
+
+    #[test]
+    fn memory_file_access_keeps_local_grep_mode_explicit() {
+        let args = McpArgs::parse_with_env(
+            &argv(&[
+                "--session-endpoint",
+                "http://127.0.0.1:1",
+                "--session-id",
+                "sess_a",
+                "--memory-boards",
+                "[\"bench_a\"]",
+                "--memory-file-access",
+            ]),
+            no_env,
+        )
+        .unwrap();
+        let routing = args.session_routing().unwrap().unwrap();
+        assert!(routing.memory_access);
+        assert!(routing.memory_file_access);
+        assert_eq!(routing.memory_board_ids, vec!["bench_a"]);
+
+        let env = |key: &str| match key {
+            "PROBEX_SESSION_ENDPOINT" => Some("http://127.0.0.1:1".into()),
+            "PROBEX_SESSION_ID" => Some("sess_a".into()),
+            "PROBEX_MEMORY_BOARDS" => Some("[\"bench_a\"]".into()),
+            "PROBEX_MEMORY_FILE_ACCESS" => Some("1".into()),
+            _ => None,
+        };
+        let routing = McpArgs::parse_with_env(&[], env)
+            .unwrap()
+            .session_routing()
+            .unwrap()
+            .unwrap();
+        assert!(routing.memory_file_access);
+        assert!(McpArgs::parse_with_env(&argv(&["--memory-file-access"]), no_env).is_err());
     }
 }

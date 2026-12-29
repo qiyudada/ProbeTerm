@@ -366,7 +366,7 @@ pub fn base_definitions() -> Vec<Value> {
         }),
         json!({
             "name": "work_memory_info",
-            "description": "Describe the authorised board's Work Memory: identity, available dates, event counts, recent resets/crashes and the latest event. Local attachments receive a grep-friendly todayFile (grep it; never read it whole). Call this before searching history.",
+            "description": "Describe the authorised board's Work Memory: identity, available dates, event counts, recent resets/crashes, the latest event, and for local attachments a short pointer to todayFile. Local agents should grep todayFile and never read the whole file; call this only when they need the current path or counts.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -469,13 +469,26 @@ pub fn tool_definitions(routing: Option<&SessionRouting>) -> Vec<Value> {
                 // Work Memory is scoped by board id, not by the selected serial
                 // port. Keeping the schema free of `port` avoids asking an agent
                 // for a meaningless argument when several ports are authorised.
-                if routing.memory_access && !routing.memory_board_ids.is_empty() {
-                    routed["description"] = json!(format!(
-                        "{} Work Memory boards available to this attachment: {}.",
-                        tool["description"].as_str().unwrap_or(""),
-                        routing.memory_board_ids.join(", ")
-                    ));
+                if !routing.memory_access || routing.memory_board_ids.is_empty() {
+                    continue;
                 }
+                // Local agents can grep the day file and need only the small
+                // pointer tool. Remote agents cannot read this machine's
+                // files, so they keep the structured search/context/day tools.
+                if routing.memory_file_access && name != "work_memory_info" {
+                    continue;
+                }
+                let mode = if routing.memory_file_access {
+                    "Local file access: use work_memory_info once for the current todayFile, then grep it and never read the whole file."
+                } else {
+                    "Remote access: use the structured Work Memory tools."
+                };
+                routed["description"] = json!(format!(
+                    "{} {} Work Memory boards available to this attachment: {}.",
+                    tool["description"].as_str().unwrap_or(""),
+                    mode,
+                    routing.memory_board_ids.join(", ")
+                ));
                 definitions.push(routed);
                 continue;
             }

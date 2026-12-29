@@ -152,6 +152,7 @@ pub fn routing(app: &FakeApp) -> SessionRouting {
         targets: Vec::new(),
         memory_access: false,
         memory_board_ids: Vec::new(),
+        memory_file_access: false,
     }
 }
 

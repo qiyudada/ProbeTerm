@@ -11317,6 +11317,49 @@ input[type="checkbox"] {
   min-width: 0;
 }
 
+/* WebKitGTK paints today's date inside an empty <input type="date">, which
+   reads like an active filter. Cover the empty control with an explicit hint
+   and reveal the native control as soon as it has focus or a value. */
+.wm-date-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.wm-date-wrap .compact-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.wm-date-hint {
+  position: absolute;
+  inset: 1px 30px 1px 1px;
+  display: flex;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: calc(var(--radius-sm) - 1px);
+  background: rgba(var(--surface-rgb), 0.98);
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  pointer-events: none;
+}
+
+.aa-field .wm-date-wrap {
+  color: inherit;
+  font-size: inherit;
+}
+
+.aa-field .wm-date-hint {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.wm-date-wrap:not(.is-empty) .wm-date-hint,
+.wm-date-wrap:focus-within .wm-date-hint {
+  display: none;
+}
+
 .aa-toggle-line {
   grid-column: 1 / -1;
   display: flex;
@@ -11364,6 +11407,13 @@ input[type="checkbox"] {
   font-family: var(--mono);
   font-size: 9.5px;
   line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#wm-summary {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .wm-timeline-actions:empty {
@@ -11389,6 +11439,41 @@ input[type="checkbox"] {
 
 .wm-context .aa-steps {
   margin-top: 4px;
+}
+
+.memory-view .aa-step-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.memory-view .aa-step-title > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wm-event-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 0 5px;
+  border: 1px solid rgba(var(--line-rgb), 0.22);
+  border-radius: 999px;
+  background: rgba(var(--surface-hover-rgb), 0.42);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Timeline rows are compact log previews, not editable composer panes; the
+   shared .aa-step-text resize grip would draw a handle on every row. */
+.memory-view .aa-step-text {
+  resize: none;
 }
 
 .aa-step-head {

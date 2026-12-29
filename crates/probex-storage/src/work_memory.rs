@@ -6,7 +6,7 @@
 //! writer. A full queue becomes an explicit `gap` event instead of stalling the
 //! serial reader.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
@@ -258,6 +258,120 @@ struct RuntimeBoard {
     writes_since_maintenance: u64,
 }
 
+struct DailyWriters {
+    day: String,
+    jsonl: BufWriter<File>,
+    log: BufWriter<File>,
+}
+
+const RECENT_MARKER_WINDOW_SECS: i64 = 48 * 60 * 60;
+
+#[derive(Clone, Default)]
+struct BoardSummary {
+    events: u64,
+    max_seq: u64,
+    per_day: BTreeMap<String, u64>,
+    resets: Vec<i64>,
+    crashes: Vec<i64>,
+    latest: Option<WorkMemoryEvent>,
+}
+
+impl BoardSummary {
+    fn from_dir(dir: &Path) -> Self {
+        let mut summary = Self::default();
+        let cutoff = Utc::now().timestamp() - RECENT_MARKER_WINDOW_SECS;
+        for (_, path) in event_paths_by_day(dir) {
+            let Ok(events) = load_jsonl_path(&path) else {
+                continue;
+            };
+            for event in events {
+                summary.record_at(&event, cutoff);
+            }
+        }
+        summary
+    }
+
+    fn record(&mut self, event: &WorkMemoryEvent) {
+        let cutoff = Utc::now().timestamp() - RECENT_MARKER_WINDOW_SECS;
+        self.record_at(event, cutoff);
+    }
+
+    fn record_at(&mut self, event: &WorkMemoryEvent, cutoff: i64) {
+        self.events = self.events.saturating_add(1);
+        self.max_seq = self.max_seq.max(event.seq);
+        let day =
+            local_date(&event.ts).unwrap_or_else(|| event.ts.chars().take(10).collect::<String>());
+        *self.per_day.entry(day).or_default() += 1;
+        if let Some(ts) = parse_ts(&event.ts).map(|ts| ts.timestamp()) {
+            let lower = event.text.to_ascii_lowercase();
+            let crash = event_marks_crash(event, &lower);
+            let reset = event_marks_reset(event, &lower);
+            if (crash || reset) && ts >= cutoff {
+                if crash {
+                    self.crashes.push(ts);
+                }
+                if reset {
+                    self.resets.push(ts);
+                }
+            }
+        }
+        if self
+            .latest
+            .as_ref()
+            .is_none_or(|previous| event.seq >= previous.seq)
+        {
+            self.latest = Some(event.clone());
+        }
+    }
+
+    fn prune_markers(&mut self, yesterday: i64) {
+        let keep = |values: &mut Vec<i64>| values.retain(|ts| *ts >= yesterday);
+        keep(&mut self.resets);
+        keep(&mut self.crashes);
+        // Per-day counts are tiny (one entry per retained day). Drop empty
+        // entries left by retention/quota cleanup.
+        self.per_day.retain(|_, count| *count > 0);
+    }
+}
+
+fn event_marks_reset(event: &WorkMemoryEvent, lower: &str) -> bool {
+    if event.kind == "reset" {
+        return true;
+    }
+    if event.source != "device" || event.kind != "output" {
+        return false;
+    }
+    lower.starts_with("u-boot")
+        || lower.starts_with("booting linux")
+        || lower.starts_with("starting kernel")
+        || lower.starts_with("linux version")
+        || lower.contains("board reset")
+        || lower.contains("system reset")
+}
+
+fn event_marks_crash(event: &WorkMemoryEvent, lower: &str) -> bool {
+    event.kind == "failure"
+        || lower.contains("kernel panic")
+        || lower.contains("panic - not syncing")
+        || lower.contains("oops:")
+        || lower.contains("soft lockup")
+        || lower.contains("hard lockup")
+}
+
+impl DailyWriters {
+    fn write_event(&mut self, event: &WorkMemoryEvent) -> Result<(), String> {
+        serde_json::to_writer(&mut self.jsonl, event).map_err(|e| e.to_string())?;
+        self.jsonl.write_all(b"\n").map_err(|e| e.to_string())?;
+        // Materialise the compact, grep-friendly view beside the JSONL source.
+        writeln!(self.log, "{}", render_event_line(event)).map_err(|e| e.to_string())
+    }
+
+    fn flush(&mut self) -> Result<(), String> {
+        self.jsonl.flush().map_err(|e| e.to_string())?;
+        self.log.flush().map_err(|e| e.to_string())
+    }
+}
+
 #[derive(Clone)]
 struct PendingInput {
     session_id: String,
@@ -288,11 +402,18 @@ struct WriterState {
     root: PathBuf,
     boards: BTreeMap<String, RuntimeBoard>,
     errors: BTreeMap<String, String>,
+    summaries: BTreeMap<String, BoardSummary>,
+    dirty_summaries: BTreeSet<String>,
+    /// One open JSONL/log pair per board for the current local day. Keeping
+    /// these open avoids two open/close/flush cycles for every serial line;
+    /// writer_loop flushes the batch when the queue drains.
+    daily: HashMap<String, DailyWriters>,
 }
 
 impl WriterState {
-    fn new(root: PathBuf) -> Self {
+    fn new(root: PathBuf) -> (Self, BTreeMap<String, BoardSummary>) {
         let mut boards = BTreeMap::new();
+        let mut summaries = BTreeMap::new();
         let boards_dir = root.join(BOARDS_DIR);
         if let Ok(entries) = std::fs::read_dir(&boards_dir) {
             for entry in entries.flatten() {
@@ -303,15 +424,24 @@ impl WriterState {
                 let Ok(profile) = serde_json::from_slice::<BoardProfile>(&bytes) else {
                     continue;
                 };
-                let seq = max_sequence(&entry.path()).unwrap_or(0);
+                let summary = BoardSummary::from_dir(&entry.path());
+                let seq = summary.max_seq;
+                summaries.insert(profile.id.clone(), summary);
                 boards.insert(profile.id.clone(), RuntimeBoard::new(profile, seq));
             }
         }
-        Self {
-            root,
-            boards,
-            errors: BTreeMap::new(),
-        }
+        let initial = summaries.clone();
+        (
+            Self {
+                root,
+                boards,
+                errors: BTreeMap::new(),
+                summaries,
+                dirty_summaries: BTreeSet::new(),
+                daily: HashMap::new(),
+            },
+            initial,
+        )
     }
 
     fn board_dir(&self, board_id: &str) -> PathBuf {
@@ -320,7 +450,7 @@ impl WriterState {
 
     fn persist_profile(&mut self, profile: &BoardProfile) -> Result<(), String> {
         let dir = self.board_dir(&profile.id);
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        ensure_private_dir(&dir).map_err(|e| e.to_string())?;
         let text = serde_json::to_string_pretty(profile).map_err(|e| e.to_string())?;
         write_atomic(&dir.join(BOARD_FILE), format!("{text}\n").as_bytes())
             .map_err(|e| e.to_string())?;
@@ -448,41 +578,112 @@ impl WriterState {
         let _ = self.persist_profile(&profile);
         self.boards
             .insert(id.clone(), RuntimeBoard::new(profile.clone(), 0));
+        self.summaries.entry(id.clone()).or_default();
+        self.dirty_summaries.insert(id);
         profile
     }
 
     fn append_event(&mut self, board_id: &str, mut event: WorkMemoryEvent) -> Result<(), String> {
-        let dir = self.board_dir(board_id);
-        let Some(board) = self.boards.get_mut(board_id) else {
-            return Err(format!("Unknown board: {board_id}"));
+        let seq = {
+            let Some(board) = self.boards.get(board_id) else {
+                return Err(format!("Unknown board: {board_id}"));
+            };
+            if !board.profile.enabled || board.profile.retention_days == 0 {
+                return Ok(());
+            }
+            board.seq.saturating_add(1)
         };
-        if !board.profile.enabled || board.profile.retention_days == 0 {
-            return Ok(());
-        }
-        board.seq = board.seq.saturating_add(1);
-        event.seq = board.seq;
-        event.event_id = format!("{}:{}", board.profile.id, board.seq);
-        event.board_id = board.profile.id.clone();
+        event.seq = seq;
+        event.event_id = format!("{board_id}:{seq}");
+        event.board_id = board_id.to_string();
         event.ts = now_iso();
         event.v = 1;
         event.text = truncate_chars(&event.text, MAX_EVENT_TEXT_CHARS);
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
         let day = Local::now().format("%Y-%m-%d").to_string();
-        let path = dir.join(format!("{day}.jsonl"));
-        let private = private_open(&path)?;
-        let mut writer = BufWriter::new(private);
-        serde_json::to_writer(&mut writer, &event).map_err(|e| e.to_string())?;
-        writer.write_all(b"\n").map_err(|e| e.to_string())?;
-        writer.flush().map_err(|e| e.to_string())?;
-        // Materialise the compact, grep-friendly view beside the JSONL source.
-        let text_path = dir.join(format!("{day}.log"));
-        let text_file = private_open(&text_path)?;
-        let mut text_writer = BufWriter::new(text_file);
-        writeln!(text_writer, "{}", render_event_line(&event)).map_err(|e| e.to_string())?;
-        text_writer.flush().map_err(|e| e.to_string())?;
-        board.writes_since_maintenance += 1;
-        self.errors.remove(&board.profile.id);
+        self.ensure_daily_writer(board_id, &day)?;
+        self.daily
+            .get_mut(board_id)
+            .ok_or_else(|| format!("Work Memory writer for {board_id} disappeared"))?
+            .write_event(&event)?;
+        if let Some(board) = self.boards.get_mut(board_id) {
+            board.seq = seq;
+            board.writes_since_maintenance += 1;
+        }
+        self.summaries
+            .entry(board_id.to_string())
+            .or_default()
+            .record(&event);
+        self.dirty_summaries.insert(board_id.to_string());
+        self.errors.remove(board_id);
         Ok(())
+    }
+
+    fn ensure_daily_writer(&mut self, board_id: &str, day: &str) -> Result<(), String> {
+        if self
+            .daily
+            .get(board_id)
+            .is_some_and(|writer| writer.day == day)
+        {
+            return Ok(());
+        }
+        if let Some(mut previous) = self.daily.remove(board_id) {
+            if let Err(error) = previous.flush() {
+                self.errors.insert(board_id.to_string(), error);
+            }
+        }
+        let dir = self.board_dir(board_id);
+        ensure_private_dir(&dir).map_err(|e| e.to_string())?;
+        let jsonl = private_open(&dir.join(format!("{day}.jsonl")))?;
+        let log = private_open(&dir.join(format!("{day}.log")))?;
+        self.daily.insert(
+            board_id.to_string(),
+            DailyWriters {
+                day: day.to_string(),
+                jsonl: BufWriter::new(jsonl),
+                log: BufWriter::new(log),
+            },
+        );
+        Ok(())
+    }
+
+    fn flush_daily(&mut self) -> Result<(), String> {
+        let mut first_error = None;
+        let mut failed = Vec::new();
+        for (board_id, writer) in self.daily.iter_mut() {
+            if let Err(error) = writer.flush() {
+                failed.push((board_id.clone(), error.clone()));
+                first_error.get_or_insert(error);
+            }
+        }
+        for (board_id, error) in failed {
+            self.errors.insert(board_id, error);
+        }
+        first_error.map_or(Ok(()), Err)
+    }
+
+    fn close_daily(&mut self) -> Result<(), String> {
+        let writers = std::mem::take(&mut self.daily);
+        let mut first_error = None;
+        let mut failed = Vec::new();
+        for (board_id, mut writer) in writers {
+            if let Err(error) = writer.flush() {
+                failed.push((board_id, error.clone()));
+                first_error.get_or_insert(error);
+            }
+        }
+        for (board_id, error) in failed {
+            self.errors.insert(board_id, error);
+        }
+        first_error.map_or(Ok(()), Err)
+    }
+
+    fn close_board_daily(&mut self, board_id: &str) -> Result<(), String> {
+        let Some(mut writer) = self.daily.remove(board_id) else {
+            return Ok(());
+        };
+        writer.flush().inspect_err(|error| {
+            self.errors.insert(board_id.to_string(), error.clone());
+        })
     }
 
     fn output(&mut self, record: OutputRecord) {
@@ -892,6 +1093,8 @@ impl WriterState {
             .entry(profile.id.clone())
             .and_modify(|board| board.profile = profile.clone())
             .or_insert_with(|| RuntimeBoard::new(profile.clone(), 0));
+        self.summaries.entry(profile.id.clone()).or_default();
+        self.dirty_summaries.insert(profile.id.clone());
         Ok(profile)
     }
 
@@ -910,6 +1113,10 @@ impl WriterState {
         if !self.boards.contains_key(board_id) {
             return Err(format!("Unknown board: {board_id}"));
         }
+        // Close the open day files first: on Windows a live handle would stop
+        // the directory cleanup, and on Unix it would keep writing to an
+        // unlinked file.
+        let _ = self.close_board_daily(board_id);
         let dir = self.board_dir(board_id);
         if let Ok(entries) = std::fs::read_dir(&dir) {
             for entry in entries.flatten() {
@@ -924,18 +1131,15 @@ impl WriterState {
                 }
             }
         }
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        ensure_private_dir(&dir).map_err(|e| e.to_string())?;
         let marker = json!({
             "v": 1,
             "ts": now_iso(),
             "boardId": board_id,
             "kind": "cleared",
         });
-        let _ = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(dir.join("deletions.jsonl"))
-            .and_then(|mut file| writeln!(file, "{}", marker));
+        let _ = private_open(&dir.join("deletions.jsonl"))
+            .and_then(|mut file| writeln!(file, "{}", marker).map_err(|error| error.to_string()));
         if let Some(board) = self.boards.get_mut(board_id) {
             board.seq = 0;
             board.pending.clear();
@@ -944,11 +1148,17 @@ impl WriterState {
             board.last_output_tail.clear();
             board.last_output_line.clear();
         }
+        self.summaries
+            .insert(board_id.to_string(), BoardSummary::default());
+        self.dirty_summaries.insert(board_id.to_string());
         self.write_index();
         Ok(())
     }
 
     fn maintain_all(&mut self) {
+        // Closed days must be flushed and have no open handles before they
+        // are gzipped, pruned or removed by quota.
+        let _ = self.close_daily();
         let boards: Vec<(String, u32, u64)> = self
             .boards
             .values()
@@ -960,13 +1170,57 @@ impl WriterState {
                 )
             })
             .collect();
+        let mut changed = Vec::new();
         for (board_id, retention_days, quota_bytes) in boards {
             let dir = self.board_dir(&board_id);
             let _ = compact_closed_days(&dir);
-            let _ = prune_retention(&dir, retention_days);
-            let _ = enforce_board_quota(&dir, quota_bytes);
+            let retained = prune_retention(&dir, retention_days).unwrap_or(false);
+            let quota = enforce_board_quota(&dir, quota_bytes).unwrap_or(false);
+            if retained || quota {
+                changed.push(board_id);
+            }
+        }
+        changed.extend(self.enforce_global_quota().unwrap_or_default());
+        changed.sort();
+        changed.dedup();
+        for board_id in changed {
+            let summary = BoardSummary::from_dir(&self.board_dir(&board_id));
+            self.summaries.insert(board_id.clone(), summary);
+            self.dirty_summaries.insert(board_id);
         }
         self.write_index();
+    }
+
+    fn enforce_global_quota(&self) -> std::io::Result<Vec<String>> {
+        let mut total = 0u64;
+        for board in self.boards.values() {
+            total = total.saturating_add(board_bytes(&self.board_dir(&board.profile.id)));
+        }
+        if total <= DEFAULT_GLOBAL_QUOTA_BYTES {
+            return Ok(Vec::new());
+        }
+        let today = Local::now().format("%Y-%m-%d").to_string();
+        let mut bundles = Vec::new();
+        for board in self.boards.values() {
+            let dir = self.board_dir(&board.profile.id);
+            for (day, bytes, paths) in archived_day_bundles(&dir, &today) {
+                bundles.push((day, board.profile.id.clone(), bytes, paths));
+            }
+        }
+        bundles.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
+        let mut changed = Vec::new();
+        for (day, board_id, _bytes, paths) in bundles {
+            if total <= DEFAULT_GLOBAL_QUOTA_BYTES {
+                break;
+            }
+            let freed = remove_paths(&paths);
+            if freed > 0 {
+                total = total.saturating_sub(freed);
+                record_deletion(&self.board_dir(&board_id), "global_quota", Path::new(&day));
+                changed.push(board_id);
+            }
+        }
+        Ok(changed)
     }
 }
 
@@ -980,6 +1234,7 @@ pub struct WorkMemory {
     thread: Arc<Mutex<Option<std::thread::JoinHandle<()>>>>,
     queue_capacity: usize,
     errors: Arc<Mutex<Vec<String>>>,
+    summaries: Arc<Mutex<BTreeMap<String, BoardSummary>>>,
 }
 
 impl std::fmt::Debug for WorkMemory {
@@ -999,8 +1254,11 @@ impl WorkMemory {
 
     pub fn open_with_capacity(root: impl Into<PathBuf>, capacity: usize) -> std::io::Result<Self> {
         let root = root.into();
-        std::fs::create_dir_all(root.join(BOARDS_DIR))?;
-        let state = WriterState::new(root.clone());
+        ensure_private_dir(&root)?;
+        ensure_private_dir(&root.join(BOARDS_DIR))?;
+        let (state, initial_summaries) = WriterState::new(root.clone());
+        let summaries = Arc::new(Mutex::new(initial_summaries));
+        let writer_summaries = summaries.clone();
         let dropped = Arc::new(AtomicU64::new(0));
         let sender_dropped = dropped.clone();
         let capacity = capacity.max(1);
@@ -1010,7 +1268,16 @@ impl WorkMemory {
         let writer_errors = errors.clone();
         let handle = std::thread::Builder::new()
             .name("work-memory".into())
-            .spawn(move || writer_loop(writer_root, state, rx, sender_dropped, writer_errors))?;
+            .spawn(move || {
+                writer_loop(
+                    writer_root,
+                    state,
+                    rx,
+                    sender_dropped,
+                    writer_errors,
+                    writer_summaries,
+                )
+            })?;
         Ok(Self {
             root,
             tx,
@@ -1019,6 +1286,7 @@ impl WorkMemory {
             thread: Arc::new(Mutex::new(Some(handle))),
             queue_capacity: capacity,
             errors,
+            summaries,
         })
     }
 
@@ -1167,31 +1435,22 @@ impl WorkMemory {
         let profile = self
             .board(board_id)
             .ok_or_else(|| ProbeXError::not_found(format!("Unknown board: {board_id}")))?;
-        let mut events = load_events(&self.root, board_id)?;
         let today = Local::now().date_naive().to_string();
-        let yesterday = Utc::now() - ChronoDuration::hours(24);
-        let crashes_24h = events
-            .iter()
-            .filter(|event| {
-                parse_ts(&event.ts).is_some_and(|ts| ts >= yesterday)
-                    && (event.kind == "failure"
-                        || event.kind == "reset"
-                        || event.text.to_ascii_lowercase().contains("panic"))
-            })
-            .count();
-        let resets_24h = events
-            .iter()
-            .filter(|event| {
-                parse_ts(&event.ts).is_some_and(|ts| ts >= yesterday)
-                    && (event.kind == "reset" || event.text.to_ascii_lowercase().contains("boot"))
-            })
-            .count();
-        let events_today = events
-            .iter()
-            .filter(|event| local_date(&event.ts).as_deref() == Some(today.as_str()))
-            .count();
+        let yesterday = Utc::now().timestamp() - ChronoDuration::hours(24).num_seconds();
+        let mut summary = self
+            .summaries
+            .lock()
+            .unwrap()
+            .get(board_id)
+            .cloned()
+            .unwrap_or_default();
+        summary.prune_markers(yesterday);
+        let event_count = summary.events;
+        let events_today = summary.per_day.get(&today).copied().unwrap_or(0);
+        let resets_24h = summary.resets.len() as u64;
+        let crashes_24h = summary.crashes.len() as u64;
+        let latest = summary.latest;
         let days = list_days_in(&self.root.join(BOARDS_DIR).join(board_id));
-        events.sort_by_key(|event| event.seq);
         Ok(json!({
             "boardId": profile.id,
             "name": profile.name,
@@ -1199,11 +1458,11 @@ impl WorkMemory {
             "since": days.first(),
             "days": days.len(),
             "availableDays": days,
-            "events": events.len(),
+            "events": event_count,
             "eventsToday": events_today,
             "resets24h": resets_24h,
             "crashes24h": crashes_24h,
-            "latest": events.last(),
+            "latest": latest,
             "retentionDays": profile.retention_days,
             "quotaBytes": profile.quota_bytes,
             "bytes": board_bytes(&self.root.join(BOARDS_DIR).join(board_id)),
@@ -1219,15 +1478,42 @@ impl WorkMemory {
         to: Option<&str>,
         limit: usize,
     ) -> Result<Vec<WorkMemoryEvent>, ProbeXError> {
-        let mut events = load_events(&self.root, board_id)?
-            .into_iter()
-            .filter(|event| date_in_range(&event.ts, from, to))
-            .collect::<Vec<_>>();
-        events.sort_by_key(|event| event.seq);
-        if limit > 0 && events.len() > limit {
-            events = events.split_off(events.len() - limit);
+        let dir = self.root.join(BOARDS_DIR).join(board_id);
+        if !dir.exists() {
+            return Err(ProbeXError::not_found(format!("Unknown board: {board_id}")));
         }
-        Ok(events)
+        if limit == 0 {
+            let mut events = load_events(&self.root, board_id)?
+                .into_iter()
+                .filter(|event| date_in_range(&event.ts, from, to))
+                .collect::<Vec<_>>();
+            events.sort_by_key(|event| event.seq);
+            return Ok(events);
+        }
+        // Timeline pages ask for the newest rows. Walk day files backwards so
+        // a 100-row page normally reads only today's file, not every retained
+        // day (and never decompresses history it cannot return).
+        let mut selected = Vec::new();
+        for (day, path) in event_paths_by_day(&dir).into_iter().rev() {
+            if !day_in_range(&day, from, to) {
+                continue;
+            }
+            let mut day_events = load_jsonl_path(&path)?
+                .into_iter()
+                .filter(|event| date_in_range(&event.ts, from, to))
+                .collect::<Vec<_>>();
+            day_events.sort_by_key(|event| event.seq);
+            let remaining = limit.saturating_sub(selected.len());
+            if day_events.len() > remaining {
+                day_events = day_events.split_off(day_events.len() - remaining);
+            }
+            selected.extend(day_events);
+            if selected.len() >= limit {
+                break;
+            }
+        }
+        selected.sort_by_key(|event| event.seq);
+        Ok(selected)
     }
 
     /// Load a page immediately older than `before_seq`. The desktop uses this
@@ -1241,50 +1527,99 @@ impl WorkMemory {
         to: Option<&str>,
         limit: usize,
     ) -> Result<Vec<WorkMemoryEvent>, ProbeXError> {
-        let mut events = load_events(&self.root, board_id)?
-            .into_iter()
-            .filter(|event| event.seq < before_seq && date_in_range(&event.ts, from, to))
-            .collect::<Vec<_>>();
-        events.sort_by_key(|event| event.seq);
-        if limit > 0 && events.len() > limit {
-            events = events.split_off(events.len() - limit);
+        let dir = self.root.join(BOARDS_DIR).join(board_id);
+        if !dir.exists() {
+            return Err(ProbeXError::not_found(format!("Unknown board: {board_id}")));
         }
-        Ok(events)
+        if limit == 0 {
+            let mut events = load_events(&self.root, board_id)?
+                .into_iter()
+                .filter(|event| event.seq < before_seq && date_in_range(&event.ts, from, to))
+                .collect::<Vec<_>>();
+            events.sort_by_key(|event| event.seq);
+            return Ok(events);
+        }
+        let mut selected = Vec::new();
+        for (day, path) in event_paths_by_day(&dir).into_iter().rev() {
+            if !day_in_range(&day, from, to) {
+                continue;
+            }
+            let mut day_events = load_jsonl_path(&path)?
+                .into_iter()
+                .filter(|event| event.seq < before_seq && date_in_range(&event.ts, from, to))
+                .collect::<Vec<_>>();
+            day_events.sort_by_key(|event| event.seq);
+            let remaining = limit.saturating_sub(selected.len());
+            if day_events.len() > remaining {
+                day_events = day_events.split_off(day_events.len() - remaining);
+            }
+            selected.extend(day_events);
+            if selected.len() >= limit {
+                break;
+            }
+        }
+        selected.sort_by_key(|event| event.seq);
+        Ok(selected)
     }
 
     pub fn search(&self, query: SearchQuery) -> Result<Vec<SearchMatch>, ProbeXError> {
         let matcher = SearchMatcher::new(&query.query, query.is_regex, query.case_sensitive)?;
-        let events = load_events(&self.root, &query.board_id)?
-            .into_iter()
-            .filter(|event| date_in_range(&event.ts, query.from.as_deref(), query.to.as_deref()))
-            .filter(|event| {
-                query
-                    .source
-                    .as_deref()
-                    .is_none_or(|value| event.source == value)
-            })
-            .filter(|event| {
-                query
-                    .kind
-                    .as_deref()
-                    .is_none_or(|value| event.kind == value)
-            })
-            .collect::<Vec<_>>();
-        let mut hits = Vec::new();
+        let dir = self.root.join(BOARDS_DIR).join(&query.board_id);
+        if !dir.exists() {
+            return Err(ProbeXError::not_found(format!(
+                "Unknown board: {}",
+                query.board_id
+            )));
+        }
         let limit = query.limit.clamp(1, 200);
-        for (index, event) in events.iter().enumerate() {
-            if !matcher.matches(&event.text) {
+        let context = query.context.min(20);
+        let mut hits: Vec<SearchMatch> = Vec::new();
+        let mut pending_after: Vec<usize> = Vec::new();
+        let mut before: VecDeque<WorkMemoryEvent> = VecDeque::new();
+        for (day, path) in event_paths_by_day(&dir) {
+            if !day_in_range(&day, query.from.as_deref(), query.to.as_deref()) {
                 continue;
             }
-            let before = index.saturating_sub(query.context.min(20));
-            let after = (index + 1 + query.context.min(20)).min(events.len());
-            hits.push(SearchMatch {
-                event: event.clone(),
-                before: events[before..index].to_vec(),
-                after: events[index + 1..after].to_vec(),
-            });
-            if hits.len() >= limit {
-                break;
+            let mut events = load_jsonl_path(&path)?;
+            events.sort_by_key(|event| (event.ts.clone(), event.seq));
+            for event in events {
+                if !date_in_range(&event.ts, query.from.as_deref(), query.to.as_deref())
+                    || query
+                        .source
+                        .as_deref()
+                        .is_some_and(|value| event.source != value)
+                    || query
+                        .kind
+                        .as_deref()
+                        .is_some_and(|value| event.kind != value)
+                {
+                    continue;
+                }
+                pending_after.retain(|index| {
+                    if hits[*index].after.len() < context {
+                        hits[*index].after.push(event.clone());
+                    }
+                    hits[*index].after.len() < context
+                });
+                if hits.len() < limit && matcher.matches(&event.text) {
+                    hits.push(SearchMatch {
+                        event: event.clone(),
+                        before: before.iter().cloned().collect(),
+                        after: Vec::new(),
+                    });
+                    if context > 0 {
+                        pending_after.push(hits.len() - 1);
+                    }
+                }
+                if context > 0 {
+                    before.push_back(event);
+                    while before.len() > context {
+                        before.pop_front();
+                    }
+                }
+                if hits.len() >= limit && pending_after.is_empty() {
+                    return Ok(hits);
+                }
             }
         }
         Ok(hits)
@@ -1299,29 +1634,82 @@ impl WorkMemory {
         let (board_id, seq) = parse_event_id(event_id).ok_or_else(|| {
             ProbeXError::bad_request("eventId must have the form <board-id>:<sequence>")
         })?;
-        let events = load_events(&self.root, board_id)?;
-        let index = events
-            .iter()
-            .position(|event| event.seq == seq)
-            .ok_or_else(|| {
-                ProbeXError::not_found(format!("Unknown work-memory event: {event_id}"))
-            })?;
-        let start = index.saturating_sub(before.min(200));
-        let end = (index + 1 + after.min(200)).min(events.len());
+        let dir = self.root.join(BOARDS_DIR).join(board_id);
+        if !dir.exists() {
+            return Err(ProbeXError::not_found(format!("Unknown board: {board_id}")));
+        }
+        let before = before.min(200);
+        let after = after.min(200);
+        let paths = event_paths_by_day(&dir);
+        let mut found = None;
+        // Board sequence numbers increase with writes. Walk newest days first
+        // so context for a recent event reads one file instead of the history.
+        for index in (0..paths.len()).rev() {
+            let mut events = load_jsonl_path(&paths[index].1)?;
+            events.sort_by_key(|event| (event.ts.clone(), event.seq));
+            if let Some(position) = events.iter().position(|event| event.seq == seq) {
+                found = Some((index, events, position));
+                break;
+            }
+        }
+        let (index, target_day, position) = found.ok_or_else(|| {
+            ProbeXError::not_found(format!("Unknown work-memory event: {event_id}"))
+        })?;
+        let mut before_events = target_day[..position].to_vec();
+        for index in (0..index).rev() {
+            if before_events.len() >= before {
+                break;
+            }
+            let mut events = load_jsonl_path(&paths[index].1)?;
+            events.sort_by_key(|event| (event.ts.clone(), event.seq));
+            let need = before - before_events.len();
+            let start = events.len().saturating_sub(need);
+            let mut combined = events.split_off(start);
+            combined.extend(before_events);
+            before_events = combined;
+        }
+        if before_events.len() > before {
+            before_events = before_events.split_off(before_events.len() - before);
+        }
+        let mut after_events = target_day[position + 1..].to_vec();
+        for path in paths.iter().skip(index + 1) {
+            if after_events.len() >= after {
+                break;
+            }
+            let mut events = load_jsonl_path(&path.1)?;
+            events.sort_by_key(|event| (event.ts.clone(), event.seq));
+            let need = after - after_events.len();
+            after_events.extend(events.into_iter().take(need));
+        }
+        if after_events.len() > after {
+            after_events.truncate(after);
+        }
+        let before_count = before_events.len();
+        let after_count = after_events.len();
+        let mut events = before_events;
+        events.push(target_day[position].clone());
+        events.extend(after_events);
         Ok(json!({
-            "eventId": events[index].event_id,
-            "events": events[start..end],
-            "before": events[start..index].len(),
-            "after": events[index + 1..end].len(),
+            "eventId": target_day[position].event_id,
+            "events": events,
+            "before": before_count,
+            "after": after_count,
         }))
     }
 
     pub fn export(&self, board_id: &str) -> Result<String, ProbeXError> {
-        let events = load_events(&self.root, board_id)?;
+        let dir = self.root.join(BOARDS_DIR).join(board_id);
+        if !dir.exists() {
+            return Err(ProbeXError::not_found(format!("Unknown board: {board_id}")));
+        }
         let mut out = String::new();
-        for event in events {
-            out.push_str(&serde_json::to_string(&event).unwrap_or_default());
-            out.push('\n');
+        for (_, path) in event_paths_by_day(&dir) {
+            let mut events = load_jsonl_path(&path)?;
+            events.sort_by_key(|event| (event.ts.clone(), event.seq));
+            for event in events {
+                out.push_str(&serde_json::to_string(&event).unwrap_or_default());
+                out.push('\n');
+            }
         }
         Ok(out)
     }
@@ -1332,6 +1720,38 @@ impl WorkMemory {
             .join(BOARDS_DIR)
             .join(board_id)
             .join(format!("{date}.log"))
+    }
+
+    /// Attach a short, local-filesystem pointer to a board info object. Local
+    /// agents can grep the day file directly; the bounded pointer is what gets
+    /// injected into their instructions, while the structured tools remain
+    /// available for remote callers that cannot read this machine's files.
+    pub fn attach_grep_pointer(&self, board_id: &str, info: &mut Value) -> String {
+        let today = Local::now().format("%Y-%m-%d").to_string();
+        let today_file = self.day_file_path(board_id, &today);
+        let days = info["days"].as_u64().unwrap_or(0);
+        let resets = info["resets24h"].as_u64().unwrap_or(0);
+        let crashes = info["crashes24h"].as_u64().unwrap_or(0);
+        let last = info["latest"]["ts"]
+            .as_str()
+            .and_then(compact_local_time)
+            .unwrap_or_else(|| "none".into());
+        let today_display = today_file.display().to_string();
+        let pointer = format!(
+            "Work Memory {board_id}: {days}d, last {last}, resets/crashes 24h {resets}/{crashes}. Today: {today_display} (older days .log.gz: zgrep). Tags [dev]/[you]/[agent:*]/[event:*]; #seq is id. Grep it (grep -n \"<word>\" <file>); never read whole. Say when you used it."
+        );
+        let pointer: String = pointer.chars().take(400).collect();
+        info["todayDate"] = json!(today);
+        info["todayFile"] = json!(today_display);
+        info["olderDaysHint"] = json!(
+            "Older days are beside todayFile as YYYY-MM-DD.log.gz; search them with zgrep -n <pattern> <file.gz>."
+        );
+        info["lineFormat"] = json!("<timestamp> [dev|you|agent:*|event:*] #<seq> <text>");
+        info["grepHint"] = json!(
+            "Grep todayFile (for example: grep -n <pattern> <file>). Never read the whole file; cite #<seq> when you use a line."
+        );
+        info["grepPointer"] = json!(pointer);
+        pointer
     }
 
     /// Return a compact, grep-friendly day view. Reads the materialised
@@ -1440,63 +1860,129 @@ fn writer_loop(
     rx: mpsc::Receiver<Command>,
     dropped: Arc<AtomicU64>,
     errors: Arc<Mutex<Vec<String>>>,
+    summaries: Arc<Mutex<BTreeMap<String, BoardSummary>>>,
 ) {
     let _ = root;
     state.maintain_all();
-    while let Ok(command) = rx.recv() {
+    'outer: loop {
+        let Ok(first) = rx.recv() else {
+            break;
+        };
+        let mut command = Some(first);
+        while let Some(current) = command.take() {
+            let stop = state.handle_command(current, &dropped, &summaries);
+            if stop {
+                let _ = state.flush_daily();
+                break 'outer;
+            }
+            command = match rx.try_recv() {
+                Ok(next) => Some(next),
+                Err(mpsc::TryRecvError::Empty) => None,
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    let _ = state.flush_daily();
+                    break 'outer;
+                }
+            };
+        }
+        // Process a burst before flushing, so a busy serial line does not pay
+        // two open/flush cycles per line while an idle board is still durable
+        // as soon as its queue drains.
+        let _ = state.flush_daily();
+        publish_errors(&state, &errors);
+        state.publish_summaries(&summaries);
+    }
+    let _ = state.close_daily();
+    publish_errors(&state, &errors);
+    state.publish_summaries(&summaries);
+    state.write_index();
+}
+
+fn publish_errors(state: &WriterState, errors: &Mutex<Vec<String>>) {
+    let mut current = state.errors.values().cloned().collect::<Vec<_>>();
+    current.sort();
+    current.dedup();
+    *errors.lock().unwrap() = current;
+}
+
+impl WriterState {
+    fn publish_summaries(&mut self, published: &Mutex<BTreeMap<String, BoardSummary>>) {
+        if self.dirty_summaries.is_empty() {
+            return;
+        }
+        let mut target = published.lock().unwrap();
+        for board_id in std::mem::take(&mut self.dirty_summaries) {
+            if let Some(summary) = self.summaries.get(&board_id) {
+                target.insert(board_id, summary.clone());
+            } else {
+                target.remove(&board_id);
+            }
+        }
+    }
+
+    /// Handle one queued command. Returns true when the writer should stop.
+    fn handle_command(
+        &mut self,
+        command: Command,
+        dropped: &AtomicU64,
+        published: &Arc<Mutex<BTreeMap<String, BoardSummary>>>,
+    ) -> bool {
         match command {
             Command::Resolve { request, reply } => {
-                let _ = reply.send(state.resolve(request));
+                let _ = reply.send(self.resolve(request));
             }
             Command::Output(record) => {
                 if dropped.load(Ordering::Relaxed) > 0 {
-                    if let Some(board) = state.boards.get_mut(&record.board_id) {
+                    if let Some(board) = self.boards.get_mut(&record.board_id) {
                         *board.gaps.entry(record.session_id.clone()).or_default() +=
                             dropped.swap(0, Ordering::Relaxed);
                     }
                 }
-                state.output(record);
-                state.maybe_maintain();
+                self.output(record);
+                self.maybe_maintain();
             }
             Command::Input(record) => {
-                state.input(record);
-                state.maybe_maintain();
+                self.input(record);
+                self.maybe_maintain();
             }
             Command::Lifecycle(record) => {
-                state.lifecycle(record);
-                state.maybe_maintain();
+                self.lifecycle(record);
+                self.maybe_maintain();
             }
             Command::SetBoard { profile, reply } => {
-                let _ = reply.send(state.set_board(profile));
+                let result = self.set_board(profile);
+                self.publish_summaries(published);
+                let _ = reply.send(result);
             }
             Command::SetEnabled {
                 board_id,
                 enabled,
                 reply,
             } => {
-                let _ = reply.send(state.set_enabled(&board_id, enabled));
+                let _ = reply.send(self.set_enabled(&board_id, enabled));
             }
             Command::Clear { board_id, reply } => {
-                let _ = reply.send(state.clear(&board_id));
+                let result = self.clear(&board_id);
+                self.publish_summaries(published);
+                let _ = reply.send(result);
             }
             Command::FlushSession { session_id, reply } => {
-                let _ = reply.send(state.flush_session(&session_id));
+                let result = self
+                    .flush_session(&session_id)
+                    .and_then(|_| self.flush_daily());
+                self.publish_summaries(published);
+                let _ = reply.send(result);
             }
             Command::Flush { reply } => {
-                state.write_index();
-                let _ = reply.send(Ok(()));
+                let result = self.flush_daily();
+                self.write_index();
+                self.publish_summaries(published);
+                let _ = reply.send(result);
             }
-            Command::Shutdown => break,
+            Command::Shutdown => return true,
         }
-        let mut current = state.errors.values().cloned().collect::<Vec<_>>();
-        current.sort();
-        current.dedup();
-        *errors.lock().unwrap() = current;
+        false
     }
-    state.write_index();
-}
 
-impl WriterState {
     fn maybe_maintain(&mut self) {
         let ready = self
             .boards
@@ -1507,44 +1993,6 @@ impl WriterState {
         }
         for board in self.boards.values_mut() {
             board.writes_since_maintenance = 0;
-        }
-        let global_quota = DEFAULT_GLOBAL_QUOTA_BYTES;
-        let mut total = 0u64;
-        for board in self.boards.values() {
-            total = total.saturating_add(board_bytes(&self.board_dir(&board.profile.id)));
-        }
-        if total > global_quota {
-            let today = Local::now().format("%Y-%m-%d").to_string();
-            let mut oldest: Vec<(String, String, String, u64)> = Vec::new();
-            for board in self.boards.values() {
-                let dir = self.board_dir(&board.profile.id);
-                if let Ok(entries) = std::fs::read_dir(&dir) {
-                    for entry in entries.flatten() {
-                        let name = entry.file_name().to_string_lossy().into_owned();
-                        let day = day_of_file_name(&name);
-                        if let Some(day) = day {
-                            if day != today {
-                                oldest.push((
-                                    day.to_string(),
-                                    board.profile.id.clone(),
-                                    entry.path().display().to_string(),
-                                    entry.metadata().map(|m| m.len()).unwrap_or(0),
-                                ));
-                            }
-                        }
-                    }
-                }
-            }
-            oldest.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.2.cmp(&b.2)));
-            for (_day, board_id, path, bytes) in oldest {
-                if total <= global_quota {
-                    break;
-                }
-                if std::fs::remove_file(&path).is_ok() {
-                    total = total.saturating_sub(bytes);
-                    record_deletion(&self.board_dir(&board_id), "global_quota", Path::new(&path));
-                }
-            }
         }
         self.maintain_all();
     }
@@ -1643,6 +2091,61 @@ fn private_open(path: &Path) -> Result<File, String> {
     options.open(path).map_err(|e| e.to_string())
 }
 
+fn private_create(path: &Path) -> Result<File, String> {
+    let mut options = OpenOptions::new();
+    options.create(true).truncate(true).write(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    options.open(path).map_err(|e| e.to_string())
+}
+
+fn ensure_private_dir(path: &Path) -> std::io::Result<()> {
+    let mut builder = std::fs::DirBuilder::new();
+    builder.recursive(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    builder.create(path)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        // Best effort for pre-existing directories created by older builds.
+        let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700));
+    }
+    Ok(())
+}
+
+fn write_private_atomic(path: &Path, contents: &[u8]) -> std::io::Result<()> {
+    if let Some(parent) = path.parent() {
+        ensure_private_dir(parent)?;
+    }
+    let file_name = path
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "file".into());
+    let tmp = path.with_file_name(format!(
+        ".{file_name}.{}.{}.tmp",
+        std::process::id(),
+        rand::random::<u32>()
+    ));
+    let result = (|| -> std::result::Result<(), String> {
+        let mut file = private_create(&tmp)?;
+        file.write_all(contents).map_err(|e| e.to_string())?;
+        file.sync_all().map_err(|e| e.to_string())?;
+        drop(file);
+        std::fs::rename(&tmp, path).map_err(|e| e.to_string())
+    })();
+    if result.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+    result.map_err(std::io::Error::other)
+}
+
 fn now_iso() -> String {
     Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
 }
@@ -1653,6 +2156,14 @@ fn parse_ts(value: &str) -> Option<DateTime<Utc>> {
         .map(|value| value.with_timezone(&Utc))
 }
 
+fn compact_local_time(value: &str) -> Option<String> {
+    parse_ts(value).map(|ts| {
+        ts.with_timezone(&Local)
+            .format("%Y-%m-%d %H:%M")
+            .to_string()
+    })
+}
+
 fn local_date(ts: &str) -> Option<String> {
     parse_ts(ts).map(|value| value.with_timezone(&Local).date_naive().to_string())
 }
@@ -1661,6 +2172,10 @@ fn date_in_range(ts: &str, from: Option<&str>, to: Option<&str>) -> bool {
     let fallback = &ts[..ts.len().min(10)];
     let date = local_date(ts).unwrap_or_else(|| fallback.to_string());
     from.is_none_or(|from| date.as_str() >= from) && to.is_none_or(|to| date.as_str() <= to)
+}
+
+fn day_in_range(day: &str, from: Option<&str>, to: Option<&str>) -> bool {
+    from.is_none_or(|from| day >= from) && to.is_none_or(|to| day <= to)
 }
 
 fn is_valid_board_id(value: &str) -> bool {
@@ -1884,14 +2399,18 @@ fn load_day_jsonl(dir: &Path, date: &str) -> Result<Vec<WorkMemoryEvent>, ProbeX
     } else {
         return Ok(Vec::new());
     };
+    load_jsonl_path(&path)
+}
+
+fn load_jsonl_path(path: &Path) -> Result<Vec<WorkMemoryEvent>, ProbeXError> {
     let reader: Box<dyn BufRead> =
         if path.extension().and_then(|value| value.to_str()) == Some("gz") {
             Box::new(BufReader::new(GzDecoder::new(
-                File::open(&path).map_err(|error| ProbeXError::app(error.to_string()))?,
+                File::open(path).map_err(|error| ProbeXError::app(error.to_string()))?,
             )))
         } else {
             Box::new(BufReader::new(
-                File::open(&path).map_err(|error| ProbeXError::app(error.to_string()))?,
+                File::open(path).map_err(|error| ProbeXError::app(error.to_string()))?,
             ))
         };
     let mut events = Vec::new();
@@ -1904,51 +2423,40 @@ fn load_day_jsonl(dir: &Path, date: &str) -> Result<Vec<WorkMemoryEvent>, ProbeX
     Ok(events)
 }
 
+/// One JSONL archive per local day. If an interrupted compaction left both the
+/// plain and `.gz` copies behind, prefer the plain file instead of loading the
+/// same events twice.
+fn event_paths_by_day(dir: &Path) -> Vec<(String, PathBuf)> {
+    let mut paths: BTreeMap<String, (bool, PathBuf)> = BTreeMap::new();
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if let Some(day) = name.strip_suffix(".jsonl") {
+                paths.insert(day.to_string(), (true, entry.path()));
+            } else if let Some(day) = name.strip_suffix(".jsonl.gz") {
+                paths
+                    .entry(day.to_string())
+                    .or_insert((false, entry.path()));
+            }
+        }
+    }
+    paths
+        .into_iter()
+        .map(|(day, (_, path))| (day, path))
+        .collect()
+}
+
 fn load_events(root: &Path, board_id: &str) -> Result<Vec<WorkMemoryEvent>, ProbeXError> {
     let dir = root.join(BOARDS_DIR).join(board_id);
     if !dir.exists() {
         return Err(ProbeXError::not_found(format!("Unknown board: {board_id}")));
     }
-    let mut paths = Vec::new();
-    if let Ok(entries) = std::fs::read_dir(&dir) {
-        for entry in entries.flatten() {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            if name.ends_with(".jsonl") || name.ends_with(".jsonl.gz") {
-                paths.push(entry.path());
-            }
-        }
-    }
-    paths.sort();
     let mut events = Vec::new();
-    for path in paths {
-        let reader: Box<dyn BufRead> = if path.extension().and_then(|v| v.to_str()) == Some("gz") {
-            Box::new(BufReader::new(GzDecoder::new(
-                File::open(&path).map_err(|e| ProbeXError::app(e.to_string()))?,
-            )))
-        } else {
-            Box::new(BufReader::new(
-                File::open(&path).map_err(|e| ProbeXError::app(e.to_string()))?,
-            ))
-        };
-        for line in reader.lines() {
-            let Ok(line) = line else { continue };
-            if let Ok(event) = serde_json::from_str::<WorkMemoryEvent>(&line) {
-                events.push(event);
-            }
-        }
+    for (_, path) in event_paths_by_day(&dir) {
+        events.extend(load_jsonl_path(&path)?);
     }
     events.sort_by_key(|event| (event.ts.clone(), event.seq));
     Ok(events)
-}
-
-fn max_sequence(dir: &Path) -> Option<u64> {
-    let board_id = dir.file_name()?.to_string_lossy();
-    let root = dir.parent()?.parent()?;
-    load_events(root, &board_id)
-        .ok()?
-        .into_iter()
-        .map(|e| e.seq)
-        .max()
 }
 
 fn parse_event_id(value: &str) -> Option<(&str, u64)> {
@@ -2001,11 +2509,14 @@ fn compact_closed_days(dir: &Path) -> std::io::Result<()> {
         let path = entry.path();
         let target = dir.join(format!("{day}.{ext}.gz"));
         if target.exists() {
+            // A crash after rename can leave both copies. Keep the plain file:
+            // readers prefer it, and deleting it could drop a later line if the
+            // local clock moved back to a day that had already been archived.
             continue;
         }
         let temp = dir.join(format!("{day}.{ext}.gz.tmp"));
         let source = File::open(&path)?;
-        let output = File::create(&temp)?;
+        let output = private_create(&temp).map_err(std::io::Error::other)?;
         let mut encoder = GzEncoder::new(BufWriter::new(output), Compression::default());
         let mut reader = BufReader::new(source);
         std::io::copy(&mut reader, &mut encoder)?;
@@ -2024,73 +2535,99 @@ fn compact_closed_days(dir: &Path) -> std::io::Result<()> {
         } else {
             format!("{day}.log.manifest.json")
         };
-        write_atomic(
+        write_private_atomic(
             &dir.join(manifest_name),
             format!(
                 "{}\n",
                 serde_json::to_string_pretty(&manifest).unwrap_or_default()
             )
             .as_bytes(),
-        )
-        .map_err(|error| std::io::Error::other(error.message))?;
+        )?;
     }
     Ok(())
 }
 
-fn prune_retention(dir: &Path, retention_days: u32) -> std::io::Result<()> {
+fn prune_retention(dir: &Path, retention_days: u32) -> std::io::Result<bool> {
     let cutoff = Local::now().date_naive() - ChronoDuration::days(retention_days as i64);
-    let today = Local::now().date_naive();
+    let today = Local::now().date_naive().to_string();
     let mut removed = Vec::new();
-    for entry in std::fs::read_dir(dir)?.flatten() {
-        let path = entry.path();
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let day = day_of_file_name(&name).unwrap_or_default();
-        let Ok(date) = NaiveDate::parse_from_str(day, "%Y-%m-%d") else {
+    for (day, _bytes, paths) in archived_day_bundles(dir, &today) {
+        let Ok(date) = NaiveDate::parse_from_str(&day, "%Y-%m-%d") else {
             continue;
         };
-        if date < cutoff && date < today && std::fs::remove_file(&path).is_ok() {
-            removed.push(day.to_string());
-            let _ = std::fs::remove_file(dir.join(format!("{day}.manifest.json")));
-            let _ = std::fs::remove_file(dir.join(format!("{day}.log.manifest.json")));
+        if date < cutoff && remove_paths(&paths) > 0 {
+            removed.push(day);
         }
     }
     if !removed.is_empty() {
         record_deletion(dir, "retention", &PathBuf::from(removed.join(",")));
     }
-    Ok(())
+    Ok(!removed.is_empty())
 }
 
-fn enforce_board_quota(dir: &Path, quota: u64) -> std::io::Result<()> {
+fn enforce_board_quota(dir: &Path, quota: u64) -> std::io::Result<bool> {
     let today = Local::now().date_naive().to_string();
-    let mut archives: Vec<(String, u64)> = std::fs::read_dir(dir)?
-        .flatten()
-        .filter_map(|entry| {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            let is_archive = name.ends_with(".jsonl.gz")
-                || name.ends_with(".log.gz")
-                || ((name.ends_with(".jsonl") || name.ends_with(".log"))
-                    && !name.starts_with(&today));
-            is_archive.then(|| {
-                let size = entry.metadata().map(|meta| meta.len()).unwrap_or(0);
-                (entry.path().display().to_string(), size)
-            })
-        })
-        .collect();
     let mut total = board_bytes(dir);
     if total <= quota {
-        return Ok(());
+        return Ok(false);
     }
-    archives.sort_by(|a, b| a.0.cmp(&b.0));
-    for (path, bytes) in archives {
+    let mut removed = false;
+    for (day, _bytes, paths) in archived_day_bundles(dir, &today) {
         if total <= quota {
             break;
         }
-        if std::fs::remove_file(&path).is_ok() {
-            total = total.saturating_sub(bytes);
-            record_deletion(dir, "quota", Path::new(&path));
+        let freed = remove_paths(&paths);
+        if freed > 0 {
+            total = total.saturating_sub(freed);
+            record_deletion(dir, "quota", Path::new(&day));
+            removed = true;
         }
     }
-    Ok(())
+    Ok(removed)
+}
+
+fn archived_day_bundles(dir: &Path, today: &str) -> Vec<(String, u64, Vec<PathBuf>)> {
+    let mut bundles: BTreeMap<String, (u64, Vec<PathBuf>)> = BTreeMap::new();
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return Vec::new();
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let Some(day) = day_prefix(&name) else {
+            continue;
+        };
+        if day >= today || NaiveDate::parse_from_str(day, "%Y-%m-%d").is_err() {
+            continue;
+        }
+        let size = entry.metadata().map(|meta| meta.len()).unwrap_or(0);
+        let slot = bundles.entry(day.to_string()).or_default();
+        slot.0 = slot.0.saturating_add(size);
+        slot.1.push(path);
+    }
+    bundles
+        .into_iter()
+        .map(|(day, (bytes, paths))| (day, bytes, paths))
+        .collect()
+}
+
+fn day_prefix(name: &str) -> Option<&str> {
+    if name.len() > 11 && name.as_bytes().get(10) == Some(&b'.') {
+        Some(&name[..10])
+    } else {
+        None
+    }
+}
+
+fn remove_paths(paths: &[PathBuf]) -> u64 {
+    let mut freed = 0u64;
+    for path in paths {
+        let bytes = std::fs::metadata(path).map(|meta| meta.len()).unwrap_or(0);
+        if std::fs::remove_file(path).is_ok() {
+            freed = freed.saturating_add(bytes);
+        }
+    }
+    freed
 }
 
 fn record_deletion(dir: &Path, reason: &str, path: &Path) {
@@ -2100,11 +2637,8 @@ fn record_deletion(dir: &Path, reason: &str, path: &Path) {
         "reason": reason,
         "path": path.display().to_string(),
     });
-    let _ = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(dir.join("deletions.jsonl"))
-        .and_then(|mut file| writeln!(file, "{}", marker));
+    let _ = private_open(&dir.join("deletions.jsonl"))
+        .and_then(|mut file| writeln!(file, "{}", marker).map_err(|error| error.to_string()));
 }
 
 fn read_board(root: &Path, board_id: &str) -> Option<BoardProfile> {
@@ -2136,6 +2670,26 @@ mod tests {
             endpoint: endpoint.into(),
             ..Default::default()
         })
+    }
+
+    fn stored_event(board_id: &str, seq: u64, ts: &str, text: &str) -> WorkMemoryEvent {
+        WorkMemoryEvent {
+            v: 1,
+            seq,
+            event_id: format!("{board_id}:{seq}"),
+            ts: ts.into(),
+            board_id: board_id.into(),
+            session_id: Some("s1".into()),
+            channel: "serial".into(),
+            endpoint: "COM1".into(),
+            source: "device".into(),
+            kind: "output".into(),
+            actor: None,
+            text: text.into(),
+            capture_id: None,
+            raw_offset: None,
+            flags: vec![],
+        }
     }
 
     #[test]
@@ -2180,6 +2734,49 @@ mod tests {
                 .iter()
                 .any(|event| event["text"] == "reboot")
         );
+    }
+
+    #[test]
+    fn streaming_search_preserves_context_and_limit() {
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM17");
+        memory.record_output(OutputRecord {
+            board_id: board.id.clone(),
+            session_id: "s1".into(),
+            channel: "serial".into(),
+            endpoint: "COM17".into(),
+            text: "one\r\nhit-a\r\nafter-a\r\nhit-b\r\nafter-b\r\n".into(),
+            ..Default::default()
+        });
+        memory.flush().unwrap();
+
+        let one = memory
+            .search(SearchQuery {
+                board_id: board.id.clone(),
+                query: "hit".into(),
+                context: 1,
+                limit: 1,
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(one.len(), 1);
+        assert_eq!(one[0].event.text, "hit-a");
+        assert_eq!(one[0].before[0].text, "one");
+        assert_eq!(one[0].after[0].text, "after-a");
+
+        let both = memory
+            .search(SearchQuery {
+                board_id: board.id.clone(),
+                query: "hit".into(),
+                context: 1,
+                limit: 2,
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(both.len(), 2);
+        assert_eq!(both[1].event.text, "hit-b");
+        assert_eq!(both[1].before[0].text, "after-a");
+        assert_eq!(both[1].after[0].text, "after-b");
     }
 
     #[test]
@@ -2536,6 +3133,249 @@ mod tests {
         memory.flush().unwrap();
         memory.clear(&board.id).unwrap();
         assert!(memory.events(&board.id, None, None, 10).unwrap().is_empty());
+        assert_eq!(memory.info(&board.id).unwrap()["events"], 0);
+        memory.record_input(InputRecord {
+            board_id: board.id.clone(),
+            session_id: "s".into(),
+            channel: "serial".into(),
+            endpoint: "COM2".into(),
+            source: "human".into(),
+            text: "AT\r".into(),
+            ..Default::default()
+        });
+        memory.flush().unwrap();
+        assert_eq!(memory.info(&board.id).unwrap()["events"], 1);
         assert_eq!(memory.board(&board.id).unwrap().id, board.id);
+    }
+
+    #[test]
+    fn grep_pointer_is_short_and_names_today_file() {
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM13");
+        memory.record_output(OutputRecord {
+            board_id: board.id.clone(),
+            session_id: "s1".into(),
+            channel: "serial".into(),
+            endpoint: "COM13".into(),
+            text: "booting\r\nkernel panic\r\n".into(),
+            ..Default::default()
+        });
+        memory.flush().unwrap();
+        let mut info = memory.info(&board.id).unwrap();
+        let pointer = memory.attach_grep_pointer(&board.id, &mut info);
+        assert!(pointer.chars().count() <= 400, "{pointer}");
+        assert!(pointer.contains(".log"), "{pointer}");
+        assert!(pointer.contains("never read whole"), "{pointer}");
+        assert!(pointer.contains("resets/crashes 24h"), "{pointer}");
+        assert!(info["grepHint"].as_str().unwrap().contains("grep"));
+        let today_file = info["todayFile"].as_str().unwrap();
+        let text = std::fs::read_to_string(today_file).unwrap();
+        assert!(
+            text.contains("[dev]") && text.contains("kernel panic"),
+            "{text}"
+        );
+    }
+
+    #[test]
+    fn reset_and_failure_counts_ignore_ordinary_boot_text() {
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM19");
+        memory.record_output(OutputRecord {
+            board_id: board.id.clone(),
+            session_id: "s1".into(),
+            channel: "serial".into(),
+            endpoint: "COM19".into(),
+            text: "boot stage 1\r\nperipheral boot check ok\r\nU-Boot 2024.04\r\nkernel panic - not syncing\r\n"
+                .into(),
+            ..Default::default()
+        });
+        memory.flush().unwrap();
+        let info = memory.info(&board.id).unwrap();
+        assert_eq!(info["resets24h"], 1, "{info}");
+        assert_eq!(info["crashes24h"], 1, "{info}");
+    }
+
+    #[test]
+    fn timeline_pages_read_newest_days_first_and_ignore_duplicate_archives() {
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM14");
+        memory.flush().unwrap();
+        let dir = memory.root().join(BOARDS_DIR).join(&board.id);
+        let first_day = [
+            stored_event(&board.id, 1, "2020-01-01T00:00:01.000Z", "one"),
+            stored_event(&board.id, 2, "2020-01-01T00:00:02.000Z", "two"),
+            stored_event(&board.id, 3, "2020-01-01T00:00:03.000Z", "three"),
+        ];
+        let second_day = [
+            stored_event(&board.id, 4, "2020-01-02T00:00:01.000Z", "four"),
+            stored_event(&board.id, 5, "2020-01-02T00:00:02.000Z", "five"),
+            stored_event(&board.id, 6, "2020-01-02T00:00:03.000Z", "six"),
+        ];
+        for (day, events) in [("2020-01-01", first_day), ("2020-01-02", second_day)] {
+            let body = events
+                .iter()
+                .map(|event| serde_json::to_string(event).unwrap())
+                .collect::<Vec<_>>()
+                .join("\n")
+                + "\n";
+            std::fs::write(dir.join(format!("{day}.jsonl")), &body).unwrap();
+            std::fs::write(dir.join(format!("{day}.jsonl.gz")), b"duplicate archive").unwrap();
+        }
+
+        let latest = memory.events(&board.id, None, None, 2).unwrap();
+        assert_eq!(
+            latest.iter().map(|event| event.seq).collect::<Vec<_>>(),
+            vec![5, 6]
+        );
+        let older = memory.events_before(&board.id, 5, None, None, 2).unwrap();
+        assert_eq!(
+            older.iter().map(|event| event.seq).collect::<Vec<_>>(),
+            vec![3, 4]
+        );
+        let first = memory
+            .events(&board.id, Some("2020-01-01"), Some("2020-01-01"), 10)
+            .unwrap();
+        assert_eq!(
+            first.iter().map(|event| event.seq).collect::<Vec<_>>(),
+            vec![1, 2, 3]
+        );
+        // Direct fixture writes bypass the writer's cache; reopening verifies
+        // that startup summary construction ignores the stray .gz duplicate.
+        memory.close();
+        drop(memory);
+        let memory = WorkMemory::open_with_capacity(_dir.path(), 1024).unwrap();
+        let info = memory.info(&board.id).unwrap();
+        assert_eq!(
+            info["events"], 6,
+            "a stray .gz beside .jsonl must not double-count"
+        );
+    }
+
+    #[test]
+    fn context_window_crosses_day_files_in_chunks() {
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM18");
+        memory.flush().unwrap();
+        let dir = memory.root().join(BOARDS_DIR).join(&board.id);
+        let days = [
+            ("2020-01-01", [1u64, 2, 3]),
+            ("2020-01-02", [4, 5, 6]),
+            ("2020-01-03", [7, 8, 9]),
+        ];
+        for (day, seqs) in days {
+            let body = seqs
+                .into_iter()
+                .map(|seq| {
+                    serde_json::to_string(&stored_event(
+                        &board.id,
+                        seq,
+                        &format!("{day}T00:00:0{seq}.000Z"),
+                        &format!("event {seq}"),
+                    ))
+                    .unwrap()
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+                + "\n";
+            std::fs::write(dir.join(format!("{day}.jsonl")), body).unwrap();
+        }
+
+        let context = memory.context(&format!("{}:5", board.id), 2, 2).unwrap();
+        let seqs = context["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|event| event["seq"].as_u64().unwrap())
+            .collect::<Vec<_>>();
+        assert_eq!(seqs, vec![3, 4, 5, 6, 7]);
+        assert_eq!(context["before"], 2);
+        assert_eq!(context["after"], 2);
+
+        let exported = memory.export(&board.id).unwrap();
+        let lines = exported.lines().collect::<Vec<_>>();
+        assert_eq!(lines.len(), 9);
+        assert!(lines[0].contains("\"seq\":1"));
+        assert!(lines[8].contains("\"seq\":9"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn work_memory_files_and_archives_are_private() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM15");
+        memory.record_output(OutputRecord {
+            board_id: board.id.clone(),
+            session_id: "s1".into(),
+            channel: "serial".into(),
+            endpoint: "COM15".into(),
+            text: "secret-containing output\r\n".into(),
+            ..Default::default()
+        });
+        memory.flush().unwrap();
+        let dir = memory.root().join(BOARDS_DIR).join(&board.id);
+        let today = Local::now().format("%Y-%m-%d").to_string();
+        for name in [format!("{today}.jsonl"), format!("{today}.log")] {
+            let mode = std::fs::metadata(dir.join(&name))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o777;
+            assert_eq!(mode, 0o600, "{name}");
+        }
+
+        let event = stored_event(&board.id, 1, "2020-01-01T00:00:00.000Z", "old line");
+        std::fs::write(
+            dir.join("2020-01-01.jsonl"),
+            format!("{}\n", serde_json::to_string(&event).unwrap()),
+        )
+        .unwrap();
+        std::fs::write(dir.join("2020-01-01.log"), "old line\n").unwrap();
+        compact_closed_days(&dir).unwrap();
+        for name in [
+            "2020-01-01.jsonl.gz",
+            "2020-01-01.log.gz",
+            "2020-01-01.manifest.json",
+            "2020-01-01.log.manifest.json",
+        ] {
+            let mode = std::fs::metadata(dir.join(name))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o777;
+            assert_eq!(mode, 0o600, "{name}");
+        }
+    }
+
+    #[test]
+    fn quota_removes_complete_closed_day_bundles() {
+        let (memory, _dir) = memory();
+        let board = board(&memory, "COM16");
+        memory.flush().unwrap();
+        let dir = memory.root().join(BOARDS_DIR).join(&board.id);
+        let today = Local::now().format("%Y-%m-%d").to_string();
+        for name in [
+            "2020-01-01.jsonl.gz".to_string(),
+            "2020-01-01.log.gz".to_string(),
+            "2020-01-01.manifest.json".to_string(),
+            "2020-01-01.log.manifest.json".to_string(),
+        ] {
+            std::fs::write(dir.join(name), b"old").unwrap();
+        }
+        std::fs::write(dir.join(format!("{today}.log")), b"today").unwrap();
+        enforce_board_quota(&dir, 1).unwrap();
+        for name in [
+            "2020-01-01.jsonl.gz",
+            "2020-01-01.log.gz",
+            "2020-01-01.manifest.json",
+            "2020-01-01.log.manifest.json",
+        ] {
+            assert!(
+                !dir.join(name).exists(),
+                "{name} must be removed as one bundle"
+            );
+        }
+        assert!(dir.join(format!("{today}.log")).exists());
     }
 }

@@ -15,6 +15,9 @@
 //!   changes the tty's termios behind our back.
 //! * Ports are opened exclusively (TIOCEXCL on Unix, exclusive by default on
 //!   Windows), so an external agent cannot open a port the app already holds.
+//! * Windows serial handles are never inheritable. Child processes started by
+//!   the app (WebView2 helpers, agent CLIs, MCP servers) must not keep a COM
+//!   port open after the owning session or app exits.
 
 use std::io::{ErrorKind, Read, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -25,6 +28,9 @@ use std::time::{Duration, Instant};
 use probex_domain::{ErrorCode, ProbeXError};
 use serde::{Deserialize, Serialize};
 use serialport::{DataBits, FlowControl, Parity, SerialPort, StopBits};
+
+#[cfg(windows)]
+use std::os::windows::io::{AsRawHandle, FromRawHandle, RawHandle};
 
 const READ_TIMEOUT: Duration = Duration::from_millis(20);
 const READ_BUFFER: usize = 64 * 1024;
@@ -87,7 +93,7 @@ pub type SerialSink = Box<dyn FnMut(SerialEvent) + Send + 'static>;
 /// An open serial port with a running reader.
 pub struct SerialLink {
     options: SerialOptions,
-    writer: Mutex<Box<dyn SerialPort>>,
+    writer: Mutex<Option<Box<dyn SerialPort>>>,
     stop: Arc<AtomicBool>,
     reader: Mutex<Option<JoinHandle<()>>>,
 }
@@ -228,6 +234,54 @@ fn write_bytes<W: Write + ?Sized>(port: &mut W, bytes: &[u8]) -> Result<usize, P
     Ok(bytes.len())
 }
 
+#[cfg(windows)]
+fn make_handle_non_inheritable(handle: RawHandle) -> std::io::Result<()> {
+    use windows_sys::Win32::Foundation::{SetHandleInformation, HANDLE_FLAG_INHERIT};
+
+    if unsafe { SetHandleInformation(handle as _, HANDLE_FLAG_INHERIT, 0) } == 0 {
+        return Err(std::io::Error::last_os_error());
+    }
+    Ok(())
+}
+
+/// Duplicate the port for the reader thread without marking the new handle
+/// inheritable. `serialport`'s own `try_clone()` passes `bInheritHandle=TRUE`
+/// to `DuplicateHandle`, which lets WebView2 or an agent/MCP child inherit the
+/// COM handle and keep the port occupied after ProbeTerm exits.
+#[cfg(windows)]
+fn duplicate_port_non_inheritable(
+    port: &serialport::COMPort,
+) -> std::io::Result<serialport::COMPort> {
+    use windows_sys::Win32::Foundation::{
+        DuplicateHandle, DUPLICATE_SAME_ACCESS, HANDLE, INVALID_HANDLE_VALUE,
+    };
+    use windows_sys::Win32::System::Threading::GetCurrentProcess;
+
+    let process = unsafe { GetCurrentProcess() };
+    let mut duplicate: HANDLE = INVALID_HANDLE_VALUE;
+    let duplicated = unsafe {
+        DuplicateHandle(
+            process,
+            port.as_raw_handle() as HANDLE,
+            process,
+            &mut duplicate,
+            0,
+            0,
+            DUPLICATE_SAME_ACCESS,
+        )
+    };
+    if duplicated == 0 {
+        return Err(std::io::Error::last_os_error());
+    }
+
+    let mut cloned = unsafe { serialport::COMPort::from_raw_handle(duplicate as RawHandle) };
+    make_handle_non_inheritable(duplicate as RawHandle)?;
+    cloned
+        .set_timeout(READ_TIMEOUT)
+        .map_err(|error| std::io::Error::other(error.to_string()))?;
+    Ok(cloned)
+}
+
 impl SerialLink {
     /// Open the port and start reading. Events go to `sink` from a background
     /// thread until [`SerialLink::close`] or a link failure.
@@ -254,19 +308,53 @@ impl SerialLink {
             .timeout(READ_TIMEOUT);
 
         #[cfg(unix)]
-        let mut port: Box<dyn SerialPort> = {
+        let (mut port, reader_port): (Box<dyn SerialPort>, Box<dyn SerialPort>) = {
             let mut tty = builder
                 .open_native()
                 .map_err(|e| describe_open_error(&port_name, &e))?;
             // Explicit even though it's the default: another program (or an
             // external agent) must not be able to open a port we hold.
             let _ = tty.set_exclusive(true);
-            Box::new(tty)
+            let reader = tty.try_clone().map_err(|e| {
+                ProbeXError::new(
+                    ErrorCode::DeviceError,
+                    format!("Cannot clone serial handle: {e}"),
+                )
+            })?;
+            (Box::new(tty), reader)
         };
-        #[cfg(not(unix))]
-        let mut port: Box<dyn SerialPort> = builder
-            .open()
-            .map_err(|e| describe_open_error(&port_name, &e))?;
+        #[cfg(windows)]
+        let (mut port, reader_port): (Box<dyn SerialPort>, Box<dyn SerialPort>) = {
+            let tty = builder
+                .open_native()
+                .map_err(|e| describe_open_error(&port_name, &e))?;
+            make_handle_non_inheritable(tty.as_raw_handle()).map_err(|e| {
+                ProbeXError::new(
+                    ErrorCode::DeviceError,
+                    format!("Cannot protect serial handle: {e}"),
+                )
+            })?;
+            let reader = duplicate_port_non_inheritable(&tty).map_err(|e| {
+                ProbeXError::new(
+                    ErrorCode::DeviceError,
+                    format!("Cannot duplicate serial handle: {e}"),
+                )
+            })?;
+            (Box::new(tty), Box::new(reader))
+        };
+        #[cfg(not(any(unix, windows)))]
+        let (mut port, reader_port): (Box<dyn SerialPort>, Box<dyn SerialPort>) = {
+            let port = builder
+                .open()
+                .map_err(|e| describe_open_error(&port_name, &e))?;
+            let reader = port.try_clone().map_err(|e| {
+                ProbeXError::new(
+                    ErrorCode::DeviceError,
+                    format!("Cannot clone serial handle: {e}"),
+                )
+            })?;
+            (port, reader)
+        };
 
         // Same order and default as the Python engine: drive the lines to the
         // configured level (low unless asked otherwise) right after open.
@@ -292,12 +380,6 @@ impl SerialLink {
             }
         }
 
-        let reader_port = port.try_clone().map_err(|e| {
-            ProbeXError::new(
-                ErrorCode::DeviceError,
-                format!("Cannot clone serial handle: {e}"),
-            )
-        })?;
         let stop_flag = Arc::new(AtomicBool::new(false));
         for note in notices {
             sink(SerialEvent::Notice(note));
@@ -305,7 +387,7 @@ impl SerialLink {
 
         let link = Arc::new(Self {
             options: options.clone(),
-            writer: Mutex::new(port),
+            writer: Mutex::new(Some(port)),
             stop: stop_flag.clone(),
             reader: Mutex::new(None),
         });
@@ -328,24 +410,31 @@ impl SerialLink {
         !self.stop.load(Ordering::SeqCst)
     }
 
+    fn closed_error(&self) -> ProbeXError {
+        ProbeXError::new(
+            ErrorCode::SessionNotConnected,
+            format!("Serial port {} is not open", self.options.port),
+        )
+    }
+
     /// Submit all bytes without waiting for the transmit queue to drain.
     /// Callers serialise frames with the session write lock; this only guards
     /// the OS handle.
     pub fn write_all(&self, bytes: &[u8]) -> Result<usize, ProbeXError> {
         if !self.is_open() {
-            return Err(ProbeXError::new(
-                ErrorCode::SessionNotConnected,
-                format!("Serial port {} is not open", self.options.port),
-            ));
+            return Err(self.closed_error());
         }
-        let mut port = self.writer.lock().unwrap();
+        let mut writer = self.writer.lock().unwrap();
+        let port = writer.as_mut().ok_or_else(|| self.closed_error())?;
         write_bytes(port.as_mut(), bytes)
     }
 
     /// Explicit transmit drain for file-transfer protocol boundaries only.
     /// On Windows this can wait indefinitely when flow control blocks output.
     pub fn flush(&self) -> Result<(), ProbeXError> {
-        self.writer.lock().unwrap().flush().map_err(|e| {
+        let mut writer = self.writer.lock().unwrap();
+        let port = writer.as_mut().ok_or_else(|| self.closed_error())?;
+        port.flush().map_err(|e| {
             ProbeXError::new(ErrorCode::DeviceError, format!("Serial flush failed: {e}"))
         })
     }
@@ -353,19 +442,22 @@ impl SerialLink {
     /// Hold the serial BREAK condition for `duration`, then release it.
     pub fn send_break(&self, duration: std::time::Duration) -> Result<(), ProbeXError> {
         if !self.is_open() {
-            return Err(ProbeXError::new(
-                ErrorCode::SessionNotConnected,
-                format!("Serial port {} is not open", self.options.port),
-            ));
+            return Err(self.closed_error());
         }
-        self.writer.lock().unwrap().set_break().map_err(|error| {
-            ProbeXError::new(
-                ErrorCode::DeviceError,
-                format!("Cannot start serial BREAK: {error}"),
-            )
-        })?;
+        {
+            let mut writer = self.writer.lock().unwrap();
+            let port = writer.as_mut().ok_or_else(|| self.closed_error())?;
+            port.set_break().map_err(|error| {
+                ProbeXError::new(
+                    ErrorCode::DeviceError,
+                    format!("Cannot start serial BREAK: {error}"),
+                )
+            })?;
+        }
         std::thread::sleep(duration.min(std::time::Duration::from_secs(5)));
-        self.writer.lock().unwrap().clear_break().map_err(|error| {
+        let mut writer = self.writer.lock().unwrap();
+        let port = writer.as_mut().ok_or_else(|| self.closed_error())?;
+        port.clear_break().map_err(|error| {
             ProbeXError::new(
                 ErrorCode::DeviceError,
                 format!("Cannot release serial BREAK: {error}"),
@@ -374,7 +466,8 @@ impl SerialLink {
     }
 
     pub fn set_modem_lines(&self, dtr: Option<bool>, rts: Option<bool>) -> Result<(), ProbeXError> {
-        let mut port = self.writer.lock().unwrap();
+        let mut writer = self.writer.lock().unwrap();
+        let port = writer.as_mut().ok_or_else(|| self.closed_error())?;
         if let Some(level) = dtr {
             port.write_data_terminal_ready(level).map_err(|e| {
                 ProbeXError::new(ErrorCode::DeviceError, format!("Cannot set DTR: {e}"))
@@ -397,6 +490,33 @@ impl SerialLink {
         if let Some(handle) = handle {
             if handle.thread().id() != std::thread::current().id() {
                 let _ = handle.join();
+            }
+        }
+        // Close the primary OS handle now rather than waiting for every
+        // Arc<SerialLink> (in-flight transfer, API call, etc.) to drop. A
+        // short bound covers an active write while still letting close finish
+        // if a Windows flush is blocked by hardware flow control.
+        let deadline = Instant::now() + Duration::from_millis(250);
+        loop {
+            match self.writer.try_lock() {
+                Ok(mut writer) => {
+                    let _ = writer.take();
+                    break;
+                }
+                Err(std::sync::TryLockError::Poisoned(poisoned)) => {
+                    let _ = poisoned.into_inner().take();
+                    break;
+                }
+                Err(std::sync::TryLockError::WouldBlock) if Instant::now() < deadline => {
+                    std::thread::sleep(Duration::from_millis(2));
+                }
+                Err(std::sync::TryLockError::WouldBlock) => {
+                    tracing::warn!(
+                        port = %self.options.port,
+                        "serial writer is still busy during close; the handle will release when active I/O returns"
+                    );
+                    break;
+                }
             }
         }
     }

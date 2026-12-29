@@ -192,6 +192,8 @@ Knowledge 文档和下载的 GGUF 模型属于用户数据，不参与运行期�
 
 Work Memory 按板卡保存归一化时间线，包括设备输出、人工输入、Agent 输入、连接、复位和故障事件。它与无损捕获分开：暂停 Work Memory 不会停止终端捕获。
 
+事件以结构化 JSONL 保存，同时按天生成紧凑、grep 友好的 `.log` 文件；更早的日期会压缩成 `.log.gz`。本地 Agent 会收到不超过 400 字符的当天文件指针，直接用 `grep` / `zgrep` 查询，不需要把整份历史放进上下文；远程 Agent 无法读取本机文件，因此继续使用 `work_memory_search`、`work_memory_context` 和 `work_memory_day` 等结构化工具。密码、隐藏输入和常见令牌会在写入前脱敏，文件和归档保持私有权限。
+
 ![Work Memory 界面](docs/images/usage/work-memory.png)
 
 在 Assistant 的 **Memory** 视图中可以：
@@ -203,7 +205,7 @@ Work Memory 按板卡保存归一化时间线，包括设备输出、人工输�
 - **Export** 导出 JSON Lines，**Open folder** 打开存储目录。
 - **Clear…** 清除该板卡的 Work Memory 事件；原始捕获和审计日志不会被删除。
 
-Work Memory 使用独立的保留策略，默认保留 90 天并限制总占用规模；它不参与运行期日志的 30 天自动清理。
+Work Memory 使用独立的保留策略，默认保留 90 天，单板默认 1 GiB、全局 5 GiB；超出配额时按完整日期包删除最旧记录。它不参与运行期日志的 30 天自动清理。
 
 ## 串口调试常用能力
 
@@ -273,7 +275,7 @@ Windows 便携版目录中存在 `ProbeTerm.portable` 时，配置、WebView 数
 ![关于 ProbeTerm 与检查更新](docs/images/usage/about-update.png)
 
 1. 选择 `Help > Check for Updates…`。
-2. ProbeTerm 从 GitHub Releases 读取签名更新清单 `latest.json`。当前版本为最新版时会显示当前版本已是最新（例如 `ProbeTerm v1.0.0 is up to date.`）。
+2. ProbeTerm 从 GitHub Releases 读取签名更新清单 `latest.json`。当前版本为最新版时会显示当前版本已是最新（例如 `ProbeTerm v1.0.1 is up to date.`）。
 3. 有新版本时，About 页面和启动后的更新提示卡片会显示版本、发布说明和 **Update now**。
 4. 点击 **Update now** 并确认。应用会显示下载进度，验证安装包签名，然后启动安装并重启。
 

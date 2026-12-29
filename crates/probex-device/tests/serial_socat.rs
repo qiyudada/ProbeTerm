@@ -113,16 +113,30 @@ fn round_trip_and_release() {
             .count()
     };
     assert!(held() >= 1);
+    let lingering = link.clone();
     let started = Instant::now();
     link.close();
     assert!(
         started.elapsed() < Duration::from_secs(2),
         "close must be prompt"
     );
-    drop(link);
     assert_eq!(
         held(),
         0,
-        "all handles to the port must be released after close"
+        "all handles to the port must be released after close, even while an Arc remains"
     );
+    assert!(link.write_all(b"AT").is_err(), "closed link rejects writes");
+
+    // The port must be immediately reusable without waiting for `lingering`.
+    let reopened = SerialLink::open(
+        SerialOptions {
+            port: pair.a.clone(),
+            ..Default::default()
+        },
+        Box::new(|_| {}),
+    )
+    .expect("port must reopen immediately after close");
+    reopened.close();
+    drop(lingering);
+    drop(link);
 }

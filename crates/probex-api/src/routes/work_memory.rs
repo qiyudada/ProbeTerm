@@ -68,19 +68,8 @@ fn attach_local_pointer(info: &mut Value, state: &ApiState, board_id: &str, call
         return;
     }
     let Ok(store) = memory(state) else { return };
-    let today = chrono::Local::now().format("%Y-%m-%d").to_string();
-    let today_file = store.day_file_path(board_id, &today).display().to_string();
-    info["todayDate"] = json!(today);
-    info["todayFile"] = json!(today_file);
-    info["grepHint"] = json!(
-        "For local history, grep todayFile (for example: grep -n <pattern> <file>). Never read the whole file; cite #<seq> when you use a line."
-    );
+    store.attach_grep_pointer(board_id, info);
     info["dayTextTool"] = json!("work_memory_day");
-    let pointer_text = format!(
-        "Work Memory board {board_id}: {} days, {} resets/24h, {} crashes/24h. Today: {today_file} — grep this file, never read it whole; #seq is the event id.",
-        info["days"], info["resets24h"], info["crashes24h"]
-    );
-    info["grepPointer"] = json!(pointer_text.chars().take(400).collect::<String>());
 }
 
 fn require_master(caller: &Caller) -> Result<(), ApiError> {

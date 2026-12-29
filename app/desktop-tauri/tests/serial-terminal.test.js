@@ -822,3 +822,124 @@ test('the compact Log Shield button shows its held count inside the same icon bo
   assert.equal(classes.has('compact-count:hidden'), false);
   assert.match(button.title, /Holding 23 background log lines/);
 });
+
+async function bootWithFakeSessionTerminals() {
+  const probe = await boot();
+  probe.read('state.profile.settings.scrollback = 30000');
+  probe.sandbox.FitAddon = null;
+  probe.sandbox.WebglAddon = null;
+  probe.sandbox.CanvasAddon = null;
+  probe.sandbox.ResizeObserver = null;
+  probe.sandbox.__terms = [];
+  probe.sandbox.Terminal = class {
+    constructor(options = {}) {
+      this.options = { ...options };
+      this.rows = 24;
+      this.cols = 80;
+      this.buffer = {
+        active: {
+          length: 0, baseY: 0, cursorY: 0, viewportY: 0,
+          getLine() { return null; },
+        },
+      };
+      this.writeParsedHandler = null;
+      probe.sandbox.__terms.push(this);
+    }
+    onRender() {}
+    onResize() {}
+    onScroll() {}
+    onWriteParsed(handler) { this.writeParsedHandler = handler; }
+    open() {}
+    loadAddon() {}
+    onData() {}
+    onSelectionChange() {}
+    attachCustomKeyEventHandler() {}
+    focus() {}
+    write() {}
+    writeln() {}
+    dispose() {}
+    emitWriteParsed() { this.writeParsedHandler?.(); }
+  };
+  probe.read(`
+    state.sessionsCache = [
+      { sessionId: 'serial-a', type: 'serial', port: 'COM1', state: 'connected' },
+      { sessionId: 'serial-b', type: 'serial', port: 'COM2', state: 'connected' },
+      { sessionId: 'serial-c', type: 'serial', port: 'COM3', state: 'connected' },
+    ];
+  `);
+  for (const [sessionId, port] of [['serial-a', 'COM1'], ['serial-b', 'COM2'], ['serial-c', 'COM3']]) {
+    probe.call('createSessionTerminal', sessionId, port);
+  }
+  return probe;
+}
+
+test('every open session terminal keeps the configured capacity and reserve', async (t) => {
+  const probe = await bootWithFakeSessionTerminals();
+  t.after(() => probe.cleanup());
+
+  assert.deepEqual(
+    JSON.parse(probe.read('JSON.stringify(__terms.map((term) => term.options.scrollback))')),
+    [33000, 33000, 33000],
+    'background terminals must not be created with a reduced hidden-only cap',
+  );
+
+  probe.read(`state.sessionId = 'serial-a'; activateSessionTerminal('serial-a')`);
+  assert.deepEqual(
+    JSON.parse(probe.read('JSON.stringify(__terms.map((term) => term.options.scrollback))')),
+    [33000, 33000, 33000],
+  );
+
+  probe.read(`state.sessionId = 'serial-b'; activateSessionTerminal('serial-b')`);
+  assert.deepEqual(
+    JSON.parse(probe.read('JSON.stringify(__terms.map((term) => term.options.scrollback))')),
+    [33000, 33000, 33000],
+    'switching ports must neither shrink the previous terminal nor drop the active reserve',
+  );
+});
+
+test('a background port crossing the buffer limit prompts and queues behind the current dialog', async (t) => {
+  const probe = await bootWithFakeSessionTerminals();
+  t.after(() => probe.cleanup());
+
+  probe.read(`state.sessionId = 'serial-a'; activateSessionTerminal('serial-a')`);
+  probe.read(`
+    __terms[1].buffer.active.length = 30001;
+    __terms[1].emitWriteParsed();
+  `);
+  assert.equal(probe.read('state.terminalBufferOverflow.sessionId'), 'serial-b',
+    'an inactive port reaching its limit must raise the overflow dialog while another port is viewed');
+
+  probe.read(`
+    __terms[2].buffer.active.length = 30001;
+    __terms[2].emitWriteParsed();
+  `);
+  assert.deepEqual(
+    JSON.parse(probe.read('JSON.stringify(state.terminalBufferOverflow.queue)')),
+    ['serial-c'],
+    'a second overflowing background port waits instead of being trimmed silently',
+  );
+
+  probe.call('finishTerminalBufferOverflow', { clear: false });
+  assert.equal(probe.read('state.terminalBufferOverflow.sessionId'), 'serial-c');
+});
+
+test('lowering the buffer limit checks every open terminal, active first', async (t) => {
+  const probe = await bootWithFakeSessionTerminals();
+  t.after(() => probe.cleanup());
+
+  probe.read(`
+    state.sessionId = 'serial-a';
+    activateSessionTerminal('serial-a');
+    __terms[0].buffer.active.length = 20001;
+    __terms[1].buffer.active.length = 20001;
+    state.profile.settings.scrollback = 10000;
+    applyScrollbackToTerminals(10000);
+  `);
+  assert.equal(probe.read('state.terminalBufferOverflow.sessionId'), 'serial-a',
+    'the active terminal keeps prompt priority after a settings change');
+  assert.deepEqual(
+    JSON.parse(probe.read('JSON.stringify(state.terminalBufferOverflow.queue)')),
+    ['serial-b'],
+    'already-overflowing background terminals are queued without waiting for another write',
+  );
+});

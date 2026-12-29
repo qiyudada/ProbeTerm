@@ -69,6 +69,10 @@ pub struct SessionRouting {
     pub targets: Vec<SessionTarget>,
     pub memory_access: bool,
     pub memory_board_ids: Vec<String>,
+    /// True when the agent runs on the same host and can grep Work Memory's
+    /// day files. In that mode the MCP tool list stays lean and only exposes
+    /// `work_memory_info`; remote callers retain the structured query tools.
+    pub memory_file_access: bool,
 }
 
 impl std::fmt::Debug for SessionRouting {
@@ -91,6 +95,7 @@ impl std::fmt::Debug for SessionRouting {
             .field("targets", &self.targets)
             .field("memory_access", &self.memory_access)
             .field("memory_board_ids", &self.memory_board_ids)
+            .field("memory_file_access", &self.memory_file_access)
             .finish()
     }
 }
@@ -109,6 +114,7 @@ impl SessionRouting {
             targets: Vec::new(),
             memory_access: false,
             memory_board_ids: Vec::new(),
+            memory_file_access: false,
         }
     }
 

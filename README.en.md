@@ -25,7 +25,7 @@ The desktop app uses **Tauri 2 + Rust Core + native WebView + xterm.js**. Device
 - **Local AI and knowledge**: Ask AI uses Ollama or a local llama.cpp / LM Studio endpoint, supports GGUF models and retrieves cited context from PDF, DOCX, Markdown, TXT, SVD, XML, RST and log files.
 - **AI agent access**: scoped tokens, expiry and human approval for external agents, with dangerous-only or every-write approval policies. Register Claude Code and Codex from the Assistant and let attachments query history only for their authorized boards.
 - **In-app agent tabs**: run Claude Code, Codex or a custom agent CLI in a local PTY tab. Launching from a serial board injects an MCP attachment scoped only to that board; closing the tab or exiting the agent revokes it.
-- **Work Memory**: per-board device output, human and agent input, connection, reset and failure events with keyword and regex search, context, compact per-day `.log` files, pause, clear, export and quota controls.
+- **Work Memory**: per-board device output, human and agent input, connection, reset and failure events. Day files are grep-friendly `.log` text; local agents get a short pointer and grep them, while remote agents use structured search, context and day tools.
 - **Remote and automation**: SSH reverse tunnels, iPerf3, SMS PDU encoding and decoding, FTP/SFTP transfer, X/Y/ZMODEM serial file sending, plus the `probeterm` CLI and headless `serve` / `mcp` modes.
 - **Desktop experience**: English and Simplified Chinese UI, workspace recovery, light and dark themes, and signed in-app updates.
 
@@ -90,7 +90,7 @@ External agents can use ProbeTerm in two ways:
 
 The desktop panel supports multiple ports and can create a reverse tunnel over an existing SSH session to an agent on a Linux host. When more than one port is shared, every call must name a port. Dangerous commands wait for human confirmation and are rejected on timeout. **AI Trace** records only the commands an agent sends to a port; device replies stay in the terminal.
 
-Common tools include `serial_send`, `serial_capture`, `session_info`, `log_grep`, `skill_search` and `work_memory_day`. Desktop-attached agents reuse open sessions and do not take the port away from the terminal.
+Common tools include `serial_send`, `serial_capture`, `session_info`, `log_grep`, `skill_search` and `work_memory_info`. Local agents use `work_memory_info` for the day-file pointer and grep it directly; remote agents use `work_memory_search`, `work_memory_context` and `work_memory_day`. Desktop-attached agents reuse open sessions and do not take the port away from the terminal.
 
 ### In-app agent tabs
 

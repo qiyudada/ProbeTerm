@@ -4,6 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 
 const workMemory = require('../src/work-memory-model.js');
+const { bootRenderer } = require('./helpers/boot-renderer.js');
 
 function event(seq, source, kind, text, extra = {}) {
   return {
@@ -23,6 +24,65 @@ function event(seq, source, kind, text, extra = {}) {
 test('the rendered app loads the Work Memory presentation model', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
   assert.match(html, /<script src="\.\/work-memory-model\.js"><\/script>/);
+  assert.match(html, /class="wm-date-wrap is-empty"/);
+  assert.match(html, /class="wm-date-hint"[^>]*>Any date</);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8');
+  assert.match(css, /\.memory-view \.aa-step-text\s*\{\s*resize:\s*none;/);
+});
+
+test('memory search hides paging and empty date inputs read as any date', async () => {
+  const classList = () => {
+    const values = new Set();
+    return {
+      add: (name) => values.add(name),
+      remove: (name) => values.delete(name),
+      toggle(name, force) {
+        if (force === undefined ? !values.has(name) : force) values.add(name);
+        else values.delete(name);
+      },
+      contains: (name) => values.has(name),
+    };
+  };
+  const fromWrap = { classList: classList() };
+  const toWrap = { classList: classList() };
+  const from = { value: '', closest: () => fromWrap, addEventListener() {} };
+  const to = { value: '', closest: () => toWrap, addEventListener() {} };
+  const loadEarlier = { classList: classList(), disabled: false, textContent: '', addEventListener() {} };
+  const displaySummary = { textContent: '', addEventListener() {} };
+  const probe = bootRenderer({ elements: {
+    'wm-from-date': () => from,
+    'wm-to-date': () => to,
+    'wm-load-earlier': () => loadEarlier,
+    'wm-display-summary': () => displaySummary,
+  } });
+  try {
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    assert.deepEqual(probe.failures, []);
+    assert.equal(fromWrap.classList.contains('is-empty'), true);
+    assert.equal(toWrap.classList.contains('is-empty'), true);
+
+    probe.read('state.workMemory.matches = []; state.workMemory.exhausted = false;');
+    probe.call('setWorkMemoryTimelineFooter', 0);
+    assert.equal(loadEarlier.classList.contains('hidden'), true, 'search results never offer the timeline page button');
+
+    probe.read('state.workMemory.matches = null;');
+    probe.call('setWorkMemoryTimelineFooter', 0);
+    assert.equal(loadEarlier.classList.contains('hidden'), false, 'timeline still offers older records');
+
+    from.value = '2026-12-28';
+    probe.call('syncWorkMemoryDateHints');
+    assert.equal(fromWrap.classList.contains('is-empty'), false);
+    assert.equal(toWrap.classList.contains('is-empty'), true);
+    from.value = '';
+    probe.call('syncWorkMemoryDateHints');
+    assert.equal(fromWrap.classList.contains('is-empty'), true);
+
+    const html = probe.call('workMemoryEventLine', { ts: '2026-12-28T08:00:00Z', source: 'device', kind: 'output', text: 'ctx' }, { context: true });
+    assert.match(html, /wm-event-badge">context<\/span>/);
+    assert.doesNotMatch(html, / · context/);
+  } finally {
+    probe.cleanup();
+  }
 });
 
 test('adjacent per-key input becomes one readable command', () => {

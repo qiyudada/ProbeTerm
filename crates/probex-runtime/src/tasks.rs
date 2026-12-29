@@ -125,6 +125,7 @@ pub fn build_agent_prompt(
     info: &crate::SessionInfo,
     max_turns: i64,
     wall_ms: i64,
+    memory_pointer: Option<&str>,
 ) -> String {
     let mut lines: Vec<String> = vec![
         "你是 ProbeTerm 的模块调试助手，正在通过 MCP 工具驱动一个**已经打开**的串口会话。".into(),
@@ -151,6 +152,15 @@ pub fn build_agent_prompt(
     ];
     if !info.module_hint.is_empty() {
         lines.push(format!("- 模组：{}", info.module_hint));
+    }
+    if let Some(pointer) = memory_pointer.filter(|pointer| !pointer.trim().is_empty()) {
+        lines.extend([
+            String::new(),
+            "## Work Memory".into(),
+            String::new(),
+            format!("- {pointer}"),
+            "- 需要查这块板卡以前发生过什么时，直接 grep 对应日文件；不要整文件读取或把历史摘要塞进对话。".into(),
+        ]);
     }
     lines.extend([
         String::new(),
@@ -335,7 +345,16 @@ pub fn start_agent_task(service: &ProbeXService, body: &Value) -> Result<Value, 
         &session_id,
         &token,
     )?;
-    let prompt = build_agent_prompt(&question, &session.info(), max_turns, wall_ms);
+    let memory_pointer = service.memory_pointer(&session)["grepPointer"]
+        .as_str()
+        .map(str::to_string);
+    let prompt = build_agent_prompt(
+        &question,
+        &session.info(),
+        max_turns,
+        wall_ms,
+        memory_pointer.as_deref(),
+    );
     let program = std::env::var("PROBEX_AGENT_CLI_PATH").unwrap_or_else(|_| "claude".into());
     let mut command = Command::new(&program);
     command
@@ -786,6 +805,21 @@ mod tests {
     fn truncation_counts_utf16_units() {
         let out = truncate_for_ui(&json!("abcdef"), 3);
         assert!(out.starts_with("abc\n… (共 6 字符"));
+    }
+
+    #[test]
+    fn agent_prompt_injects_the_short_work_memory_pointer() {
+        let pointer = "Work Memory bench_a: 2d, last 2026-12-28 10:00. Today: /tmp/work-memory/bench_a/2026-12-28.log — grep it; never read whole.";
+        let prompt = build_agent_prompt(
+            "查一下上次为什么重启",
+            &crate::SessionInfo::default(),
+            4,
+            10_000,
+            Some(pointer),
+        );
+        assert!(prompt.contains("## Work Memory"), "{prompt}");
+        assert!(prompt.contains(pointer), "{prompt}");
+        assert!(prompt.contains("不要整文件读取"), "{prompt}");
     }
 
     #[tokio::test]

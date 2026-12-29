@@ -4223,9 +4223,15 @@ function bindUi() {
     if (els.wmSourceFilter) els.wmSourceFilter.value = '';
     if (els.wmFromDate) els.wmFromDate.value = '';
     if (els.wmToDate) els.wmToDate.value = '';
+    syncWorkMemoryDateHints();
     state.workMemory.matches = null;
     renderWorkMemory();
   });
+  for (const input of [els.wmFromDate, els.wmToDate]) {
+    input?.addEventListener('input', syncWorkMemoryDateHints);
+    input?.addEventListener('change', syncWorkMemoryDateHints);
+  }
+  syncWorkMemoryDateHints();
   els.wmRestorePolicy?.addEventListener('change', () => {
     setWorkspaceRecoveryPolicy(els.wmRestorePolicy.value);
   });
@@ -6089,6 +6095,7 @@ function initWindowResizeHandler() {
   const RESIZE_DEBOUNCE_MS = 120;
 
   window.addEventListener('resize', () => {
+    fitAssistantPanelToViewport();
     // The dock's ceiling is a function of the workspace's height, so a window
     // resize moves both the layout clamp (CSS) and the range the separator
     // announces to assistive tech. The layout takes care of itself; the
@@ -6236,10 +6243,6 @@ function initXterm() {
   syncTerminalLogShieldButton();
 }
 
-function hiddenTerminalScrollback() {
-  return Math.max(1000, Math.floor(clampScrollback(state.profile?.settings?.scrollback) * 0.25));
-}
-
 const localTerminalResizeTimers = new Map();
 
 function scheduleLocalTerminalResize(sessionId, cols, rows) {
@@ -6267,9 +6270,10 @@ function createSessionTerminal(sessionId, port) {
     host: els.xtermHost,
     slotAttr: sessionId,
     hidden: true,
-    scrollback: sessionId === state.sessionId
-      ? clampScrollback(state.profile?.settings?.scrollback)
-      : hiddenTerminalScrollback(),
+    // Every open session keeps the same configured capacity, active or not:
+    // background ports must reach the overflow threshold and be prompted for
+    // export instead of being trimmed at a smaller hidden-only cap.
+    scrollback: clampScrollback(state.profile?.settings?.scrollback),
     bufferKey: sessionId,
     // Install unconditionally and decide at compositionend time. A session
     // event can create this terminal before the type-bearing list arrives.
@@ -6698,7 +6702,6 @@ function activateSessionTerminal(sessionId) {
   if (currentEntry && currentKey !== sessionId) {
     // save only terminalText — logEntries/streamRemainder were removed from state
     currentEntry.text = state.terminalText;
-    if (currentEntry.xterm?.options) currentEntry.xterm.options.scrollback = hiddenTerminalScrollback();
     if (!entry) setTerminalSlotVisible(currentEntry, false);
   }
 
@@ -6728,7 +6731,10 @@ function activateSessionTerminal(sessionId) {
   xterm = entry.xterm;
   xtermFit = entry.xtermFit;
   xtermViewportEl = entry.vpEl;
-  if (xterm?.options) xterm.options.scrollback = clampScrollback(state.profile?.settings?.scrollback);
+  // createTerminalInstance wraps the setting in terminalBufferCapacity; this
+  // direct assignment must use the same capacity so the reserve survives a
+  // session switch and keeps rows alive while the export dialog is open.
+  if (xterm?.options) xterm.options.scrollback = terminalBufferCapacity(state.profile?.settings?.scrollback);
 
   // A half-assembled line belongs to the stream it arrived on; carrying it into
   // another session's terminal would splice two devices' text into one line.
@@ -11050,6 +11056,13 @@ function activeWorkMemoryBoard() {
   return (state.workMemory.boards || []).find((board) => board.id === state.workMemory.boardId) || null;
 }
 
+function syncWorkMemoryDateHints() {
+  for (const input of [els.wmFromDate, els.wmToDate]) {
+    const wrap = input?.closest?.('.wm-date-wrap');
+    if (wrap) wrap.classList.toggle('is-empty', !String(input.value || '').trim());
+  }
+}
+
 function workMemoryEventLine(event, { context = false } = {}) {
   const count = Number(event?.groupCount || 1);
   const firstWhen = event?.ts ? new Date(event.ts).toLocaleString() : '';
@@ -11060,11 +11073,16 @@ function workMemoryEventLine(event, { context = false } = {}) {
   const text = String(event?.text || '').trim();
   const groupedKeys = Number(event?.groupedKeys || 0);
   const repeated = count > 1
-    ? event?.kind === 'connect' ? ` · ${count} connections` : ` · ${count}× repeated`
+    ? event?.kind === 'connect' ? `${count} connections` : `${count}× repeated`
     : '';
-  const keyCount = groupedKeys > 1 ? ` · ${groupedKeys} keys` : '';
+  const keyCount = groupedKeys > 1 ? `${groupedKeys} keys` : '';
+  const badges = [
+    context ? '<span class="wm-event-badge">context</span>' : '',
+    repeated ? `<span class="wm-event-badge">${escapeHtml(repeated)}</span>` : '',
+    keyCount ? `<span class="wm-event-badge">${escapeHtml(keyCount)}</span>` : '',
+  ].join('');
   return `<div class="aa-step"${context ? ' data-wm-context="true"' : ''}>`
-    + `<div class="aa-step-title">${escapeHtml(when)}${context ? ' · context' : ''}${escapeHtml(repeated + keyCount)}</div>`
+    + `<div class="aa-step-title"><span>${escapeHtml(when)}</span>${badges}</div>`
     + `<div class="aa-hint">${escapeHtml(who + endpoint)}</div>`
     + `<pre class="aa-step-text">${escapeHtml(text)}</pre></div>`;
 }
@@ -11082,10 +11100,11 @@ function workMemoryMatchBlock(match) {
 
 function setWorkMemoryTimelineFooter(hiddenGroups = 0) {
   const memory = state.workMemory;
+  const searching = Array.isArray(memory.matches);
   const hasMoreLoaded = hiddenGroups > 0;
   const canFetchOlder = !memory.exhausted;
   if (els.wmLoadEarlier) {
-    els.wmLoadEarlier.classList.toggle('hidden', !hasMoreLoaded && !canFetchOlder);
+    els.wmLoadEarlier.classList.toggle('hidden', searching || (!hasMoreLoaded && !canFetchOlder));
     els.wmLoadEarlier.disabled = memory.loadingEarlier;
     els.wmLoadEarlier.textContent = memory.loadingEarlier
       ? 'Loading…'
@@ -11693,7 +11712,15 @@ function applyScrollbackToTerminals(value) {
   terminalMap.forEach((entry) => {
     if (entry?.xterm) { entry.xterm.options.scrollback = capacity; }
   });
+  // Lowering the limit can put any already-open port over its threshold even
+  // if it has gone quiet. Check the active terminal first so its prompt keeps
+  // priority, then queue any background ports that are also over the limit.
   maybePromptTerminalBufferOverflow(xterm, state.activeTerminalKey);
+  terminalMap.forEach((entry, sessionId) => {
+    if (sessionId && sessionId !== state.activeTerminalKey && entry?.xterm) {
+      maybePromptTerminalBufferOverflow(entry.xterm, sessionId);
+    }
+  });
 }
 
 function terminalForBufferKey(sessionId) {
@@ -26408,6 +26435,16 @@ const MIN_WORKSPACE_WITH_PANEL = 560;
 // opening it was the thing that folded it, never overriding a manual choice.
 let sidebarFoldedForPanel = false;
 
+function fitAssistantPanelToViewport() {
+  if (state.aiPanelCollapsed || state.sidebarCollapsed || !els.workspace) return false;
+  // Measure instead of predicting: CSS owns the column widths, so this reads
+  // what the panel actually left behind rather than recomputing the grid here.
+  if (els.workspace.getBoundingClientRect().width >= MIN_WORKSPACE_WITH_PANEL) return false;
+  sidebarFoldedForPanel = true;
+  setSidebarCollapsed(true);
+  return true;
+}
+
 function toggleConsolePanel() {
   state.aiPanelCollapsed = !state.aiPanelCollapsed;
   els.aiPanel?.classList.toggle('is-collapsed', state.aiPanelCollapsed);
@@ -26421,15 +26458,8 @@ function toggleConsolePanel() {
       sidebarFoldedForPanel = false;
       setSidebarCollapsed(false);
     }
-  } else if (!state.sidebarCollapsed) {
-    // Measure instead of predicting: CSS owns the column widths, and the class
-    // above has already been applied, so this reads what the panel really left
-    // behind rather than recomputing the grid arithmetic here.
-    const left = els.workspace ? els.workspace.getBoundingClientRect().width : Infinity;
-    if (left < MIN_WORKSPACE_WITH_PANEL) {
-      sidebarFoldedForPanel = true;
-      setSidebarCollapsed(true);
-    }
+  } else {
+    fitAssistantPanelToViewport();
   }
 
   if (!state.aiPanelCollapsed) {

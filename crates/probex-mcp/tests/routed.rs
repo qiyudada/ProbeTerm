@@ -520,6 +520,56 @@ fn work_memory_tools_are_scoped_and_use_the_routed_api() {
 }
 
 #[test]
+fn work_memory_tool_list_matches_access_and_file_location() {
+    let dir = scratch();
+    let app = FakeApp::start();
+    let mut routing = routing(&app);
+    routing.memory_access = true;
+    routing.memory_board_ids = vec!["bench_a".into()];
+
+    // Local file access: only the small pointer tool is listed; the agent
+    // greps Work Memory's day file itself.
+    routing.memory_file_access = true;
+    let local = tools_by_name(&server(Some(routing.clone()), dir.path()));
+    assert!(local.contains_key("work_memory_info"));
+    for hidden in [
+        "work_memory_search",
+        "work_memory_context",
+        "work_memory_day",
+    ] {
+        assert!(
+            !local.contains_key(hidden),
+            "{hidden} must stay off the local MCP list"
+        );
+    }
+
+    // Remote access keeps the structured tools because it cannot read the
+    // desktop's local Work Memory files.
+    routing.memory_file_access = false;
+    let remote = tools_by_name(&server(Some(routing.clone()), dir.path()));
+    for name in [
+        "work_memory_info",
+        "work_memory_search",
+        "work_memory_context",
+        "work_memory_day",
+    ] {
+        assert!(remote.contains_key(name), "{name}");
+    }
+
+    routing.memory_access = false;
+    routing.memory_board_ids.clear();
+    let denied = tools_by_name(&server(Some(routing), dir.path()));
+    for name in [
+        "work_memory_info",
+        "work_memory_search",
+        "work_memory_context",
+        "work_memory_day",
+    ] {
+        assert!(!denied.contains_key(name), "{name} without memory access");
+    }
+}
+
+#[test]
 fn reset_and_terminal_actions_stay_inside_the_authorised_session() {
     let dir = scratch();
     let app = FakeApp::start();

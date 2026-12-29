@@ -885,6 +885,9 @@ pub struct GuideSession {
     pub port: String,
     pub baudrate: Option<u32>,
     pub note: String,
+    /// Compact Work Memory file pointer for a local attachment. Remote callers
+    /// cannot read this machine's files, so they keep the structured tools.
+    pub memory_pointer: Option<String>,
 }
 
 impl GuideSession {
@@ -994,9 +997,34 @@ fn agent_guide_english(
     ));
     if attachment.memory_access && !attachment.memory_board_ids.is_empty() {
         out.push_str("## Work Memory\n\n");
-        out.push_str("You may query normalised history only for the board(s) below through `work_memory_info`, `work_memory_search`, `work_memory_context`, and `work_memory_day` (or `/api/work-memory/*`). Call `work_memory_info` first: when it returns `todayFile` (local agents only), grep that compact daily log instead of reading it whole. Search first and fetch context only when needed. Raw evidence remains in captures.\n");
-        for board_id in &attachment.memory_board_ids {
-            out.push_str(&format!("- `{board_id}`\n"));
+        let local = attachment.remote.is_none() && attachment.tunnel.is_none();
+        if local {
+            out.push_str("Board history is kept as plain-text day files. Grep the relevant file before diagnosing; never read a whole file. Older days are `.log.gz` beside today's file (`zgrep -n <pattern> <file.gz>`). Call `work_memory_info` only when you need the current path or counts. Raw evidence remains in captures.\n");
+            let mut seen = HashSet::new();
+            for session in sessions {
+                if let Some(pointer) = &session.memory_pointer {
+                    if seen.insert(pointer.as_str()) {
+                        out.push_str(&format!("- {pointer}\n"));
+                    }
+                }
+            }
+            for board_id in &attachment.memory_board_ids {
+                let listed = sessions.iter().any(|session| {
+                    session.memory_pointer.as_deref().is_some_and(|pointer| {
+                        pointer.starts_with(&format!("Work Memory {board_id}:"))
+                    })
+                });
+                if !listed {
+                    out.push_str(&format!(
+                        "- `{board_id}` (call `work_memory_info` for today's file)\n"
+                    ));
+                }
+            }
+        } else {
+            out.push_str("You may query normalised history only for the board(s) below through `work_memory_info`, `work_memory_search`, `work_memory_context`, and `work_memory_day` (or `/api/work-memory/*`). Remote callers cannot read the desktop's local Work Memory files; use these tools, fetch context only when needed, and treat captures as the raw evidence.\n");
+            for board_id in &attachment.memory_board_ids {
+                out.push_str(&format!("- `{board_id}`\n"));
+            }
         }
         out.push('\n');
     }
@@ -1065,9 +1093,34 @@ fn agent_guide_chinese(
     ));
     if attachment.memory_access && !attachment.memory_board_ids.is_empty() {
         out.push_str("## Work Memory\n\n");
-        out.push_str("你只能通过 `work_memory_info`、`work_memory_search`、`work_memory_context`、`work_memory_day`（或 `/api/work-memory/*`）查询下列板卡的历史。先调用 `work_memory_info`：本地 Agent 会拿到 `todayFile`，请用 grep 查询该紧凑日日志，不要整文件读取。先用搜索定位，再按需读取上下文；原始证据仍以 capture 为准。\n");
-        for board_id in &attachment.memory_board_ids {
-            out.push_str(&format!("- `{board_id}`\n"));
+        let local = attachment.remote.is_none() && attachment.tunnel.is_none();
+        if local {
+            out.push_str("板卡历史按天保存为纯文本文件。排查前先用 grep 查询相关日文件，不要整文件读取；更早的日期在当天文件旁以 `.log.gz` 保存（用 `zgrep -n <pattern> <file.gz>`）。只有需要当前路径或统计时才调用 `work_memory_info`。原始证据仍以 capture 为准。\n");
+            let mut seen = HashSet::new();
+            for session in sessions {
+                if let Some(pointer) = &session.memory_pointer {
+                    if seen.insert(pointer.as_str()) {
+                        out.push_str(&format!("- {pointer}\n"));
+                    }
+                }
+            }
+            for board_id in &attachment.memory_board_ids {
+                let listed = sessions.iter().any(|session| {
+                    session.memory_pointer.as_deref().is_some_and(|pointer| {
+                        pointer.starts_with(&format!("Work Memory {board_id}:"))
+                    })
+                });
+                if !listed {
+                    out.push_str(&format!(
+                        "- `{board_id}`（需要当天文件路径时调用 `work_memory_info`）\n"
+                    ));
+                }
+            }
+        } else {
+            out.push_str("你只能通过 `work_memory_info`、`work_memory_search`、`work_memory_context`、`work_memory_day`（或 `/api/work-memory/*`）查询下列板卡的历史。远程调用者不能读取桌面的本地 Work Memory 文件；请使用这些工具，按需读取上下文，原始证据仍以 capture 为准。\n");
+            for board_id in &attachment.memory_board_ids {
+                out.push_str(&format!("- `{board_id}`\n"));
+            }
         }
         out.push('\n');
     }

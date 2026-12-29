@@ -25,7 +25,7 @@ ProbeTerm 是面向模组、嵌入式设备和调试实验室的桌面串口工�
 - **本地 AI 与知识库**：Ask AI 使用 Ollama 或本机 llama.cpp / LM Studio，支持 GGUF 模型和 PDF、DOCX、Markdown、TXT、SVD、XML、RST、日志文本检索，回答附带来源文件和行号。
 - **AI Agent 接入**：通过作用域令牌、有效期和人工确认控制外部 Agent；支持仅危险命令或每次写入两种审批策略；可从 Assistant 注册 Claude Code 和 Codex，并让附件按板卡范围查询历史。
 - **应用内 Agent 标签页**：在本地 PTY 标签页中直接运行 Claude Code、Codex 或自定义 Agent CLI；从串口会话启动时自动注入仅授权该板卡的 MCP 附件，关闭标签页或 Agent 退出时自动撤销。
-- **Work Memory**：按板卡保存设备输出、人工和 Agent 输入、连接、复位与故障事件；支持关键词和正则搜索、上下文、按天 `.log` 文本视图、暂停、清除、导出和配额管理。
+- **Work Memory**：按板卡保存设备输出、人工和 Agent 输入、连接、复位与故障事件；按天生成 grep 友好的 `.log`，本地 Agent 拿短指针直接 grep，远程 Agent 使用结构化搜索、上下文和按天工具。
 - **远程与自动化**：提供 SSH 反向隧道、iPerf3、SMS PDU 编解码、FTP/SFTP 文件传输、X/Y/ZMODEM 串口文件发送，以及 `probeterm` CLI 和无界面 `serve` / `mcp` 模式。
 - **桌面体验**：中英文界面即时切换，支持工作区恢复、浅色和深色主题，以及带签名校验的应用内更新。
 
@@ -90,7 +90,7 @@ probeterm version
 
 桌面工作台支持多串口授权，并可通过已有 SSH 会话为 Linux 上的 Agent 建立反向隧道。授权覆盖多个串口时，每次调用必须明确指定端口。危险命令会等待人工确认，超时则拒绝。**AI Trace** 记录 Agent 发送到端口的命令，模组回显仍在终端中查看。
 
-常用工具包括 `serial_send`、`serial_capture`、`session_info`、`log_grep`、`skill_search` 和 `work_memory_day`。Agent 从桌面工作台接入时会复用已打开的会话，不会抢占界面的串口。
+常用工具包括 `serial_send`、`serial_capture`、`session_info`、`log_grep`、`skill_search` 和 `work_memory_info`。本地 Agent 从 `work_memory_info` 获取当天文件指针并直接 grep；远程 Agent 使用 `work_memory_search`、`work_memory_context` 和 `work_memory_day`。Agent 从桌面工作台接入时会复用已打开的会话，不会抢占界面的串口。
 
 ### 应用内 Agent 标签页
 

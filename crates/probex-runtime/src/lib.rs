@@ -208,7 +208,7 @@ impl ProbeXService {
         let Some(board_id) = session.memory_board_id() else {
             return Value::Null;
         };
-        let Ok(info) = memory.info(&board_id) else {
+        let Ok(mut info) = memory.info(&board_id) else {
             return Value::Null;
         };
         let mut pointer = json!({
@@ -219,25 +219,24 @@ impl ProbeXService {
             "eventsToday": info["eventsToday"],
             "resets24h": info["resets24h"],
             "crashes24h": info["crashes24h"],
+            "mode": "tools",
             "searchTool": "work_memory_search",
             "contextTool": "work_memory_context",
             "dayTextTool": "work_memory_day",
         });
         if allow_file {
-            let today = chrono::Local::now().format("%Y-%m-%d").to_string();
-            pointer["todayDate"] = json!(today);
-            pointer["todayFile"] = json!(memory
-                .day_file_path(&board_id, &today)
-                .display()
-                .to_string());
-            pointer["grepHint"] = json!(
-                "For local history, grep todayFile (for example: grep -n <pattern> <file>). Never read the whole file; cite #<seq> when you use a line."
-            );
-            let pointer_text = format!(
-                "Work Memory board {board_id}: {} days, {} resets/24h, {} crashes/24h. Today: {} — grep this file, never read it whole; #seq is the event id.",
-                info["days"], info["resets24h"], info["crashes24h"], pointer["todayFile"].as_str().unwrap_or("")
-            );
-            pointer["grepPointer"] = json!(pointer_text.chars().take(400).collect::<String>());
+            memory.attach_grep_pointer(&board_id, &mut info);
+            pointer["mode"] = json!("grep");
+            for key in [
+                "todayDate",
+                "todayFile",
+                "olderDaysHint",
+                "lineFormat",
+                "grepHint",
+                "grepPointer",
+            ] {
+                pointer[key] = info[key].clone();
+            }
         }
         pointer
     }
@@ -2176,17 +2175,27 @@ impl ProbeXService {
 
     /// The attachment's sessions that still exist, as the guide lists them.
     pub fn guide_sessions(&self, attachment: &Attachment) -> Vec<agent::GuideSession> {
+        let local =
+            attachment.memory_access && attachment.remote.is_none() && attachment.tunnel.is_none();
         attachment
             .session_ids
             .iter()
             .filter_map(|id| self.session(id))
             .map(|session| {
                 let info = session.info();
+                let memory_pointer = local
+                    .then(|| {
+                        self.memory_pointer_for(&session, true)["grepPointer"]
+                            .as_str()
+                            .map(str::to_string)
+                    })
+                    .flatten();
                 agent::GuideSession {
                     session_id: session.id.clone(),
                     port: info.port.unwrap_or_default(),
                     baudrate: info.baudrate,
                     note: attachment.note_for(&session.id).to_string(),
+                    memory_pointer,
                 }
             })
             .collect()
@@ -2319,6 +2328,7 @@ impl ProbeXService {
             args.extend([
                 "--memory-boards".into(),
                 serde_json::to_string(&memory_board_ids).unwrap(),
+                "--memory-file-access".into(),
             ]);
         }
         let mut env = Map::new();
@@ -2797,6 +2807,11 @@ mod tests {
             )
         );
         assert_eq!(local["config"]["mcpServers"]["probeterm"]["type"], "stdio");
+        let args = local["config"]["mcpServers"]["probeterm"]["args"]
+            .as_array()
+            .unwrap();
+        assert!(args.iter().any(|arg| arg == "--memory-boards"));
+        assert!(args.iter().any(|arg| arg == "--memory-file-access"));
     }
 
     #[test]
@@ -2815,6 +2830,7 @@ mod tests {
             port: "COM3".into(),
             baudrate: Some(115200),
             note: String::new(),
+            memory_pointer: None,
         }];
         let text = agent::agent_guide(
             &attachment,
@@ -2843,6 +2859,53 @@ mod tests {
             !text.contains("/agent-exec'"),
             "a read-only agent is not shown how to write"
         );
+    }
+
+    #[test]
+    fn local_guide_carries_a_grep_pointer_and_remote_guide_keeps_tools() {
+        let (svc, _dir) = service();
+        svc.set_endpoint("http://127.0.0.1:38471".into());
+        let session = serial_session(&svc, "COM7");
+
+        let local = svc
+            .attach(&json!({ "sessionId": session.id, "memoryAccess": true }))
+            .unwrap();
+        let local_attachment = svc
+            .attachment(local["attachment"]["attachId"].as_str().unwrap())
+            .unwrap();
+        let local_sessions = svc.guide_sessions(&local_attachment);
+        let pointer = local_sessions[0]
+            .memory_pointer
+            .as_deref()
+            .expect("local guide should include the Work Memory pointer");
+        assert!(pointer.chars().count() <= 400, "{pointer}");
+        assert!(pointer.contains(".log"), "{pointer}");
+        let guide = agent::agent_guide(
+            &local_attachment,
+            "http://127.0.0.1:38471",
+            &local_sessions,
+            agent::GuideLanguage::En,
+        );
+        assert!(guide.contains("never read a whole file"), "{guide}");
+        assert!(guide.contains(pointer), "{guide}");
+        assert!(guide.contains(".log.gz"), "{guide}");
+
+        let remote = svc
+            .attach(&json!({ "sessionId": session.id, "memoryAccess": true, "remote": { "port": 9000 } }))
+            .unwrap();
+        let remote_attachment = svc
+            .attachment(remote["attachment"]["attachId"].as_str().unwrap())
+            .unwrap();
+        let remote_sessions = svc.guide_sessions(&remote_attachment);
+        assert!(remote_sessions[0].memory_pointer.is_none());
+        let guide = agent::agent_guide(
+            &remote_attachment,
+            "http://127.0.0.1:9000",
+            &remote_sessions,
+            agent::GuideLanguage::En,
+        );
+        assert!(guide.contains("Remote callers cannot read"), "{guide}");
+        assert!(!guide.contains("todayFile"), "{guide}");
     }
 
     #[test]

@@ -119,6 +119,7 @@ fn routing_for(state: &ApiState, attachment: &Attachment) -> SessionRouting {
     routing.targets = targets;
     routing.memory_access = attachment.memory_access;
     routing.memory_board_ids = attachment.memory_board_ids.clone();
+    routing.memory_file_access = attachment.remote.is_none() && attachment.tunnel.is_none();
     routing
 }
 

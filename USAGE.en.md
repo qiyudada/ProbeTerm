@@ -195,6 +195,8 @@ Knowledge documents and downloaded GGUF models are user data. They are excluded 
 
 Work Memory keeps a normalised per-board timeline of device output, human input, agent input, connections, resets and failures. It is separate from lossless capture: pausing Work Memory does not stop session capture.
 
+Events are stored as structured JSONL together with compact, grep-friendly daily `.log` files; older days are compressed to `.log.gz`. A local agent receives a short pointer (at most 400 characters) to the current day file and uses `grep` / `zgrep` directly instead of loading the whole history into context. Remote agents cannot read local files, so they keep the structured `work_memory_search`, `work_memory_context` and `work_memory_day` tools. Passwords, hidden input and common tokens are redacted before writing, and files and archives keep private permissions.
+
 ![Work Memory](docs/images/usage/work-memory.png)
 
 In Assistant's **Memory** view you can:
@@ -206,7 +208,7 @@ In Assistant's **Memory** view you can:
 - **Export** JSON Lines or **Open folder** to inspect the stored data.
 - Use **Clear…** to remove the selected board's Work Memory events. Raw captures and audit logs remain.
 
-Work Memory has its own retention policy: 90 days and a 5 GB default global budget. It is not part of the 30-day runtime-artifact cleanup.
+Work Memory has its own retention policy: 90 days, a 1 GiB default per board and a 5 GiB global budget. When the quota is exceeded, the oldest complete day bundles are removed. It is not part of the 30-day runtime-artifact cleanup.
 
 ## Common Serial Debugging Features
 
@@ -276,7 +278,7 @@ When `ProbeTerm.portable` is present beside a Windows portable executable, profi
 ![About ProbeTerm and update check](docs/images/usage/about-update.png)
 
 1. Choose `Help > Check for Updates…`.
-2. ProbeTerm reads the signed updater manifest `latest.json` from GitHub Releases. When no newer version exists, About reports that the current version is up to date, for example `ProbeTerm v1.0.0 is up to date.`
+2. ProbeTerm reads the signed updater manifest `latest.json` from GitHub Releases. When no newer version exists, About reports that the current version is up to date, for example `ProbeTerm v1.0.1 is up to date.`
 3. When a newer release exists, About and the startup update notice show its version, release notes and **Update now**.
 4. Confirm **Update now**. ProbeTerm shows download progress, verifies the package signature, launches the installer and restarts the application.
 
