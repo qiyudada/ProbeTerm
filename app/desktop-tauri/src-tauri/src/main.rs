@@ -11,7 +11,9 @@ mod commands;
 mod ipc;
 mod update;
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::time::Duration;
 
 use probex_api::ApiState;
 use tauri::{Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
@@ -22,6 +24,26 @@ use tauri::{Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 /// macOS keeps its native frame and traffic lights.
 pub const USE_CUSTOM_TITLE_BAR: bool = cfg!(any(target_os = "linux", target_os = "windows"));
 const DEFAULT_WINDOW_FRACTION: f64 = 0.75;
+const EXIT_WATCHDOG_TIMEOUT: Duration = Duration::from_secs(10);
+static EXIT_WATCHDOG_ARMED: AtomicBool = AtomicBool::new(false);
+
+/// Last-resort bound on process teardown after the user asks the app to close.
+/// Normal closes finish well before this; if Tauri, WebView2 or a driver stalls
+/// the shutdown path, the executable must still disappear so Windows can
+/// replace and unlock ProbeTerm.exe.
+pub(crate) fn arm_exit_watchdog() {
+    if EXIT_WATCHDOG_ARMED.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    std::thread::spawn(|| {
+        std::thread::sleep(EXIT_WATCHDOG_TIMEOUT);
+        tracing::error!(
+            "ProbeTerm did not exit within {}s after a close request; terminating now",
+            EXIT_WATCHDOG_TIMEOUT.as_secs()
+        );
+        std::process::exit(0);
+    });
+}
 
 pub struct Core {
     pub api: ApiState,
@@ -200,14 +222,16 @@ fn run_desktop() {
                     .initialization_script(bridge_script(&api, port, &webview_version))
                     .build()?;
             let handle = window.clone();
-            window.on_window_event(move |event| {
-                if let tauri::WindowEvent::Resized(_) = event {
+            window.on_window_event(move |event| match event {
+                tauri::WindowEvent::Resized(_) => {
                     let maximized = handle.is_maximized().unwrap_or(false);
                     let _ = handle.emit(
                         "window:state",
                         serde_json::json!({ "maximized": maximized }),
                     );
                 }
+                tauri::WindowEvent::CloseRequested { .. } => arm_exit_watchdog(),
+                _ => {}
             });
             Ok(())
         })

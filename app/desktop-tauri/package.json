@@ -1,6 +1,6 @@
 {
   "name": "probex-desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "ProbeTerm desktop (Tauri shell over the Rust core).",
   "scripts": {

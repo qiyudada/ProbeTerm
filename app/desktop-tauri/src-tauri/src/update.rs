@@ -179,14 +179,30 @@ fn signed_update_result(update: &tauri_plugin_updater::Update) -> Value {
     })
 }
 
+fn app_updater(app: &AppHandle) -> Result<tauri_plugin_updater::Updater, String> {
+    #[allow(unused_mut)]
+    let mut builder = app.updater_builder();
+    #[cfg(windows)]
+    {
+        // The updater's default pre-exit hook runs `cleanup_before_exit()`
+        // before launching the installer. That hides the window and releases
+        // the single-instance lock; if ShellExecuteW then fails, the process
+        // stays alive invisibly and the next launch creates another copy.
+        // On a successful launch the plugin exits the process immediately, so
+        // the premature cleanup is never needed.
+        builder = builder.on_before_exit(|| {});
+    }
+    builder
+        .build()
+        .map_err(|error| format!("Could not prepare the updater: {error}"))
+}
+
 /// Check the signed updater manifest used by the installer. This is separate
 /// from the human-readable Atom feed so a missing or broken update manifest can
 /// fall back to a release-page notification instead of failing the whole check.
 #[tauri::command]
 pub async fn desktop_check_for_app_update(app: AppHandle) -> Result<Value, String> {
-    let updater = app
-        .updater()
-        .map_err(|error| format!("Could not prepare the updater: {error}"))?;
+    let updater = app_updater(&app)?;
     let update = updater
         .check()
         .await
@@ -218,9 +234,7 @@ pub async fn desktop_install_app_update(
     app: AppHandle,
     on_event: Channel<UpdateProgress>,
 ) -> Result<Value, String> {
-    let updater = app
-        .updater()
-        .map_err(|error| format!("Could not prepare the updater: {error}"))?;
+    let updater = app_updater(&app)?;
     let update = updater
         .check()
         .await

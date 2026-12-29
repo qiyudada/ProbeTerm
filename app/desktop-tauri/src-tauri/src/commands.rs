@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use serde::Deserialize;
 use serde_json::{json, Value};
-use tauri::{AppHandle, Manager, State, WebviewWindow};
+use tauri::{AppHandle, State, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
 use crate::Core;
@@ -370,7 +370,7 @@ fn chrono_like_stamp() -> u128 {
 }
 
 #[tauri::command]
-pub fn desktop_window(window: WebviewWindow, op: String) -> Result<Value, String> {
+pub fn desktop_window(window: WebviewWindow, app: AppHandle, op: String) -> Result<Value, String> {
     let e = |err: tauri::Error| err.to_string();
     match op.as_str() {
         "minimize" => window.minimize().map_err(e)?,
@@ -382,7 +382,13 @@ pub fn desktop_window(window: WebviewWindow, op: String) -> Result<Value, String
                 window.maximize().map_err(e)?
             }
         }
-        "close" => window.close().map_err(e)?,
+        "close" => {
+            crate::arm_exit_watchdog();
+            if let Err(error) = window.close() {
+                tracing::warn!("window close request failed: {error}");
+                app.exit(0);
+            }
+        }
         "isMaximized" => return Ok(json!(window.is_maximized().unwrap_or(false))),
         "toggleFullScreen" => {
             let full = window.is_fullscreen().unwrap_or(false);
@@ -403,9 +409,7 @@ pub fn desktop_window(window: WebviewWindow, op: String) -> Result<Value, String
 
 #[tauri::command]
 pub fn desktop_quit(app: AppHandle) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.close();
-    }
+    crate::arm_exit_watchdog();
     app.exit(0);
 }
 
