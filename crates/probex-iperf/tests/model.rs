@@ -84,6 +84,50 @@ fn argv_rejects_unsafe_values_with_the_js_messages() {
 }
 
 #[test]
+fn client_appends_dscp_and_extra_arguments_safely() {
+    let args = iperf_args(&json!({
+        "host": "10.0.0.2",
+        "dscp": "EF",
+        "extraArgs": "--no-delay --get-server-output --title 'quoted value'",
+    }))
+    .unwrap();
+    let dscp = args
+        .iter()
+        .position(|arg| arg == "--dscp")
+        .expect("dscp flag");
+    assert_eq!(args[dscp + 1], "EF");
+    assert_eq!(
+        &args[args.len() - 4..],
+        [
+            "--no-delay",
+            "--get-server-output",
+            "--title",
+            "quoted value"
+        ]
+    );
+}
+
+#[test]
+fn dscp_and_extra_arguments_validate_without_touching_defaults() {
+    let plain = iperf_args(&json!({ "host": "10.0.0.2" })).unwrap();
+    assert!(!plain.contains(&"--dscp".to_string()));
+
+    assert_eq!(
+        iperf_args(&json!({ "host": "10.0.0.2", "dscp": "64" })).unwrap_err(),
+        "--dscp must be 0-63 or a DSCP name"
+    );
+    assert_eq!(
+        iperf_args(&json!({ "host": "10.0.0.2", "dscp": "EF;rm" })).unwrap_err(),
+        "--dscp must be 0-63 or a DSCP name"
+    );
+    assert!(
+        iperf_args(&json!({ "host": "10.0.0.2", "extraArgs": "--title 'open" }))
+            .unwrap_err()
+            .contains("unterminated quote")
+    );
+}
+
+#[test]
 fn server_mode_passes_no_client_only_flags() {
     let args = iperf_args(&json!({ "mode": "server", "port": 5201, "interval": 1, "duration": 10, "parallel": 4, "reverse": true })).unwrap();
     assert_eq!(args, ["-s", "-1", "-J", "-p", "5201", "-i", "1"]);

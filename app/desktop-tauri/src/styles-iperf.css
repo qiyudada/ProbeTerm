@@ -1,17 +1,53 @@
-/* ── iPerf3 ───────────────────────────────────────────────────────────
-   A measurement workflow, read top to bottom: environment strip → data path
-   and settings → live stream and final result. On a normal desktop window the
-   setup cards form a compact two-by-two board beside the output; during a run
-   setup folds away so the stream and monitor can share the full panel. The page
-   leans on the shared card/field/button styles; only what is specific to iPerf3
-   lives here. Colours: the two flow series use the validated categorical slots
-   (blue for client → server, orange for server → client), everything else
-   stays on text tokens. */
+/* ── iPerf3 workbench ─────────────────────────────────────────────────
+   One instrument, three pages: Test, Analysis and History. The Test page keeps
+   a single status bar above a configuration deck or the live workspace, so a
+   run changes what occupies the stage instead of swapping the whole layout.
+   Surfaces use blue-black tonal steps and hairline rules; cyan carries primary
+   interaction, green and red are reserved for outcome. */
+
+.panel[data-panel="iperf"] {
+  --ip-canvas: var(--bg-deep);
+  --ip-surface: var(--bg-elev);
+  --ip-surface-raised: var(--bg-soft);
+  --ip-surface-inset: var(--bg-inset);
+  --ip-surface-hover: var(--bg-soft);
+  --ip-line: var(--border);
+  --ip-line-soft: var(--border-soft);
+  --ip-text: var(--text);
+  --ip-text-dim: var(--text-dim);
+  --ip-text-muted: var(--text-muted);
+  --ip-accent: var(--accent-blue);
+  --ip-accent-rgb: var(--accent-blue-rgb);
+  --ip-success: var(--success);
+  --ip-danger: var(--danger);
+  --ip-warning: var(--warning);
+  --ip-chart-bg: var(--terminal-bg);
+}
+
+:root[data-appearance="dark"] .panel[data-panel="iperf"] {
+  --ip-canvas: #081019;
+  --ip-surface: #0d1722;
+  --ip-surface-raised: #111d29;
+  --ip-surface-inset: #0a131c;
+  --ip-surface-hover: #162534;
+  --ip-line: rgba(119, 151, 181, 0.16);
+  --ip-line-soft: rgba(119, 151, 181, 0.09);
+  --ip-text: #e8f2fb;
+  --ip-text-dim: #9aafc2;
+  --ip-text-muted: #6c8297;
+  --ip-accent: #38c9e8;
+  --ip-accent-rgb: 56, 201, 232;
+  --ip-success: #3cd69f;
+  --ip-danger: #ff6b7d;
+  --ip-warning: #f2b84b;
+  --ip-chart-bg: #09131d;
+}
 
 .panel[data-panel="iperf"].is-active {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: var(--ip-canvas);
 }
 
 .iperf-stage {
@@ -19,90 +55,278 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 6px;
-  overflow: auto;
+  gap: 7px;
+  padding: 8px 9px 9px;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--ip-text);
+  background:
+    radial-gradient(circle at 16% 0%, rgba(var(--ip-accent-rgb), 0.055), transparent 34%),
+    var(--ip-canvas);
 }
 
-/* ── Environment strip ─────────────────────────────────────────────── */
+.iperf-stage strong,
+.iperf-stage pre,
+.iperf-stage code,
+.iperf-stage table,
+.iperf-runbar,
+.iperf-kpi {
+  font-variant-numeric: tabular-nums;
+}
+
+.iperf-eyebrow {
+  display: block;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.iperf-stage h2,
+.iperf-stage h3 {
+  margin: 0;
+  color: var(--ip-text);
+  font-weight: 700;
+}
+
+.iperf-stage h2 {
+  margin-top: 2px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.iperf-stage h3 {
+  font-size: 12px;
+}
+
+.iperf-stage .compact-input,
+.iperf-stage .compact-select,
+.iperf-stage .script-input {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--ip-line);
+  border-radius: 6px;
+  background: var(--ip-surface-inset);
+  color: var(--ip-text);
+  font-size: 11px;
+  box-shadow: none;
+}
+
+.iperf-stage textarea.script-input {
+  height: auto;
+  padding: 8px;
+}
+
+.iperf-stage .compact-input:focus,
+.iperf-stage .compact-select:focus,
+.iperf-stage .script-input:focus {
+  border-color: rgba(var(--ip-accent-rgb), 0.64);
+  box-shadow: 0 0 0 2px rgba(var(--ip-accent-rgb), 0.1);
+}
+
+.iperf-stage .compact-input::placeholder,
+.iperf-stage .script-input::placeholder {
+  color: var(--ip-text-muted);
+}
+
+.iperf-stage .action-btn,
+.iperf-stage .icon-btn {
+  border-color: var(--ip-line);
+  background: var(--ip-surface-raised);
+  color: var(--ip-text-dim);
+  box-shadow: none;
+}
+
+.iperf-stage .action-btn:hover,
+.iperf-stage .icon-btn:hover {
+  border-color: rgba(var(--ip-accent-rgb), 0.38);
+  background: var(--ip-surface-hover);
+  color: var(--ip-text);
+}
+
+.iperf-stage .action-btn.action-primary {
+  border-color: rgba(var(--ip-accent-rgb), 0.68);
+  background: linear-gradient(135deg, rgba(var(--ip-accent-rgb), 0.88), rgba(58, 139, 231, 0.88));
+  color: #041018;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(var(--ip-accent-rgb), 0.16);
+}
+
+.iperf-stage .action-btn.action-primary:hover {
+  border-color: rgba(var(--ip-accent-rgb), 0.9);
+  background: linear-gradient(135deg, #61dbf2, #5da8f4);
+  color: #031017;
+}
+
+.iperf-stage .action-btn.action-danger {
+  border-color: rgba(255, 107, 125, 0.42);
+  background: rgba(255, 107, 125, 0.1);
+  color: var(--ip-danger);
+}
+
+.iperf-stage .action-btn.action-neutral {
+  border-color: var(--ip-line);
+  background: rgba(124, 152, 180, 0.055);
+  color: var(--ip-text-dim);
+}
+
+.iperf-stage input[type="checkbox"] {
+  accent-color: var(--ip-accent);
+}
+
+/* ── Shared header, page tabs and environment strip ────────────────── */
+
+.iperf-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.iperf-page-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ip-line);
+  border-radius: 10px;
+  background: var(--ip-surface);
+  flex: 0 0 auto;
+}
+
+.iperf-page-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  min-width: 72px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ip-text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.iperf-page-tab:hover {
+  background: rgba(124, 152, 180, 0.075);
+  color: var(--ip-text);
+}
+
+.iperf-page-tab.is-active {
+  background: linear-gradient(135deg, rgba(var(--ip-accent-rgb), 0.2), rgba(58, 139, 231, 0.12));
+  color: #dff9ff;
+  box-shadow: inset 0 0 0 1px rgba(var(--ip-accent-rgb), 0.34);
+}
+
+.iperf-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(124, 152, 180, 0.13);
+  color: var(--ip-text-dim);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.iperf-page-tab.is-active .iperf-tab-count {
+  background: rgba(var(--ip-accent-rgb), 0.18);
+  color: var(--ip-accent);
+}
 
 .iperf-env {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: rgba(var(--surface-rgb), 0.92);
-  box-shadow: var(--shadow-panel);
+  gap: 8px;
+  flex: 1 1 380px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 8px;
+  border: 1px solid var(--ip-line);
+  border-radius: 10px;
+  background: var(--ip-surface);
+  box-shadow: none;
 }
 
 .iperf-env-dot {
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--text-muted);
-  box-shadow: 0 0 0 3px rgba(var(--line-rgb), 0.12);
+  background: var(--ip-text-muted);
+  box-shadow: 0 0 0 3px rgba(124, 152, 180, 0.1);
 }
 
 .iperf-env.is-ok .iperf-env-dot {
-  background: var(--success);
-  box-shadow: 0 0 0 3px rgba(43, 217, 149, 0.16);
+  background: var(--ip-success);
+  box-shadow: 0 0 0 3px rgba(60, 214, 159, 0.14);
 }
 
 .iperf-env.is-warn .iperf-env-dot {
-  background: var(--warning);
-  box-shadow: 0 0 0 3px rgba(226, 171, 47, 0.16);
+  background: var(--ip-warning);
+  box-shadow: 0 0 0 3px rgba(242, 184, 75, 0.14);
 }
 
 .iperf-env.is-error .iperf-env-dot {
-  background: var(--danger);
-  box-shadow: 0 0 0 3px rgba(239, 95, 113, 0.16);
+  background: var(--ip-danger);
+  box-shadow: 0 0 0 3px rgba(255, 107, 125, 0.14);
 }
 
 .iperf-env-text {
   display: flex;
   align-items: baseline;
   gap: 7px;
-  min-width: 0;
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 .iperf-env-title {
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  color: var(--ip-text-dim);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--text);
-}
-
-.iperf-env-detail {
-  min-width: 0;
-  color: var(--text-dim);
-  font-size: 11.5px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .iperf-env-summary {
   display: none;
   min-width: 0;
   overflow: hidden;
-  color: var(--text-dim);
-  font-size: 11.5px;
+  color: var(--ip-text-dim);
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* A successful probe becomes one quiet line. The executable path and helper
-   inventory are useful when diagnosing a problem, so keep them one click away
-   rather than deleting the evidence. */
+.iperf-env-detail {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .iperf-env.is-collapsed {
-  padding: 4px 9px;
+  flex: 0 1 450px;
+  margin-left: auto;
+  min-height: 32px;
 }
 
 .iperf-env.is-collapsed .iperf-env-title,
@@ -115,100 +339,97 @@
   display: block;
 }
 
-/* An error is the one thing the user must read in full, so it wraps. */
 .iperf-env.is-error {
   align-items: flex-start;
-  border-color: rgba(239, 95, 113, 0.34);
+  border-color: rgba(255, 107, 125, 0.32);
 }
 
 .iperf-env.is-error .iperf-env-dot { margin-top: 4px; }
 
 .iperf-env.is-error .iperf-env-detail {
-  color: var(--danger);
-  white-space: normal;
+  color: var(--ip-danger);
   overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .iperf-env-helpers {
-  flex-shrink: 0;
   display: inline-flex;
   gap: 6px;
-  color: var(--text-muted);
+  flex: 0 0 auto;
+  color: var(--ip-text-muted);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
 }
 
 .iperf-env-helpers .iperf-helper-missing {
-  color: var(--text-muted);
-  opacity: 0.6;
+  opacity: 0.48;
 }
 
 .iperf-env-helpers .iperf-helper-ok {
-  color: var(--text-dim);
+  color: var(--ip-text-dim);
 }
 
+.iperf-get,
 .iperf-install {
-  border: 1px solid rgba(226, 171, 47, 0.34);
-  border-radius: var(--radius-md);
-  background: rgba(226, 171, 47, 0.06);
+  flex: 0 0 auto;
+  border: 1px solid rgba(var(--ip-accent-rgb), 0.26);
+  border-radius: 10px;
+  background: rgba(var(--ip-accent-rgb), 0.055);
   padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .iperf-get {
-  border: 1px solid rgba(var(--info-rgb), 0.34);
-  border-radius: var(--radius-md);
-  background: rgba(var(--info-rgb), 0.06);
-  padding: 8px 10px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .iperf-get.is-error {
-  border-color: rgba(229, 83, 75, 0.45);
-  background: rgba(229, 83, 75, 0.06);
+  border-color: rgba(255, 107, 125, 0.42);
+  background: rgba(255, 107, 125, 0.055);
 }
 
 .iperf-get-text {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 2px;
-  flex: 1;
   min-width: 0;
 }
 
 .iperf-get-title {
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
 }
 
 .iperf-get-note {
-  color: var(--text-muted, #8b949e);
-  font-size: 12px;
+  color: var(--ip-text-muted);
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
 
-.iperf-get.is-error .iperf-get-note {
-  color: var(--danger);
-}
+.iperf-get.is-error .iperf-get-note { color: var(--ip-danger); }
 
 .iperf-get-progress {
-  width: 140px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(127, 127, 127, 0.25);
+  flex: 0 0 140px;
+  height: 5px;
   overflow: hidden;
-  flex: none;
+  border-radius: 999px;
+  background: rgba(124, 152, 180, 0.18);
 }
 
 .iperf-get-bar {
   display: block;
-  height: 100%;
   width: 0;
-  background: var(--info);
+  height: 100%;
+  background: var(--ip-accent);
   transition: width 0.3s ease;
+}
+
+.iperf-install {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .iperf-install-head {
@@ -219,14 +440,14 @@
 }
 
 .iperf-install-title {
+  color: var(--ip-text);
+  font-size: 11.5px;
   font-weight: 700;
-  font-size: 12px;
-  color: var(--text);
 }
 
 .iperf-install-note {
-  color: var(--text-dim);
-  font-size: 11px;
+  color: var(--ip-text-dim);
+  font-size: 10.5px;
 }
 
 .iperf-install-commands {
@@ -243,33 +464,47 @@
 }
 
 .iperf-install-command-label {
-  flex-shrink: 0;
+  flex: 0 0 auto;
   min-width: 92px;
-  color: var(--text-dim);
-  font-size: 11px;
+  color: var(--ip-text-dim);
+  font-size: 10.5px;
 }
 
 .iperf-install-command code {
   flex: 1 1 240px;
   min-width: 0;
   padding: 4px 8px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: var(--terminal-bg);
-  color: var(--text);
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 5px;
+  background: var(--ip-chart-bg);
+  color: var(--ip-text);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   overflow-x: auto;
   white-space: pre;
 }
 
 .iperf-install-command-note {
   flex-basis: 100%;
-  color: var(--text-muted);
-  font-size: 10.5px;
+  color: var(--ip-text-muted);
+  font-size: 10px;
 }
 
-/* ── Run instrument bar ────────────────────────────────────────────── */
+/* ── Pages and the unified Test status bar ─────────────────────────── */
+
+.iperf-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.iperf-page[hidden] {
+  display: none !important;
+}
 
 .iperf-runbar {
   position: sticky;
@@ -277,52 +512,95 @@
   z-index: 8;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  min-height: 34px;
-  padding: 4px 9px 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: rgba(var(--surface-rgb), 0.94);
-  box-shadow: var(--shadow-panel);
-  backdrop-filter: blur(10px);
+  min-height: 36px;
+  padding: 5px 9px;
+  border: 1px solid var(--ip-line);
+  border-radius: 10px;
+  background: rgba(13, 23, 34, 0.96);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
 }
 
 .iperf-runbar-main {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  flex: 1 1 320px;
+  flex: 1 1 360px;
   min-width: 0;
 }
+
+.iperf-runbar-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ip-text-muted);
+}
+
+.iperf-runbar.is-running .iperf-runbar-dot {
+  background: var(--ip-accent);
+  box-shadow: 0 0 0 4px rgba(var(--ip-accent-rgb), 0.12);
+}
+
+.iperf-runbar.is-ok .iperf-runbar-dot { background: var(--ip-success); }
+.iperf-runbar.is-error .iperf-runbar-dot { background: var(--ip-danger); }
 
 .iperf-runbar-state {
-  flex-shrink: 0;
-  color: var(--text-dim);
+  flex: 0 0 auto;
+  color: var(--ip-text-dim);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
 }
 
-.iperf-runbar-state.is-running { color: var(--theme-accent-text, var(--accent)); }
-.iperf-runbar-state.is-ok { color: var(--success); }
-.iperf-runbar-state.is-error { color: var(--danger); }
+.iperf-runbar-state.is-running { color: var(--ip-accent); }
+.iperf-runbar-state.is-ok { color: var(--ip-success); }
+.iperf-runbar-state.is-error { color: var(--ip-danger); }
+
+.iperf-runbar-chip {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(var(--ip-accent-rgb), 0.085);
+  color: var(--ip-accent);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
 
 .iperf-runbar-path {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: var(--text-muted);
-  font-size: 11px;
+  color: var(--ip-text-dim);
+  font-size: 10.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.iperf-runbar-remaining {
+  flex: 0 0 auto;
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .iperf-runbar-vitals {
-  display: flex;
+  display: none;
   align-items: center;
-  gap: 12px;
-  flex: 0 1 auto;
+  gap: 11px;
   min-width: 0;
+}
+
+.iperf-runbar.is-running .iperf-runbar-vitals {
+  display: flex;
 }
 
 .iperf-vital {
@@ -333,251 +611,311 @@
 }
 
 .iperf-vital > span {
-  color: var(--text-muted);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
+  color: var(--ip-text-muted);
+  font-size: 9px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .iperf-vital strong {
-  color: var(--text);
+  color: var(--ip-text);
   font-family: var(--mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+  font-size: 11px;
 }
 
 .iperf-runbar-watch {
-  max-width: 340px;
+  max-width: 260px;
   overflow: hidden;
-  color: var(--text-muted);
+  color: var(--ip-text-muted);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.iperf-runbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.iperf-runbar-actions .action-btn {
+  height: 27px;
+  min-height: 27px;
+  padding: 0 10px;
+  font-size: 10.5px;
+}
+
 .iperf-runbar-progress {
   position: absolute;
-  right: 1px;
+  right: 0;
   bottom: 0;
-  left: 1px;
-  height: 3px;
+  left: 0;
+  height: 2px;
   overflow: hidden;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  background: rgba(var(--line-rgb), 0.16);
+  background: rgba(var(--ip-accent-rgb), 0.09);
 }
 
 .iperf-runbar-progress > span {
   display: block;
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-blue-rgb), 0.9));
+  background: linear-gradient(90deg, var(--ip-accent), #4e92f0);
   transition: width 0.25s linear;
 }
 
-/* ── Layout ────────────────────────────────────────────────────────── */
-
-/* The panel's active display is declared here rather than in styles.css so the
-   mode's rules stay in one file; `.panel.is-active` alone carries no display,
-   and without this the rail would light up over a blank workspace. */
-.panel[data-panel="iperf"].is-active {
+.iperf-test-layout {
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
 }
 
-.iperf-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 6px;
-  align-items: start;
+.iperf-stage.is-setup-collapsed .iperf-test-layout {
+  flex: 1 1 0;
   min-height: 0;
 }
 
-.iperf-stage.is-setup-collapsed .iperf-columns {
-  grid-template-columns: minmax(0, 1fr);
-}
+/* ── Configuration deck ────────────────────────────────────────────── */
 
-@container (min-width: 700px) {
-  .iperf-stage.is-setup-collapsed .iperf-output-column.has-live-monitor {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
-    grid-template-areas:
-      "main monitor"
-      "import import";
-    gap: 6px;
-    align-items: start;
-  }
-
-  .iperf-output-column.has-live-monitor .iperf-main-stack {
-    grid-area: main;
-  }
-
-  .iperf-output-column.has-live-monitor #iperf-monitor-card {
-    position: sticky;
-    top: 54px;
-    grid-area: monitor;
-  }
-
-  .iperf-output-column.has-live-monitor > .iperf-import {
-    grid-area: import;
-  }
-}
-
-@container (max-width: 680px) {
-  .iperf-columns { grid-template-columns: 1fr; }
-}
-
-.iperf-column {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* Four setup cards read as a compact two-by-two board once the panel has
-   room, so the inputs and the live output can share one desktop window. */
 .iperf-setup-column {
+  min-width: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "connection parameters"
+    "advanced advanced"
+    "footer footer";
+  gap: 8px 12px;
   align-items: start;
-  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--ip-line);
+  border-radius: 12px;
+  background: var(--ip-surface);
 }
 
-/* Keep the live stream and its final result in one column so a tall Monitor
-   card cannot open a gap between them. */
-.iperf-main-stack {
-  min-width: 0;
+.iperf-setup-head {
+  grid-area: head;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.iperf-card {
-  min-width: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: rgba(var(--surface-rgb), 0.92);
-  box-shadow: var(--shadow-soft);
-  overflow: hidden;
-}
-
-.iperf-card .file-xfer-card-head {
-  display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
-  padding: 5px 9px 3px;
 }
 
-.iperf-card .file-xfer-card-body {
+.iperf-setup-head > .info-copy {
+  max-width: 48%;
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-form-section {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 5px 9px;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ip-line-soft);
 }
 
-.iperf-card .ns-field { gap: 3px; }
+.iperf-form-section-connection {
+  grid-area: connection;
+  padding-top: 0;
+  border-top: 0;
+}
 
-.iperf-card .compact-input,
-.iperf-card .compact-select {
-  min-height: 26px;
-  padding: 0 7px;
+.iperf-form-section-parameters {
+  grid-area: parameters;
+  padding-top: 0;
+  padding-left: 12px;
+  border-top: 0;
+  border-left: 1px solid var(--ip-line-soft);
+}
+
+.iperf-form-section .iperf-section-head h3 {
   font-size: 11.5px;
+  line-height: 1.2;
 }
 
-.iperf-card .action-small {
-  padding: 3px 9px;
-  font-size: 11px;
-}
-
-.iperf-field-row {
+.iperf-section-head {
   display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.iperf-field-row > .ns-field {
-  flex: 1 1 96px;
-  min-width: 82px;
+.iperf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
 }
 
-.iperf-field-row > .iperf-field-grow { flex: 2 1 92px; }
-.iperf-field-row > .iperf-field-port { flex: 0 0 82px; }
-
-.iperf-field-row > .iperf-toggle {
-  align-self: center;
-  margin-bottom: 4px;
-}
-
-.iperf-field-row .compact-input,
-.iperf-field-row .compact-select {
-  width: 100%;
+.iperf-form-grid .ns-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   min-width: 0;
 }
 
-.iperf-actions-row {
+.iperf-field-span-2 {
+  grid-column: 1 / -1;
+}
+
+.iperf-form-grid .ns-field-label,
+.iperf-command-row .ns-field-label {
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.iperf-field-grow,
+.iperf-field-port {
+  min-width: 0;
+}
+
+.iperf-inline {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 2px;
+  gap: 5px;
+  min-width: 0;
 }
 
-.iperf-run-status {
-  color: var(--text-dim);
-  font-family: var(--mono);
-  font-size: 11px;
+.iperf-inline select { flex: 1 1 auto; min-width: 0; }
+
+.iperf-toggle {
+  color: var(--ip-text-dim);
+  font-size: 10.5px;
 }
-
-.iperf-run-status.is-running { color: var(--theme-accent-text, var(--accent)); }
-.iperf-run-status.is-ok { color: var(--success); }
-.iperf-run-status.is-error { color: var(--danger); }
-
-/* ── Data path ─────────────────────────────────────────────────────── */
 
 .iperf-path-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-top: 2px;
 }
 
 .iperf-path-summary {
-  flex: 1 1 220px;
+  flex: 1 1 160px;
   min-width: 0;
-  padding: 5px 8px;
-  border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: var(--radius-sm);
-  background: rgba(var(--accent-rgb), 0.05);
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.4;
+  padding: 5px 7px;
+  border-left: 2px solid rgba(var(--ip-accent-rgb), 0.6);
+  border-radius: 0 6px 6px 0;
+  background: rgba(var(--ip-accent-rgb), 0.045);
+  color: var(--ip-text-dim);
+  font-size: 10px;
+  line-height: 1.35;
 }
 
 .iperf-path-summary strong {
-  color: var(--text);
+  color: var(--ip-text);
   font-weight: 700;
 }
 
 .iperf-path-summary .iperf-path-dir {
-  color: var(--theme-accent-text, var(--accent));
+  color: var(--ip-accent);
   font-family: var(--mono);
 }
 
 .iperf-probe-status {
   display: block;
-  color: var(--text-muted);
-  font-size: 11px;
   min-height: 0;
+  color: var(--ip-text-muted);
+  font-size: 10.5px;
 }
 
-.iperf-probe-status.is-ok { color: var(--success); }
-.iperf-probe-status.is-warn { color: var(--warning); }
-.iperf-probe-status.is-error { color: var(--danger); }
+.iperf-probe-status.is-ok { color: var(--ip-success); }
+.iperf-probe-status.is-warn { color: var(--ip-warning); }
+.iperf-probe-status.is-error { color: var(--ip-danger); }
 
-/* ── Commands ──────────────────────────────────────────────────────── */
+.iperf-advanced {
+  grid-area: advanced;
+  padding-top: 8px;
+  border-top: 1px solid var(--ip-line-soft);
+}
+
+.iperf-advanced > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.iperf-advanced > summary::-webkit-details-marker,
+.iperf-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.iperf-advanced-title {
+  flex: 0 0 auto;
+  color: var(--ip-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.iperf-advanced-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-disclosure-chevron {
+  flex: 0 0 auto;
+  color: var(--ip-text-muted);
+  transition: transform 0.15s ease;
+}
+
+details[open] > summary .iperf-disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.iperf-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.iperf-advanced-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--ip-surface-inset);
+}
+
+.iperf-advanced-label {
+  color: var(--ip-text-dim);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.iperf-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
 .iperf-command-row {
   display: flex;
@@ -588,199 +926,353 @@
 
 .iperf-command {
   margin: 0;
-  padding: 6px 9px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: var(--terminal-bg);
-  color: var(--text);
+  padding: 7px 9px;
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 6px;
+  background: var(--ip-chart-bg);
+  color: var(--ip-text);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   line-height: 1.45;
   overflow-x: auto;
   white-space: pre;
   word-break: normal;
 }
 
-/* ── Progress ──────────────────────────────────────────────────────── */
+.iperf-setup-footer {
+  grid-area: footer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--ip-line-soft);
+}
+
+.iperf-run-btn {
+  min-height: 30px;
+  padding: 0 13px;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.iperf-run-status {
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.iperf-run-status.is-running { color: var(--ip-accent); }
+.iperf-run-status.is-ok { color: var(--ip-success); }
+.iperf-run-status.is-error { color: var(--ip-danger); }
 
 .iperf-progress {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  flex: 1 1 220px;
+  min-width: 150px;
 }
 
 .iperf-progress-track {
   flex: 1 1 auto;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: rgba(var(--line-rgb), 0.16);
+  height: 5px;
   overflow: hidden;
+  border-radius: 999px;
+  background: rgba(124, 152, 180, 0.16);
 }
 
 .iperf-progress-fill {
   width: 0;
   height: 100%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-blue-rgb), 0.9));
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ip-accent), #4e92f0);
   transition: width 0.25s linear;
 }
 
 .iperf-progress-label {
-  flex-shrink: 0;
+  flex: 0 0 auto;
   min-width: 68px;
-  text-align: right;
-  color: var(--text-dim);
+  color: var(--ip-text-dim);
   font-family: var(--mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  text-align: right;
 }
 
-/* ── Result ────────────────────────────────────────────────────────── */
+/* ── Live workspace ────────────────────────────────────────────────── */
 
-.iperf-result-card .file-xfer-card-body {
-  gap: 5px;
-}
-
-.iperf-summary {
+.iperf-output-column {
+  min-width: 0;
   min-height: 0;
-  gap: 4px;
-  padding: 6px 8px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-/* While traffic is running, final numbers do not exist yet. Keep the Result
-   heading as a state marker and give the measurement itself to Live output,
-   instead of leaving an empty result skeleton on screen. */
-.iperf-result-card.is-live .file-xfer-card-body {
-  display: none;
+.iperf-stage.is-setup-collapsed .iperf-output-column {
+  flex: 1 1 0;
+}
+
+.iperf-main-stack {
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  grid-template-areas:
+    "metrics metrics"
+    "chart monitor"
+    "result result"
+    "console console";
+  grid-template-rows: auto clamp(280px, 32vh, 340px) auto auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.iperf-stage.is-setup-collapsed .iperf-main-stack {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-rows: auto minmax(240px, 1fr) auto auto;
+}
+
+/* Keep the chart and monitor readable while the console is inspected. The
+   console itself has a fixed ceiling and its own scrollbar. */
+.iperf-stage.is-setup-collapsed .iperf-main-stack:has(#iperf-console-panel[open]) {
+  grid-template-rows: auto minmax(300px, 1fr) auto auto;
+}
+
+.iperf-metric-panel {
+  grid-area: metrics;
+  overflow: hidden;
+  padding: 3px 9px;
+  border: 1px solid rgba(var(--ip-accent-rgb), 0.22);
+  border-radius: 10px;
+  background:
+    linear-gradient(145deg, rgba(var(--ip-accent-rgb), 0.065), transparent 42%),
+    var(--ip-surface);
+  min-height: 44px;
 }
 
 .iperf-live-summary {
-  padding: 0;
-  border: 0;
-  background: transparent;
+  min-width: 0;
 }
 
-.iperf-kpi-row {
+.iperf-metric-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
-  gap: 5px;
-}
-
-.iperf-kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px 8px;
-  border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: var(--radius-sm);
-  background: rgba(var(--accent-rgb), 0.05);
-}
-
-.iperf-kpi.is-headline {
-  border-color: rgba(var(--accent-rgb), 0.42);
-  background: rgba(var(--accent-rgb), 0.1);
-}
-
-.iperf-kpi-label {
-  color: var(--text-muted);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.iperf-kpi strong {
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.iperf-kpi.is-headline strong { font-size: 17px; }
-
-.iperf-kpi-sub {
-  color: var(--text-muted);
-  font-size: 10.5px;
-}
-
-/* Both flows of the path, side by side, each with its direction named. */
-.iperf-flows {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 6px;
-}
-
-.iperf-flow {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 4px 7px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: rgba(var(--surface-muted-rgb), 0.88);
-}
-
-.iperf-flow-head {
-  display: flex;
+  grid-template-columns: minmax(132px, 1.1fr) repeat(4, minmax(66px, 1fr));
   align-items: center;
   gap: 6px;
-  color: var(--text-dim);
-  font-size: 11px;
+  min-height: 36px;
 }
 
-.iperf-flow-key {
-  flex-shrink: 0;
-  width: 14px;
-  height: 2px;
-  border-radius: 1px;
+.iperf-metric-primary {
+  min-width: 0;
+  padding-right: 9px;
+  border-right: 1px solid var(--ip-line-soft);
 }
 
-.iperf-flow-key.is-forward { background: #338ced; }
-.iperf-flow-key.is-backward { background: #e76624; }
-
-.iperf-flow-value {
-  color: var(--text);
+.iperf-hero-label,
+.iperf-metric-item > span {
+  color: var(--ip-text-dim);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 8px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
 }
 
-.iperf-flow-meta {
-  color: var(--text-muted);
+.iperf-hero-meta {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-hero-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+
+.iperf-hero-value strong {
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: clamp(17px, 1.75cqw, 20px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.iperf-hero-unit {
+  color: var(--ip-accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.iperf-hero-value.is-empty strong {
+  color: var(--ip-text-muted);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.iperf-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding-left: 8px;
+  border-left: 1px solid var(--ip-line-soft);
+}
+
+.iperf-metric-item > span {
+  color: var(--ip-text-muted);
+  font-size: 8px;
+}
+
+.iperf-metric-item strong {
+  overflow: hidden;
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-panel {
+  min-width: 0;
+  border: 1px solid var(--ip-line);
+  border-radius: 12px;
+  background: var(--ip-surface);
+}
+
+.iperf-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px 7px;
+  border-bottom: 1px solid var(--ip-line-soft);
+}
+
+.iperf-panel-head > div:first-child {
+  min-width: 0;
+}
+
+.iperf-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px 10px;
+}
+
+.iperf-result-meta {
+  display: block;
+  max-width: 100%;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-chart-panel {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 9px 11px 10px;
+  overflow: hidden;
+}
+
+.iperf-chart-empty {
+  flex: 1 1 auto;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(var(--ip-accent-rgb), 0.025), transparent 55%),
+    var(--ip-surface-inset);
+  color: var(--ip-text-muted);
+  text-align: center;
+}
+
+.iperf-chart-empty strong {
+  color: var(--ip-text-dim);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.iperf-chart-empty > span:last-child {
   font-size: 10.5px;
 }
-
-/* ── Interval chart ────────────────────────────────────────────────── */
 
 .iperf-chart-block {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
 }
 
 .iperf-chart-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
+.iperf-chart-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.iperf-chart-heading .iperf-eyebrow {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .iperf-chart-title {
-  flex: 1 1 auto;
-  color: var(--text-dim);
-  font-size: 11px;
+  overflow: hidden;
+  color: var(--ip-text-dim);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .iperf-chart-hint {
-  color: var(--text-muted);
-  font-size: 10px;
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
   white-space: nowrap;
+}
+
+.iperf-chart-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
 }
 
 .iperf-chart-legend {
   display: inline-flex;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -789,8 +1281,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--text-dim);
-  font-size: 10.5px;
+  color: var(--ip-text-dim);
+  font-size: 10px;
 }
 
 .iperf-legend-swatch {
@@ -805,12 +1297,15 @@
 
 .iperf-chart {
   position: relative;
-  height: clamp(126px, 22vh, 220px);
-  min-height: 126px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: var(--terminal-bg);
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 220px;
   overflow: hidden;
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(var(--ip-accent-rgb), 0.025), transparent 48%),
+    var(--ip-chart-bg);
 }
 
 .iperf-chart svg {
@@ -821,13 +1316,13 @@
 
 .iperf-chart .iperf-axis-label,
 .iperf-monitor-chart .iperf-axis-label {
-  fill: var(--text-muted);
+  fill: var(--ip-text-muted);
   font-family: var(--mono);
   font-size: 9px;
 }
 
 .iperf-chart .iperf-grid-line {
-  stroke: rgba(var(--line-rgb), 0.14);
+  stroke: rgba(124, 152, 180, 0.13);
   stroke-width: 1;
 }
 
@@ -842,11 +1337,11 @@
 .iperf-chart .iperf-line.is-backward { stroke: #e76624; }
 .iperf-chart .iperf-line.is-combined { stroke: #8b99ac; }
 
-.iperf-chart .iperf-area.is-forward { fill: rgba(51, 140, 237, 0.1); }
+.iperf-chart .iperf-area.is-forward { fill: rgba(51, 140, 237, 0.11); }
 .iperf-chart .iperf-area.is-backward { fill: rgba(231, 102, 36, 0.1); }
 
 .iperf-chart .iperf-crosshair {
-  stroke: rgba(23, 32, 51, 0.24);
+  stroke: rgba(222, 238, 252, 0.34);
   stroke-width: 1;
 }
 
@@ -856,70 +1351,67 @@
   touch-action: none;
 }
 
-.iperf-chart.is-panning .iperf-hit {
-  cursor: grabbing;
-}
+.iperf-chart.is-panning .iperf-hit { cursor: grabbing; }
 
 .iperf-chart-tooltip {
   position: absolute;
   z-index: 5;
   min-width: 156px;
   padding: 7px 9px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: rgba(var(--surface-rgb), 0.98);
-  box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.14);
-  color: var(--text);
-  font-size: 11px;
+  border: 1px solid var(--ip-line);
+  border-radius: 7px;
+  background: rgba(13, 23, 34, 0.98);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  color: var(--ip-text);
+  font-size: 10.5px;
   pointer-events: none;
 }
 
 .iperf-chart-tooltip .iperf-tip-time {
-  color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 10px;
   margin-bottom: 4px;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
 }
 
 .iperf-tip-row {
   display: flex;
   align-items: center;
-  gap: 6px;
   justify-content: space-between;
+  gap: 6px;
 }
 
 .iperf-tip-key {
+  flex: 0 0 auto;
   width: 12px;
   height: 2px;
   border-radius: 1px;
-  flex-shrink: 0;
 }
 
 .iperf-tip-name {
   flex: 1 1 auto;
-  color: var(--text-dim);
+  color: var(--ip-text-dim);
 }
 
 .iperf-tip-value {
-  color: var(--text);
+  color: var(--ip-text);
   font-family: var(--mono);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 .iperf-chart-table-wrap,
 .iperf-monitor-table-wrap {
   max-width: 100%;
   overflow: auto;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 6px;
   scrollbar-width: thin;
 }
 
-.iperf-chart-table-wrap { max-height: 220px; }
+.iperf-chart-table-wrap { max-height: 240px; }
 
 .iperf-monitor-table-wrap {
-  max-height: clamp(104px, 24vh, 280px);
+  max-height: clamp(120px, 25vh, 280px);
   overscroll-behavior: contain;
 }
 
@@ -927,14 +1419,13 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-variant-numeric: tabular-nums;
+  font-size: 10px;
 }
 
 .iperf-interval-table th,
 .iperf-interval-table td {
-  padding: 3px 8px;
-  border-bottom: 1px solid var(--border-soft);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--ip-line-soft);
   text-align: right;
   white-space: nowrap;
 }
@@ -942,8 +1433,8 @@
 .iperf-interval-table th {
   position: sticky;
   top: 0;
-  background: var(--bg-elev);
-  color: var(--text-muted);
+  background: var(--ip-surface-raised);
+  color: var(--ip-text-muted);
   font-weight: 600;
 }
 
@@ -952,9 +1443,173 @@
   text-align: left;
 }
 
-.iperf-interval-table td { color: var(--text-dim); }
+.iperf-interval-table td { color: var(--ip-text-dim); }
 
-/* ── Findings ──────────────────────────────────────────────────────── */
+/* ── Result, metrics and findings ──────────────────────────────────── */
+
+.iperf-result-card {
+  grid-area: result;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.iperf-result-card.is-live,
+.iperf-result-card.is-empty {
+  display: none;
+}
+
+.iperf-result-head {
+  align-items: center;
+  padding: 7px 10px;
+}
+
+.iperf-result-head .iperf-report-actions {
+  margin-left: auto;
+}
+
+.iperf-result-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1.45fr);
+  align-items: start;
+  gap: 6px;
+  padding-top: 7px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.iperf-result-body > .iperf-summary,
+.iperf-result-body > .iperf-details {
+  grid-column: 1 / -1;
+}
+
+.iperf-result-body > .iperf-flows {
+  grid-column: 1;
+}
+
+.iperf-result-body > .iperf-finding-list {
+  grid-column: 2;
+}
+
+.iperf-result-body > .iperf-flows.hidden + .iperf-finding-list {
+  grid-column: 1 / -1;
+}
+
+.iperf-summary:empty {
+  display: none;
+}
+
+.iperf-summary {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.iperf-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 7px;
+}
+
+.iperf-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 9px;
+  border-left: 2px solid transparent;
+  border-radius: 7px;
+  background: var(--ip-surface-inset);
+}
+
+.iperf-kpi.is-headline {
+  border-left-color: var(--ip-accent);
+  background: rgba(var(--ip-accent-rgb), 0.075);
+}
+
+.iperf-kpi-label {
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.iperf-kpi strong {
+  overflow: hidden;
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-kpi.is-headline strong { font-size: 18px; }
+
+.iperf-kpi-sub {
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-flows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 6px;
+}
+
+.iperf-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 7px;
+  border-left: 2px solid var(--ip-line);
+  border-radius: 0 7px 7px 0;
+  background: var(--ip-surface-inset);
+}
+
+.iperf-flow.is-forward { border-left-color: #338ced; }
+.iperf-flow.is-backward { border-left-color: #e76624; }
+
+.iperf-flow-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ip-text-dim);
+  font-size: 10px;
+}
+
+.iperf-flow-key {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.iperf-flow-key.is-forward { background: #338ced; }
+.iperf-flow-key.is-backward { background: #e76624; }
+
+.iperf-flow-value {
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.iperf-flow-meta {
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
+}
 
 .iperf-finding-list {
   display: flex;
@@ -966,217 +1621,775 @@
 .iperf-error {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  padding: 6px 9px;
-  border-radius: var(--radius-sm);
-  background: rgba(var(--ink-rgb), 0.045);
-  color: var(--text);
-  font-size: 11.5px;
+  gap: 6px;
+  padding: 5px 7px;
+  border-left: 2px solid var(--ip-line);
+  border-radius: 0 6px 6px 0;
+  background: rgba(124, 152, 180, 0.055);
+  color: var(--ip-text);
+  font-size: 10.5px;
   line-height: 1.45;
 }
 
-.iperf-finding { padding: 4px 7px; }
-
 .iperf-finding-icon {
-  flex-shrink: 0;
+  flex: 0 0 auto;
   width: 14px;
   height: 14px;
   margin-top: 1px;
 }
 
-.iperf-finding.is-ok { border-left: 2px solid var(--success); }
-.iperf-finding.is-warning { border-left: 2px solid var(--warning); }
-.iperf-finding.is-error { border-left: 2px solid var(--danger); }
-.iperf-finding.is-info { border-left: 2px solid var(--text-muted); }
+.iperf-finding.is-ok { border-left-color: var(--ip-success); }
+.iperf-finding.is-warning { border-left-color: var(--ip-warning); }
+.iperf-finding.is-error { border-left-color: var(--ip-danger); }
+.iperf-finding.is-info { border-left-color: var(--ip-text-muted); }
 
-.iperf-finding.is-ok .iperf-finding-icon { color: var(--success); }
-.iperf-finding.is-warning .iperf-finding-icon { color: var(--warning); }
-.iperf-finding.is-error .iperf-finding-icon { color: var(--danger); }
-.iperf-finding.is-info .iperf-finding-icon { color: var(--text-muted); }
+.iperf-finding.is-ok .iperf-finding-icon { color: var(--ip-success); }
+.iperf-finding.is-warning .iperf-finding-icon { color: var(--ip-warning); }
+.iperf-finding.is-error .iperf-finding-icon { color: var(--ip-danger); }
+.iperf-finding.is-info .iperf-finding-icon { color: var(--ip-text-muted); }
 
 .iperf-error {
-  border: 1px solid rgba(239, 95, 113, 0.45);
-  color: var(--danger);
+  border: 1px solid rgba(255, 107, 125, 0.38);
+  color: var(--ip-danger);
 }
 
-.iperf-report-actions {
-  margin-top: 0;
+.iperf-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.iperf-report-actions .action-btn {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 10px;
 }
 
 .iperf-details {
-  border-top: 1px solid var(--border-soft);
-  padding-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--ip-line-soft);
 }
 
 .iperf-details summary {
+  color: var(--ip-text-dim);
+  font-size: 10.5px;
   cursor: pointer;
-  color: var(--text-dim);
-  font-size: 11px;
   user-select: none;
 }
 
-.iperf-import {
-  background: rgba(var(--surface-muted-rgb), 0.88);
-}
-
-.iperf-import > summary.file-xfer-card-head {
-  list-style: none;
-  cursor: pointer;
-  padding: 3px 9px;
-}
-
-.iperf-import > summary.file-xfer-card-head::-webkit-details-marker {
-  display: none;
-}
-
-.iperf-import > summary.file-xfer-card-head::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-left: auto;
-  border-right: 1.5px solid var(--text-muted);
-  border-bottom: 1.5px solid var(--text-muted);
-  transform: rotate(-45deg);
-  transition: transform 0.15s;
-}
-
-.iperf-import[open] > summary.file-xfer-card-head::after {
-  transform: rotate(45deg);
-}
-
-.iperf-json-input {
-  min-height: 140px;
-  font-family: var(--mono);
-  resize: vertical;
-}
-
 .iperf-report {
-  min-height: 120px;
-  max-height: 320px;
-  margin: 0;
+  min-height: 100px;
+  max-height: 260px;
+  margin: 6px 0 0;
   padding: 9px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: var(--terminal-bg);
-  color: var(--text);
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 7px;
+  background: var(--ip-chart-bg);
+  color: var(--ip-text);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
+  line-height: 1.45;
   overflow: auto;
   white-space: pre-wrap;
 }
 
-#iperf-status.is-ok,
-#iperf-head-status.is-ok { color: var(--success); }
+/* ── Console and side-by-side System Monitor ───────────────────────── */
 
-#iperf-status.is-error,
-#iperf-head-status.is-error { color: var(--danger); }
+.iperf-console-panel {
+  grid-area: console;
+  overflow: hidden;
+  padding: 0;
+}
 
-#iperf-status.is-muted,
-#iperf-head-status.is-muted { color: var(--text-muted); }
-
-/* ── Live output (iperf3's console, mirrored) ──────────────────────── */
-
-.iperf-head-actions {
-  margin-left: auto;
-  display: inline-flex;
+.iperf-disclosure-summary {
+  display: flex;
   align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 10px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.iperf-console-summary {
+  min-height: 28px;
+  padding: 3px 8px;
   gap: 6px;
 }
 
-.iperf-console {
-  margin: 0;
-  min-height: 64px;
-  max-height: clamp(84px, 12vh, 120px);
-  overflow: auto;
-  padding: 6px 8px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: var(--terminal-bg);
-  color: var(--text);
+.iperf-console-summary .iperf-disclosure-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.iperf-console-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  padding-left: 4px;
+  border-left: 1px solid var(--ip-line-soft);
+}
+
+.iperf-console-panel:not([open]) .iperf-console-head-actions {
+  display: none;
+}
+
+.iperf-console-head-actions .toggle-label {
+  gap: 2px;
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+.iperf-console-head-actions .action-btn {
+  height: 20px;
+  min-height: 20px;
+  padding: 0 6px;
+  font-size: 9px;
+}
+
+.iperf-console-head-actions .icon-btn {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  min-height: 20px;
+}
+
+.iperf-console-head-actions .icon-btn .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.iperf-disclosure-meta {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ip-text-muted);
   font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-console-panel > .iperf-panel-body {
+  padding: 0 7px 7px;
+}
+
+.iperf-console {
+  height: clamp(96px, 14vh, 168px);
+  min-height: 0;
+  max-height: 180px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 6px;
+  background: var(--ip-chart-bg);
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.45;
+  overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .iperf-console-small {
+  height: auto;
   min-height: 0;
-  max-height: 160px;
+  max-height: 140px;
 }
 
-.iperf-console .is-stderr { color: var(--danger); }
-.iperf-console .is-command { color: var(--info); }
-.iperf-console .is-note { color: var(--text-muted); font-style: italic; }
+.iperf-console .is-stderr { color: var(--ip-danger); }
+.iperf-console .is-command { color: var(--ip-accent); }
+.iperf-console .is-note { color: var(--ip-text-muted); font-style: italic; }
 
-/* ── Monitor ───────────────────────────────────────────────────────── */
+.iperf-monitor-panel {
+  grid-area: monitor;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
 
-.iperf-inline {
+.iperf-monitor-head {
+  align-items: center;
+  flex-wrap: nowrap;
+  padding: 8px 10px;
+}
+
+.iperf-monitor-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.iperf-monitor-heading .iperf-eyebrow {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.iperf-monitor-heading .iperf-disclosure-meta {
+  flex: 1 1 auto;
+}
+
+.iperf-monitor-head .iperf-run-status {
+  flex: 0 1 auto;
+  max-width: 48%;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-monitor-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 7px 6px;
+  overflow: hidden;
+}
+
+.iperf-monitor-kpis {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.iperf-monitor-kpis .iperf-kpi {
+  padding: 3px 5px;
+  border-radius: 6px;
+}
+
+.iperf-monitor-kpis .iperf-kpi strong {
+  font-size: 12px;
+}
+
+.iperf-monitor-kpis .iperf-kpi-sub {
+  display: none;
+}
+
+.iperf-monitor-watched {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 3px;
+  padding: 2px 4px;
+  border-radius: 7px;
+  background: var(--ip-surface-inset);
+}
+
+.iperf-monitor-watch-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  color: var(--ip-text-dim);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.iperf-monitor-watch-name {
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 8.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-monitor-watch-cpu {
+  overflow: hidden;
+  color: var(--ip-text);
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-monitor-watch-row.is-missing .iperf-monitor-watch-cpu {
+  color: var(--ip-text-muted);
+  font-weight: 400;
+}
+
+.iperf-monitor-watch-mem {
+  display: none;
+}
+
+.iperf-monitor-chart-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iperf-monitor-chart-head {
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 14px;
 }
 
-.iperf-inline select { flex: 1 1 auto; min-width: 0; }
+.iperf-monitor-chart-head .iperf-eyebrow {
+  flex: 0 0 auto;
+}
+
+.iperf-monitor-chart-head .iperf-chart-legend {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.iperf-monitor-chart-head .iperf-legend-item {
+  flex: 0 0 auto;
+  font-size: 8.5px;
+}
 
 .iperf-monitor-chart {
-  height: clamp(84px, 14vh, 144px);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  background: rgba(var(--surface-muted-rgb), 0.9);
+  flex: 0 0 auto;
+  height: clamp(64px, 12vh, 110px);
+  border: 1px solid var(--ip-line-soft);
+  border-radius: 7px;
+  background: var(--ip-chart-bg);
 }
 
-.iperf-monitor-chart svg { display: block; width: 100%; height: 100%; }
+.iperf-monitor-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
-.iperf-monitor-table td.is-missing { color: var(--text-muted); font-style: italic; }
-.iperf-monitor-table td.is-hot { color: var(--warning); font-weight: 700; }
+.iperf-monitor-chart-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.iperf-monitor-process-details {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 3px;
+  border-top: 1px solid var(--ip-line-soft);
+}
+
+.iperf-monitor-process-details.is-collapsed {
+  flex: 0 0 auto;
+}
+
+.iperf-monitor-process-toggle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ip-text-dim);
+  font: inherit;
+  font-size: 9.5px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.iperf-monitor-process-toggle:hover {
+  color: var(--ip-text);
+}
+
+.iperf-monitor-process-toggle .iperf-disclosure-meta {
+  margin-left: auto;
+}
+
+.iperf-monitor-process-toggle .iperf-disclosure-chevron {
+  margin-left: 4px;
+}
+
+.iperf-monitor-process-details.is-collapsed .iperf-disclosure-chevron {
+  transform: rotate(-90deg);
+}
+
+.iperf-monitor-process-details.is-collapsed .iperf-monitor-table-wrap {
+  display: none;
+}
+
+.iperf-monitor-extra {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 3px;
+  border-top: 1px solid var(--ip-line-soft);
+}
+
+.iperf-monitor-extra > summary {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+  color: var(--ip-text-dim);
+  font-size: 9.5px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.iperf-monitor-extra > summary::-webkit-details-marker {
+  display: none;
+}
+
+.iperf-monitor-extra > summary .iperf-disclosure-chevron {
+  margin-left: auto;
+}
+
+.iperf-monitor-process-details .iperf-monitor-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  margin-top: 3px;
+  overflow: auto;
+}
+
+.iperf-monitor-extra .iperf-console-small {
+  margin-top: 3px;
+}
+
+.iperf-monitor-table th,
+.iperf-monitor-table td {
+  padding: 2px 6px;
+  font-size: 9px;
+}
+
+
 .iperf-monitor-table {
   width: max-content;
   min-width: 100%;
 }
+
+.iperf-monitor-table td.is-missing { color: var(--ip-text-muted); font-style: italic; }
+.iperf-monitor-table td.is-hot { color: var(--ip-warning); font-weight: 700; }
+
 .iperf-monitor-table tr.is-section td {
-  color: var(--text-muted);
-  font-size: 10px;
+  color: var(--ip-text-muted);
+  font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-@container (max-width: 900px) {
-  .iperf-chart-hint { display: none; }
+/* ── Analysis page ─────────────────────────────────────────────────── */
+
+.iperf-analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.35fr);
+  gap: 10px;
+  align-items: start;
 }
 
-@container (max-width: 820px) {
-  .iperf-report-actions .action-btn {
-    padding: 2px 4px;
-    font-size: 10px;
-  }
+.iperf-import-panel .iperf-panel-body {
+  gap: 9px;
 }
 
-@media (max-height: 820px) {
-  .iperf-chart {
-    height: 104px;
-    min-height: 104px;
-  }
-
-  .iperf-console { max-height: 80px; }
-  .iperf-monitor-chart { height: 84px; }
-  .iperf-monitor-table-wrap { max-height: 120px; }
+.iperf-muted-copy {
+  margin: 0;
+  color: var(--ip-text-muted);
+  font-size: 10.5px;
+  line-height: 1.5;
 }
 
-/* ── Live chart ────────────────────────────────────────────────────── */
+.iperf-muted-copy code {
+  color: var(--ip-text-dim);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.iperf-json-input {
+  min-height: 290px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.iperf-import-hint {
+  color: var(--ip-text-muted);
+  font-size: 9.5px;
+}
+
+.iperf-analysis-result-panel {
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.iperf-analysis-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.iperf-analysis-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iperf-analysis-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iperf-analysis-chart-wrap .iperf-chart {
+  height: clamp(210px, 28vh, 310px);
+  min-height: 190px;
+}
+
+.iperf-empty-state {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px;
+  padding: 24px;
+  border: 1px dashed var(--ip-line);
+  border-radius: 9px;
+  background: var(--ip-surface-inset);
+  color: var(--ip-text-muted);
+  text-align: center;
+}
+
+.iperf-empty-state .icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  color: rgba(var(--ip-accent-rgb), 0.65);
+}
+
+.iperf-empty-state strong {
+  color: var(--ip-text-dim);
+  font-size: 12px;
+}
+
+.iperf-empty-state span {
+  max-width: 360px;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.iperf-page-status {
+  margin-left: auto;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.iperf-page-status.is-running { color: var(--ip-accent); }
+.iperf-page-status.is-ok { color: var(--ip-success); }
+.iperf-page-status.is-error { color: var(--ip-danger); }
+
+/* ── History page ──────────────────────────────────────────────────── */
+
+.iperf-history-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 2px 1px;
+}
+
+.iperf-history-toolbar > div:first-child {
+  flex: 0 0 auto;
+}
+
+.iperf-history-toolbar > .iperf-page-status {
+  align-self: center;
+  margin-left: 0;
+}
+
+.iperf-history-search {
+  position: relative;
+  flex: 0 1 280px;
+  min-width: 170px;
+  margin-left: auto;
+}
+
+.iperf-history-search .icon {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  z-index: 1;
+  color: var(--ip-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.iperf-stage .iperf-history-search input {
+  padding-left: 32px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.iperf-history-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.iperf-history-list-panel {
+  padding: 8px;
+  min-height: 320px;
+}
+
+.iperf-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.iperf-history-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--ip-surface-inset);
+  color: var(--ip-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.iperf-history-item:hover {
+  background: var(--ip-surface-hover);
+}
+
+.iperf-history-item.is-active {
+  border-color: rgba(var(--ip-accent-rgb), 0.42);
+  background: rgba(var(--ip-accent-rgb), 0.075);
+  box-shadow: inset 2px 0 0 var(--ip-accent);
+}
+
+.iperf-history-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iperf-history-item-title {
+  overflow: hidden;
+  color: var(--ip-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-history-item-time {
+  flex: 0 0 auto;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.iperf-history-item-meta {
+  overflow: hidden;
+  color: var(--ip-text-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iperf-history-item-stats {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iperf-history-item-rate {
+  color: var(--ip-text);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.iperf-history-item-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ip-text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.iperf-history-source {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(124, 152, 180, 0.1);
+  color: var(--ip-text-dim);
+}
+
+.iperf-history-source.is-import {
+  background: rgba(var(--ip-accent-rgb), 0.1);
+  color: var(--ip-accent);
+}
+
+.iperf-history-detail-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.iperf-history-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.iperf-history-detail .iperf-panel-head h3 {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.iperf-history-report {
+  min-height: 260px;
+  max-height: 480px;
+}
+
+/* ── Live chart decoration ─────────────────────────────────────────── */
 
 .iperf-chart .iperf-avg-line {
-  stroke: rgba(23, 32, 51, 0.34);
+  stroke: rgba(154, 175, 194, 0.36);
   stroke-width: 1;
   stroke-dasharray: 4 4;
 }
 
-.iperf-chart .iperf-avg-label { fill: rgba(23, 32, 51, 0.58); }
+.iperf-chart .iperf-avg-label { fill: rgba(154, 175, 194, 0.72); }
 
 .iperf-chart .iperf-live-pulse {
   fill: none;
-  stroke: #338ced;
+  stroke: var(--ip-accent);
   stroke-width: 2;
   transform-box: fill-box;
   transform-origin: center;
@@ -1184,7 +2397,7 @@
 }
 
 .iperf-chart .iperf-live-tag {
-  fill: var(--danger);
+  fill: var(--ip-danger);
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 700;
@@ -1192,10 +2405,309 @@
 }
 
 @keyframes iperf-live-pulse {
-  from { transform: scale(1); opacity: 0.9; }
-  to { transform: scale(3); opacity: 0; }
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(3); }
+}
+
+/* ── Responsive workbench behaviour ────────────────────────────────── */
+
+@container (max-width: 1200px) {
+  .iperf-chart-hint {
+    display: none;
+  }
+}
+
+@container (max-width: 860px) {
+  .iperf-setup-column {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "connection"
+      "parameters"
+      "advanced"
+      "footer";
+  }
+
+  .iperf-form-section-parameters {
+    padding-top: 8px;
+    padding-left: 0;
+    border-top: 1px solid var(--ip-line-soft);
+    border-left: 0;
+  }
+
+  .iperf-main-stack {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "metrics"
+      "chart"
+      "monitor"
+      "result"
+      "console";
+    grid-template-rows: auto clamp(260px, 32vh, 320px) minmax(290px, auto) auto auto;
+  }
+
+  .iperf-analysis-grid,
+  .iperf-history-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iperf-page-tabs {
+    flex: 1 1 auto;
+  }
+
+  .iperf-page-tab {
+    flex: 1 1 0;
+  }
+
+  .iperf-env,
+  .iperf-env.is-collapsed {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .iperf-history-list {
+    max-height: 300px;
+  }
+}
+
+@container (max-width: 780px) {
+  .iperf-metric-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .iperf-result-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iperf-result-body > .iperf-flows,
+  .iperf-result-body > .iperf-finding-list {
+    grid-column: 1 / -1;
+  }
+
+  .iperf-metric-primary {
+    grid-column: 1 / -1;
+    padding-right: 0;
+    padding-bottom: 6px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ip-line-soft);
+  }
+}
+
+@container (max-width: 620px) {
+  .iperf-stage {
+    padding: 8px;
+  }
+
+  .iperf-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iperf-field-span-2 {
+    grid-column: auto;
+  }
+
+  .iperf-runbar {
+    align-items: flex-start;
+  }
+
+  .iperf-runbar-main {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+
+  .iperf-runbar-vitals {
+    display: none !important;
+  }
+
+  .iperf-runbar-actions {
+    margin-left: auto;
+  }
+
+  .iperf-chart-head {
+    align-items: flex-start;
+  }
+
+  .iperf-chart-actions {
+    margin-left: 0;
+  }
+
+  .iperf-report-actions .action-btn {
+    padding: 0 7px;
+    font-size: 9.5px;
+  }
+
+  .iperf-console-summary .iperf-disclosure-meta {
+    display: none;
+  }
+
+  .iperf-history-search {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .iperf-page-status {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+@container (max-width: 440px) {
+  .iperf-page-tab {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+
+  .iperf-metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .iperf-metric-primary {
+    grid-column: 1 / -1;
+  }
+
+  .iperf-metric-item {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .iperf-hero-value strong {
+    font-size: 18px;
+  }
+
+  .iperf-page-tabs {
+    width: 100%;
+  }
+
+  .iperf-env {
+    min-width: 0;
+  }
+
+  .iperf-env-helpers {
+    display: none;
+  }
+}
+
+@media (max-height: 820px) {
+  .iperf-main-stack,
+  .iperf-stage.is-setup-collapsed .iperf-main-stack {
+    grid-template-rows: auto minmax(220px, 1fr) auto auto;
+  }
+
+  .iperf-stage.is-setup-collapsed .iperf-main-stack:has(#iperf-console-panel[open]) {
+    grid-template-rows: auto minmax(220px, 1fr) auto auto;
+  }
+
+  .iperf-analysis-chart-wrap .iperf-chart {
+    height: 190px;
+    min-height: 170px;
+  }
+
+  .iperf-json-input {
+    min-height: 180px;
+  }
+
+  .iperf-console {
+    height: clamp(84px, 12vh, 120px);
+    max-height: 140px;
+  }
+
+  .iperf-monitor-chart {
+    height: 56px;
+  }
+
+  .iperf-monitor-chart-head .iperf-legend-item {
+    font-size: 8px;
+  }
+}
+
+@media (max-height: 760px) {
+  .iperf-metric-panel {
+    min-height: 40px;
+    padding: 3px 8px;
+    border-radius: 9px;
+  }
+
+  .iperf-metric-strip {
+    min-height: 32px;
+    gap: 5px;
+  }
+
+  .iperf-hero-value strong {
+    font-size: 17px;
+  }
+
+  .iperf-metric-item strong {
+    font-size: 10px;
+  }
+
+  .iperf-main-stack,
+  .iperf-stage.is-setup-collapsed .iperf-main-stack,
+  .iperf-stage.is-setup-collapsed .iperf-main-stack:has(#iperf-console-panel[open]) {
+    grid-template-rows: auto minmax(200px, 1fr) auto auto;
+    gap: 6px;
+  }
+
+  /* Preserve the chart row on 720p screens by letting only Final Result's
+     body scroll. Its actions remain fixed in the card header. */
+  .iperf-result-card {
+    max-height: 104px;
+  }
+
+  .iperf-result-head {
+    padding: 5px 8px;
+  }
+
+  .iperf-result-body {
+    padding-top: 5px;
+  }
+
+  .iperf-console {
+    height: 78px;
+    max-height: 96px;
+  }
+
+  .iperf-console-summary {
+    min-height: 26px;
+    padding: 2px 8px;
+  }
+
+  .iperf-monitor-body {
+    gap: 2px;
+    padding: 4px 6px 5px;
+  }
+
+  .iperf-monitor-kpis .iperf-kpi {
+    padding: 2px 5px;
+  }
+
+  .iperf-monitor-kpis .iperf-kpi strong {
+    font-size: 11.5px;
+  }
+
+  .iperf-monitor-watched {
+    padding: 2px 3px;
+  }
+
+  .iperf-monitor-chart {
+    height: 48px;
+  }
+
+  .iperf-monitor-process-toggle,
+  .iperf-monitor-extra > summary {
+    min-height: 14px;
+  }
+}
+
+@media (min-height: 1000px) {
+  .iperf-monitor-chart {
+    height: 110px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .iperf-chart .iperf-live-pulse { animation: none; }
+  .iperf-disclosure-chevron,
+  .iperf-progress-fill,
+  .iperf-runbar-progress > span { transition: none; }
 }

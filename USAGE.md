@@ -275,7 +275,7 @@ Windows 便携版目录中存在 `ProbeTerm.portable` 时，配置、WebView 数
 ![关于 ProbeTerm 与检查更新](docs/images/usage/about-update.png)
 
 1. 选择 `Help > Check for Updates…`。
-2. ProbeTerm 从 GitHub Releases 读取签名更新清单 `latest.json`。当前版本为最新版时会显示当前版本已是最新（例如 `ProbeTerm v1.0.2 is up to date.`）。
+2. ProbeTerm 从 GitHub Releases 读取签名更新清单 `latest.json`。当前版本为最新版时会显示当前版本已是最新（例如 `ProbeTerm v1.0.3 is up to date.`）。
 3. 有新版本时，About 页面和启动后的更新提示卡片会显示版本、发布说明和 **Update now**。
 4. 点击 **Update now** 并确认。应用会显示下载进度，验证安装包签名，然后启动安装并重启。
 

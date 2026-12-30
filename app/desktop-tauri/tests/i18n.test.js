@@ -54,6 +54,21 @@ test('unknown languages fall back to English, which passes text through', () => 
   assert.equal(i18n.t('Settings'), 'Settings');
 });
 
+test('iPerf3 workbench labels translate to Chinese', () => {
+  const { i18n } = loadI18n({ initialLanguage: 'zh' });
+  i18n.apply('zh');
+  assert.equal(i18n.t('Server · listening'), '服务端 · 监听中');
+  assert.equal(i18n.t('Client → Server'), '客户端 → 服务端');
+  assert.equal(i18n.t('Rate Limit'), '速率限制');
+  assert.equal(i18n.t('Extra arguments'), '附加参数');
+  assert.equal(i18n.t('No JSON analyzed yet'), '尚未分析 JSON');
+  assert.equal(i18n.t('Saved Report'), '已保存报告');
+  assert.equal(i18n.t('Completed tests and analyzed JSON appear here automatically.'),
+    '已完成的测试和分析过的 JSON 会自动显示在这里。');
+  assert.equal(i18n.t('Final result after the test · PC → module'), '测试结束后的最终结果 · PC → module');
+  assert.equal(i18n.t('Live throughput · 2 intervals'), '实时吞吐量 · 2 个区间');
+});
+
 test('Chinese keeps surrounding whitespace and leaves unknown text alone', () => {
   const { i18n } = loadI18n();
   i18n.apply('zh');

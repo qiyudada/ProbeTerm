@@ -1837,20 +1837,27 @@ const els = {
   fxDeleteRemote: document.getElementById('fx-delete-remote'),
   fxDeleteBtn: document.getElementById('fx-delete-btn'),
   fxDeleteOutput: document.getElementById('fx-delete-output'),
-  // iPerf3. The page is a measurement workflow, so the elements follow it:
-  // environment (can a test run?), path (which endpoints, which way), settings,
-  // the live result, and the record.
+  // iPerf3 workbench: Test, Analysis and History share one instrument.
   iperfHeadStatus: document.getElementById('iperf-head-status'),
   iperfStatus: document.getElementById('iperf-status'),
   iperfStatusBtn: document.getElementById('iperf-status-btn'),
+  iperfStage: document.getElementById('iperf-stage'),
+  iperfTabTest: document.getElementById('iperf-page-tab-test'),
+  iperfTabAnalysis: document.getElementById('iperf-page-tab-analysis'),
+  iperfTabHistory: document.getElementById('iperf-page-tab-history'),
+  iperfPageTest: document.getElementById('iperf-page-test'),
+  iperfPageAnalysis: document.getElementById('iperf-page-analysis'),
+  iperfPageHistory: document.getElementById('iperf-page-history'),
   iperfEnv: document.getElementById('iperf-env'),
   iperfEnvSummary: document.getElementById('iperf-env-summary'),
   iperfEnvDetail: document.getElementById('iperf-env-detail'),
   iperfEnvHelpers: document.getElementById('iperf-env-helpers'),
   iperfEnvToggle: document.getElementById('iperf-env-toggle'),
-  iperfStage: document.getElementById('iperf-stage'),
+  iperfRunbar: document.getElementById('iperf-runbar'),
   iperfRunbarState: document.getElementById('iperf-runbar-state'),
+  iperfRunbarDirection: document.getElementById('iperf-runbar-direction'),
   iperfRunbarPath: document.getElementById('iperf-runbar-path'),
+  iperfRunbarRemaining: document.getElementById('iperf-runbar-remaining'),
   iperfRunbarThroughput: document.getElementById('iperf-runbar-throughput'),
   iperfRunbarCpu: document.getElementById('iperf-runbar-cpu'),
   iperfRunbarWatch: document.getElementById('iperf-runbar-watch'),
@@ -1885,8 +1892,10 @@ const els = {
   iperfParallel: document.getElementById('iperf-parallel'),
   iperfBitrate: document.getElementById('iperf-bitrate'),
   iperfBitrateLabel: document.getElementById('iperf-bitrate-label'),
+  iperfDscp: document.getElementById('iperf-dscp'),
   iperfOmit: document.getElementById('iperf-omit'),
   iperfTitle: document.getElementById('iperf-title'),
+  iperfExtraArgs: document.getElementById('iperf-extra-args'),
   iperfZerocopy: document.getElementById('iperf-zerocopy'),
   iperfRunBtn: document.getElementById('iperf-run-btn'),
   iperfStopBtn: document.getElementById('iperf-stop-btn'),
@@ -1904,6 +1913,7 @@ const els = {
   iperfLiveSummary: document.getElementById('iperf-live-summary'),
   iperfFlows: document.getElementById('iperf-flows'),
   iperfFindings: document.getElementById('iperf-findings'),
+  iperfChartEmpty: document.getElementById('iperf-chart-empty'),
   iperfChartBlock: document.getElementById('iperf-chart-block'),
   iperfChart: document.getElementById('iperf-chart'),
   iperfChartTitle: document.getElementById('iperf-chart-title'),
@@ -1921,11 +1931,47 @@ const els = {
   iperfSaveReport: document.getElementById('iperf-save-report'),
   iperfOpenExports: document.getElementById('iperf-open-exports'),
   iperfReport: document.getElementById('iperf-report'),
+  iperfAnalysisStatus: document.getElementById('iperf-analysis-status'),
+  iperfAnalysisClear: document.getElementById('iperf-analysis-clear'),
+  iperfAnalysisEmpty: document.getElementById('iperf-analysis-empty'),
+  iperfAnalysisContent: document.getElementById('iperf-analysis-content'),
+  iperfAnalysisMeta: document.getElementById('iperf-analysis-meta'),
+  iperfAnalysisSummary: document.getElementById('iperf-analysis-summary'),
+  iperfAnalysisFlows: document.getElementById('iperf-analysis-flows'),
+  iperfAnalysisChartWrap: document.getElementById('iperf-analysis-chart-wrap'),
+  iperfAnalysisChart: document.getElementById('iperf-analysis-chart'),
+  iperfAnalysisTable: document.getElementById('iperf-analysis-table'),
+  iperfAnalysisFindings: document.getElementById('iperf-analysis-findings'),
+  iperfAnalysisReport: document.getElementById('iperf-analysis-report'),
+  iperfAnalysisCopyReport: document.getElementById('iperf-analysis-copy-report'),
+  iperfAnalysisDownloadReport: document.getElementById('iperf-analysis-download-report'),
+  iperfAnalysisSaveReport: document.getElementById('iperf-analysis-save-report'),
+  iperfAnalysisOpenExports: document.getElementById('iperf-analysis-open-exports'),
+  iperfHistoryCount: document.getElementById('iperf-history-count'),
+  iperfHistoryStatus: document.getElementById('iperf-history-status'),
+  iperfHistorySearch: document.getElementById('iperf-history-search'),
+  iperfHistoryClear: document.getElementById('iperf-history-clear'),
+  iperfHistoryEmpty: document.getElementById('iperf-history-empty'),
+  iperfHistoryList: document.getElementById('iperf-history-list'),
+  iperfHistoryDetailEmpty: document.getElementById('iperf-history-detail-empty'),
+  iperfHistoryDetail: document.getElementById('iperf-history-detail'),
+  iperfHistoryDetailTitle: document.getElementById('iperf-history-detail-title'),
+  iperfHistoryDetailMeta: document.getElementById('iperf-history-detail-meta'),
+  iperfHistorySummary: document.getElementById('iperf-history-summary'),
+  iperfHistoryFlows: document.getElementById('iperf-history-flows'),
+  iperfHistoryReport: document.getElementById('iperf-history-report'),
+  iperfHistoryAnalyze: document.getElementById('iperf-history-analyze'),
+  iperfHistoryCopyReport: document.getElementById('iperf-history-copy-report'),
+  iperfHistoryDownloadReport: document.getElementById('iperf-history-download-report'),
+  iperfHistorySaveReport: document.getElementById('iperf-history-save-report'),
+  iperfHistoryDelete: document.getElementById('iperf-history-delete'),
+  iperfConsolePanel: document.getElementById('iperf-console-panel'),
   iperfConsole: document.getElementById('iperf-console'),
   iperfConsoleMeta: document.getElementById('iperf-console-meta'),
   iperfConsoleFollow: document.getElementById('iperf-console-follow'),
   iperfConsoleCopy: document.getElementById('iperf-console-copy'),
   iperfConsoleClear: document.getElementById('iperf-console-clear'),
+  iperfConsoleActions: document.getElementById('iperf-console-actions'),
   iperfMonitorEnabled: document.getElementById('iperf-monitor-enabled'),
   iperfMonitorSource: document.getElementById('iperf-monitor-source'),
   iperfMonitorSerial: document.getElementById('iperf-monitor-serial'),
@@ -1937,7 +1983,11 @@ const els = {
   iperfMonitorStatus: document.getElementById('iperf-monitor-status'),
   iperfMonitorCard: document.getElementById('iperf-monitor-card'),
   iperfMonitorMeta: document.getElementById('iperf-monitor-meta'),
+  iperfMonitorProcessDetails: document.getElementById('iperf-monitor-process-details'),
+  iperfMonitorProcessToggle: document.getElementById('iperf-monitor-process-toggle'),
+  iperfMonitorProcessMeta: document.getElementById('iperf-monitor-process-meta'),
   iperfMonitorKpis: document.getElementById('iperf-monitor-kpis'),
+  iperfMonitorWatched: document.getElementById('iperf-monitor-watched'),
   iperfMonitorChart: document.getElementById('iperf-monitor-chart'),
   iperfMonitorLegend: document.getElementById('iperf-monitor-legend'),
   iperfMonitorTable: document.getElementById('iperf-monitor-table'),
@@ -2179,6 +2229,24 @@ const breathState = {
 if (window.probexDesktop && els.footerVersion) {
   els.footerVersion.textContent = `v${window.probexDesktop.appVersion}`;
 }
+
+const IPERF_FORM_STORAGE_KEY = 'probex.iperf.form';
+const IPERF_FORM_FIELDS = [
+  'iperfRole', 'iperfBind', 'iperfHost', 'iperfPort', 'iperfRemoteLabel', 'iperfLink', 'iperfDirection',
+  'iperfProtocol', 'iperfDuration', 'iperfInterval', 'iperfParallel', 'iperfBitrate',
+  'iperfDscp', 'iperfOmit', 'iperfTitle', 'iperfExtraArgs', 'iperfZerocopy',
+  'iperfMonitorEnabled', 'iperfMonitorSource', 'iperfMonitorInterval', 'iperfMonitorProcesses',
+  'iperfMonitorCommand',
+];
+const IPERF_HISTORY_STORAGE_KEY = 'probex.iperf.history';
+const IPERF_HISTORY_LIMIT = 25;
+const IPERF_HISTORY_SERIES_LIMIT = 600;
+const IPERF_PAGES = ['test', 'analysis', 'history'];
+const IPERF_FLOW_COLORS = { forward: '#338ced', backward: '#e76624', combined: '#8b99ac' };
+const IPERF_FLOW_LABELS = {
+  clientToServer: 'Client → server',
+  serverToClient: 'Server → client',
+};
 
 boot();
 
@@ -6105,8 +6173,14 @@ function initWindowResizeHandler() {
     resizeTimer = setTimeout(fitAllTerminals, RESIZE_DEBOUNCE_MS);
     // The throughput chart is an SVG sized from its host's client box, so a
     // resize has to redraw it — a viewBox does not rescale an explicit width.
-    if (state.iperf?.chartSeries?.length && state.activeTab === 'iperf') {
-      renderIperfChart(state.iperf.chartSeries, state.iperf.chartOptions || {});
+    if (state.activeTab === 'iperf') {
+      if (state.iperf?.chartSeries?.length) {
+        renderIperfChart(state.iperf.chartSeries, state.iperf.chartOptions || {});
+      }
+      if (state.iperf?.analysisResult) {
+        const points = buildIperfChartSeries(state.iperf.analysisResult.analysis || {});
+        if (points.length) renderIperfAnalysisChart(els.iperfAnalysisChart, points);
+      }
     }
   });
 }
@@ -18490,12 +18564,14 @@ function setActiveTab(tab) {
     void refreshIperfStatus();
   }
   if (nextTab === 'iperf') {
-    // The result card and the chart are already painted; a visit just has to
-    // redraw the command preview (it follows the form, not the tab) and give the
-    // chart its real width, which is zero while the panel is display:none.
+    // A visit gives charts their real width (it is zero while the panel is
+    // hidden) and keeps the command preview in step with the form.
     syncIperfCommand();
-    if (iperfState().chartSeries?.length) {
-      renderIperfChart(iperfState().chartSeries, iperfState().chartOptions || {});
+    const iperf = iperfState();
+    if (iperf.activePage === 'test' && iperf.chartSeries?.length) {
+      renderIperfChart(iperf.chartSeries, iperf.chartOptions || {});
+    } else if (iperf.activePage === 'analysis' && iperf.analysisResult) {
+      renderIperfAnalysis(iperf.analysisResult);
     }
   }
   // First visit loads; later visits reuse what is already on screen, because the
@@ -20169,13 +20245,6 @@ async function requestJson(pathname, options = {}) {
 // The two flow series. Validated categorical slots 1 and 2 (blue, orange) on
 // this dark surface; the same values are in styles-iperf.css, and the legend and
 // chart read them from here so the two cannot drift.
-const IPERF_FLOW_COLORS = { forward: '#338ced', backward: '#e76624', combined: '#8b99ac' };
-
-const IPERF_FLOW_LABELS = {
-  clientToServer: 'Client → server',
-  serverToClient: 'Server → client',
-};
-
 function iperfElements() {
   return els;
 }
@@ -20186,6 +20255,9 @@ function bindIperfUi() {
     const iperf = iperfState();
     setIperfEnvExpanded(!iperf.envExpanded, true, true);
   });
+  els.iperfTabTest?.addEventListener('click', () => setIperfPage('test'));
+  els.iperfTabAnalysis?.addEventListener('click', () => setIperfPage('analysis'));
+  els.iperfTabHistory?.addEventListener('click', () => setIperfPage('history'));
   els.iperfSetupToggle?.addEventListener('click', () => setIperfSetupCollapsed(!iperfState().setupCollapsed));
   els.iperfRunbarStop?.addEventListener('click', () => stopIperfTest());
   els.iperfGetBtn?.addEventListener('click', () => void startIperfInstall(''));
@@ -20194,10 +20266,32 @@ function bindIperfUi() {
   els.iperfStopBtn?.addEventListener('click', () => stopIperfTest());
   els.iperfParseJson?.addEventListener('click', () => void parseIperfJsonReport());
   els.iperfClear?.addEventListener('click', () => clearIperfReport());
-  els.iperfCopyReport?.addEventListener('click', () => void copyIperfReport());
-  els.iperfDownloadReport?.addEventListener('click', () => downloadIperfReport());
-  els.iperfSaveReport?.addEventListener('click', () => void saveIperfReport());
+  els.iperfAnalysisClear?.addEventListener('click', () => clearIperfAnalysis());
+  els.iperfCopyReport?.addEventListener('click', () => void copyIperfReportFor('test'));
+  els.iperfDownloadReport?.addEventListener('click', () => downloadIperfReportFor('test'));
+  els.iperfSaveReport?.addEventListener('click', () => void saveIperfReportFor('test'));
   els.iperfOpenExports?.addEventListener('click', () => void openIperfExports());
+  els.iperfAnalysisCopyReport?.addEventListener('click', () => void copyIperfReportFor('analysis'));
+  els.iperfAnalysisDownloadReport?.addEventListener('click', () => downloadIperfReportFor('analysis'));
+  els.iperfAnalysisSaveReport?.addEventListener('click', () => void saveIperfReportFor('analysis'));
+  els.iperfAnalysisOpenExports?.addEventListener('click', () => void openIperfExports());
+  els.iperfHistoryCopyReport?.addEventListener('click', () => void copyIperfReportFor('history'));
+  els.iperfHistoryDownloadReport?.addEventListener('click', () => downloadIperfReportFor('history'));
+  els.iperfHistorySaveReport?.addEventListener('click', () => void saveIperfReportFor('history'));
+  els.iperfHistoryAnalyze?.addEventListener('click', () => openActiveIperfHistoryInAnalysis());
+  els.iperfHistoryDelete?.addEventListener('click', () => deleteActiveIperfHistoryRecord());
+  els.iperfHistoryClear?.addEventListener('click', () => clearIperfHistory());
+  els.iperfHistorySearch?.addEventListener('input', () => {
+    iperfState().historyFilter = String(els.iperfHistorySearch.value || '');
+    renderIperfHistory();
+  });
+  els.iperfHistoryList?.addEventListener('click', (event) => {
+    const node = event?.target?.closest?.('[data-iperf-history-open]');
+    const id = typeof node?.getAttribute === 'function' ? String(node.getAttribute('data-iperf-history-open') || '') : '';
+    if (!id) return;
+    iperfState().activeHistoryId = id;
+    renderIperfHistory();
+  });
   els.iperfCopyCommand?.addEventListener('click', () => {
     writeClipboardText(String(state.iperf.command || ''));
     setIperfRunStatus('Command copied', 'ok');
@@ -20210,6 +20304,7 @@ function bindIperfUi() {
   els.iperfChartTableToggle?.addEventListener('click', () => setIperfChartTableVisible(!state.iperf.chartTable));
   els.iperfChartReset?.addEventListener('click', () => resetIperfChartView());
   bindIperfChartInteractions();
+  els.iperfConsoleActions?.addEventListener('click', (event) => event?.stopPropagation?.());
   els.iperfConsoleClear?.addEventListener('click', () => clearIperfConsole('Output of the next run appears here.'));
   els.iperfConsoleCopy?.addEventListener('click', () => {
     writeClipboardText(iperfState().consoleText.join(''));
@@ -20217,6 +20312,7 @@ function bindIperfUi() {
   });
   els.iperfMonitorSample?.addEventListener('click', () => void sampleIperfMonitorNow());
   els.iperfMonitorDevices?.addEventListener('click', () => void refreshIperfAdbDevices());
+  els.iperfMonitorProcessToggle?.addEventListener('click', toggleIperfMonitorProcesses);
   els.iperfMonitorSerial?.addEventListener('change', () => {
     iperfState().monitorSerial = String(els.iperfMonitorSerial.value || '');
     saveIperfForm();
@@ -20235,7 +20331,8 @@ function bindIperfUi() {
   for (const element of [
     els.iperfRole, els.iperfBind, els.iperfHost, els.iperfPort, els.iperfRemoteLabel,
     els.iperfLink, els.iperfDirection, els.iperfProtocol, els.iperfDuration, els.iperfInterval,
-    els.iperfParallel, els.iperfBitrate, els.iperfOmit, els.iperfTitle, els.iperfZerocopy,
+    els.iperfParallel, els.iperfBitrate, els.iperfDscp, els.iperfOmit, els.iperfTitle,
+    els.iperfExtraArgs, els.iperfZerocopy,
   ]) {
     element?.addEventListener('change', () => {
       syncIperfCommand();
@@ -20248,7 +20345,8 @@ function bindIperfUi() {
   // Enter in a text field starts the test, like submitting a form.
   for (const element of [
     els.iperfHost, els.iperfPort, els.iperfRemoteLabel, els.iperfLink, els.iperfDuration,
-    els.iperfInterval, els.iperfParallel, els.iperfBitrate, els.iperfOmit, els.iperfTitle,
+    els.iperfInterval, els.iperfParallel, els.iperfBitrate, els.iperfDscp, els.iperfOmit,
+    els.iperfTitle, els.iperfExtraArgs,
   ]) {
     element?.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' || event.isComposing || iperfState().running) return;
@@ -20257,6 +20355,8 @@ function bindIperfUi() {
     });
   }
   restoreIperfForm();
+  loadIperfHistory();
+  resetIperfMonitorView(false);
   syncIperfMonitorControls();
 }
 
@@ -20269,11 +20369,18 @@ function iperfState() {
     envUserExpanded: false,
     running: false,
     controller: null,
+    activePage: 'test',
     lastAnalysis: null,
     lastReport: '',
     lastCommand: '',
     lastPath: null,
+    analysisResult: null,
+    history: null,
+    historyLoaded: false,
+    historyFilter: '',
+    activeHistoryId: '',
     liveSeries: [],
+    liveBytes: 0,
     liveStartedAt: 0,
     liveDurationMs: 0,
     chartTable: false,
@@ -20309,16 +20416,21 @@ function setIperfSetupCollapsed(collapsed) {
   els.iperfSetupColumn?.classList.toggle('hidden', iperf.setupCollapsed);
   els.iperfSetupToggle?.setAttribute('aria-expanded', String(!iperf.setupCollapsed));
   if (els.iperfSetupToggle) {
-    els.iperfSetupToggle.textContent = iperf.setupCollapsed ? 'Show setup' : 'Collapse setup';
+    els.iperfSetupToggle.textContent = iperf.setupCollapsed ? 'Show setup' : 'Hide setup';
   }
 }
 
 function syncIperfOutputLayout() {
-  const monitorVisible = Boolean(els.iperfMonitorCard && !els.iperfMonitorCard.classList.contains('hidden'));
+  const monitorVisible = Boolean(els.iperfMonitorCard?.classList.contains('has-samples'));
   els.iperfOutputColumn?.classList.toggle('has-live-monitor', monitorVisible);
 }
 
 function setIperfRunbarState(text, tone) {
+  if (els.iperfRunbar) {
+    els.iperfRunbar.classList.toggle('is-running', tone === 'running');
+    els.iperfRunbar.classList.toggle('is-ok', tone === 'ok');
+    els.iperfRunbar.classList.toggle('is-error', tone === 'error');
+  }
   if (!els.iperfRunbarState) return;
   els.iperfRunbarState.textContent = String(text || '');
   els.iperfRunbarState.classList.toggle('is-running', tone === 'running');
@@ -20327,6 +20439,12 @@ function setIperfRunbarState(text, tone) {
 }
 
 function setIperfRunbarPath(body = iperfRequestBody()) {
+  if (els.iperfRunbarDirection) {
+    els.iperfRunbarDirection.textContent = body.mode === 'server'
+      ? 'Server · listening'
+      : body.direction === 'reverse' ? 'Server → Client'
+        : body.direction === 'bidir' ? 'Bidirectional' : 'Client → Server';
+  }
   if (!els.iperfRunbarPath) return;
   if (body.mode === 'server') {
     const local = body.bind || (iperfState().localAddresses || [])[0]?.address || 'this machine';
@@ -20336,6 +20454,10 @@ function setIperfRunbarPath(body = iperfRequestBody()) {
   const direction = body.direction === 'reverse' ? '← reverse'
     : body.direction === 'bidir' ? '↔ bidirectional' : '→ forward';
   els.iperfRunbarPath.textContent = `This machine ${direction} ${body.host || '<peer>'}:${body.port} · ${body.duration}s × ${body.parallel}`;
+}
+
+function setIperfRunbarRemaining(text) {
+  if (els.iperfRunbarRemaining) els.iperfRunbarRemaining.textContent = String(text || '—');
 }
 
 function setIperfRunbarThroughput(bits) {
@@ -20360,6 +20482,7 @@ function clearIperfRunbarVitals() {
   setIperfRunbarThroughput(0);
   if (els.iperfRunbarCpu) els.iperfRunbarCpu.textContent = '—';
   if (els.iperfRunbarWatch) els.iperfRunbarWatch.textContent = '';
+  setIperfRunbarRemaining('—');
 }
 
 // ── environment ──────────────────────────────────────────────────────
@@ -20428,14 +20551,6 @@ function setIperfEnvExpanded(expanded, canToggle = true, userInitiated = false) 
 
 // ── form persistence ─────────────────────────────────────────────────
 
-const IPERF_FORM_STORAGE_KEY = 'probex.iperf.form';
-const IPERF_FORM_FIELDS = [
-  'iperfRole', 'iperfHost', 'iperfPort', 'iperfRemoteLabel', 'iperfLink', 'iperfDirection',
-  'iperfProtocol', 'iperfDuration', 'iperfInterval', 'iperfParallel', 'iperfBitrate',
-  'iperfOmit', 'iperfTitle', 'iperfZerocopy',
-  'iperfMonitorEnabled', 'iperfMonitorSource', 'iperfMonitorInterval', 'iperfMonitorProcesses',
-  'iperfMonitorCommand',
-];
 
 function saveIperfForm() {
   const values = {};
@@ -20658,6 +20773,8 @@ function iperfRequestBody() {
     parallel: Number(els.iperfParallel?.value || 1),
     omit: Number(els.iperfOmit?.value || 0),
     title: String(els.iperfTitle?.value || '').trim(),
+    extraArgs: String(els.iperfExtraArgs?.value || '').trim(),
+    dscp: String(els.iperfDscp?.value || '').trim(),
     zerocopy: Boolean(els.iperfZerocopy?.checked),
   };
   if (mode === 'server') {
@@ -20689,7 +20806,8 @@ function syncIperfCommand() {
   const body = iperfRequestBody();
   const isServer = body.mode === 'server';
   if (els.iperfDirection) els.iperfDirection.disabled = isServer;
-  if (els.iperfBitrateLabel) els.iperfBitrateLabel.textContent = body.protocol === 'udp' ? 'UDP bitrate' : 'Rate limit (optional)';
+  if (els.iperfDscp) els.iperfDscp.disabled = isServer;
+  if (els.iperfBitrateLabel) els.iperfBitrateLabel.textContent = body.protocol === 'udp' ? 'UDP Rate Limit' : 'Rate Limit';
   const local = (iperfState().localAddresses || [])[0] || null;
   const localText = body.bind || (local ? local.address : 'this machine');
   const peerText = body.host || (isServer ? '<peer address>' : '<peer host>');
@@ -20716,6 +20834,47 @@ function setIperfPathSummary(html) {
   if (els.iperfPathSummary) els.iperfPathSummary.innerHTML = html;
 }
 
+/** Splits the advanced extra-arguments field exactly as the Rust runner does. */
+function iperfExtraArgTokens(text) {
+  const input = String(text || '');
+  const tokens = [];
+  let current = '';
+  let quote = '';
+  let started = false;
+  for (let index = 0; index < input.length; index += 1) {
+    const char = input[index];
+    if (char === '\\' && index + 1 < input.length) {
+      current += input[index + 1];
+      index += 1;
+      started = true;
+      continue;
+    }
+    if (quote) {
+      if (char === quote) quote = '';
+      else current += char;
+      started = true;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      started = true;
+      continue;
+    }
+    if (/\s/.test(char)) {
+      if (started) {
+        tokens.push(current);
+        current = '';
+        started = false;
+      }
+      continue;
+    }
+    current += char;
+    started = true;
+  }
+  if (started) tokens.push(current);
+  return tokens;
+}
+
 function iperfPreviewArgs(body) {
   const args = body.mode === 'server' ? ['-s', '-1'] : ['-c', body.host || '<peer>'];
   args.push('-J', '-p', String(body.port));
@@ -20726,12 +20885,14 @@ function iperfPreviewArgs(body) {
     if (body.protocol === 'udp') args.push('-u');
     if (body.protocol === 'sctp') args.push('--sctp');
     if (body.bitrate) args.push('-b', body.bitrate);
+    if (body.dscp) args.push('--dscp', body.dscp);
     if (body.direction === 'bidir') args.push('--bidir');
     else if (body.direction === 'reverse') args.push('-R');
     if (body.zerocopy) args.push('-Z');
     if (body.title) args.push('-T', body.title);
   }
   if (body.bind) args.push('-B', body.bind);
+  if (body.extraArgs) args.push(...iperfExtraArgTokens(body.extraArgs));
   return args;
 }
 
@@ -20858,13 +21019,17 @@ function startIperfRun(body) {
   iperf.runBody = body;
   iperf.stopRequested = false;
   iperf.lastError = '';
+  iperf.lastAnalysis = null;
+  iperf.lastReport = '';
   iperf.liveSeries = [];
+  iperf.liveBytes = 0;
   iperf.chartView = null;
   iperf.lastLiveBits = 0;
   iperf.liveStartedAt = Date.now();
   iperf.liveDurationMs = Math.max(1000, (Number(body.duration) || 10) * 1000);
   clearIperfRunbarVitals();
   setIperfRunbarPath(body);
+  setIperfRunbarRemaining(body.mode === 'server' ? 'Waiting' : `${body.duration}s left`);
   setIperfSetupCollapsed(true);
   setIperfPhase('starting', body.mode === 'server' ? 'Starting server…' : `Connecting to ${body.host}:${body.port}…`);
   renderIperfEmptyResult('', { live: true });
@@ -20994,6 +21159,7 @@ function finishIperfRun(token, kind, data, message) {
   const partial = kind === 'stopped' && Boolean(payload.analysis);
   if (kind === 'completed' || partial) {
     renderIperfResult(payload);
+    recordIperfHistory(payload, { source: 'test', body: iperf.runBody || {} });
     finishIperfConsole({ event: 'result', data: payload });
   } else {
     finishIperfConsole({ event: 'error', data: { message: kind === 'stopped' ? 'Stopped.' : message } });
@@ -21003,6 +21169,7 @@ function finishIperfRun(token, kind, data, message) {
 
   if (kind === 'completed') {
     const code = Number(payload.exitCode) || 0;
+    setIperfRunbarRemaining('Done');
     setIperfPhase('idle', code === 0 ? 'Completed' : `Completed · iperf3 exit ${code}`, 'ok');
     return;
   }
@@ -21017,6 +21184,7 @@ function finishIperfRun(token, kind, data, message) {
       }
     }
     if (els.iperfResultMeta) els.iperfResultMeta.textContent = partial ? 'Stopped · partial result' : 'Stopped';
+    setIperfRunbarRemaining('Stopped');
     setIperfPhase('idle', partial ? 'Stopped · partial result kept' : 'Stopped', '');
     return;
   }
@@ -21024,7 +21192,8 @@ function finishIperfRun(token, kind, data, message) {
   iperf.lastError = friendly;
   renderIperfError(friendly);
   if (els.iperfResultMeta) els.iperfResultMeta.textContent = 'Failed';
-  setIperfPhase('idle', 'Failed · see the result card and Live output', 'error');
+  setIperfRunbarRemaining('Failed');
+  setIperfPhase('idle', 'Failed · see Final Result and Console Output', 'error');
 }
 
 /** iperf3's own sentence, turned into what to do next. */
@@ -21073,6 +21242,7 @@ function stopIperfTest() {
   if (iperf.phase === 'idle' || iperf.phase === 'stopping' || !iperf.phase) return;
   iperf.stopRequested = true;
   const token = iperf.runToken;
+  setIperfRunbarRemaining('Stopping…');
   setIperfPhase('stopping', 'Stopping…');
   showIperfProgress(0, 'Stopping…');
   stopIperfProgressClock();
@@ -21090,6 +21260,11 @@ function appendIperfLiveInterval(data) {
   const series = data?.series || null;
   if (!series) return;
   iperf.liveSeries.push(series);
+  // The series carries bits/s for the chart; the interval envelope carries the
+  // byte count, summed here so the live Transfer KPI shows the running total.
+  const raw = data?.raw && typeof data.raw === 'object' ? data.raw : {};
+  const intervalBytes = Number(raw.bytes ?? raw.sum?.bytes) || 0;
+  if (intervalBytes > 0) iperf.liveBytes += intervalBytes;
   iperf.lastLiveBits = series.clientToServer + series.serverToClient;
   setIperfRunbarThroughput(iperf.lastLiveBits);
   updateIperfProgressClock();
@@ -21124,19 +21299,69 @@ function iperfLiveStats(points) {
 function setIperfResultLive(live) {
   const on = Boolean(live);
   els.iperfResultCard?.classList.toggle('is-live', on);
-  if (els.iperfLiveSummary) els.iperfLiveSummary.classList.toggle('hidden', !on || !state.iperf?.liveSeries?.length);
+  // The hero is the single live metric surface and stays mounted across the
+  // configuration → running → final transition.
+  els.iperfLiveSummary?.classList.remove('hidden');
+}
+
+function iperfSplitMetric(value) {
+  const text = String(value ?? '—').trim() || '—';
+  const match = text.match(/^(.+?)\s+([A-Za-z%/]+)$/);
+  return match ? { value: match[1], unit: match[2] } : { value: text, unit: '' };
+}
+
+function iperfHeroHtml(options = {}) {
+  const value = String(options.value || '—');
+  const parts = iperfSplitMetric(value);
+  const auxiliary = Array.isArray(options.auxiliary) ? options.auxiliary : [];
+  const empty = value === '—';
+  const title = options.meta ? ` title="${escapeHtml(options.meta)}"` : '';
+  return [
+    '<div class="iperf-metric-strip">',
+    `<div class="iperf-metric-primary"${title}>`,
+    `<span class="iperf-hero-label">${escapeHtml(options.label || 'Current Throughput')}</span>`,
+    `<div class="iperf-hero-value${empty ? ' is-empty' : ''}"><strong>${escapeHtml(parts.value)}</strong>${parts.unit ? `<span class="iperf-hero-unit">${escapeHtml(parts.unit)}</span>` : ''}</div>`,
+    '</div>',
+    auxiliary.map((item) => {
+      const sub = item.sub ? ` title="${escapeHtml(item.sub)}"` : '';
+      return `<div class="iperf-metric-item"${sub}><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`;
+    }).join(''),
+    '</div>',
+  ].join('');
+}
+
+function renderIperfHeroEmpty(meta = 'Ready · no active test') {
+  if (!els.iperfLiveSummary) return;
+  els.iperfLiveSummary.classList.remove('hidden');
+  els.iperfLiveSummary.innerHTML = iperfHeroHtml({
+    label: 'Current Throughput',
+    value: '—',
+    meta,
+    auxiliary: [
+      { label: 'Average', value: '—' },
+      { label: 'Peak', value: '—' },
+      { label: 'Retransmits', value: '—' },
+      { label: 'Transfer', value: '—' },
+    ],
+  });
 }
 
 function renderIperfEmptyResult(message, options = {}) {
   setIperfResultLive(options.live);
+  els.iperfResultCard?.classList.add('is-empty');
+  renderIperfHeroEmpty(options.live ? 'Connecting…' : 'Ready · no active test');
   if (els.iperfSummary) els.iperfSummary.textContent = message;
   if (els.iperfFlows) els.iperfFlows.classList.add('hidden');
   if (els.iperfFindings) els.iperfFindings.innerHTML = '';
   if (els.iperfChartBlock) els.iperfChartBlock.classList.add('hidden');
-  if (els.iperfLiveSummary) els.iperfLiveSummary.classList.add('hidden');
+  if (els.iperfChartEmpty) els.iperfChartEmpty.classList.remove('hidden');
   if (els.iperfChartTitle) els.iperfChartTitle.textContent = 'Throughput per interval';
   if (els.iperfResultMeta) els.iperfResultMeta.textContent = 'No test yet';
   setIperfReportActions(false);
+  if (els.iperfReport) {
+    els.iperfReport.textContent = '';
+    els.iperfReport.classList.add('hidden');
+  }
 }
 
 function renderIperfLiveSummary(series, count) {
@@ -21148,23 +21373,35 @@ function renderIperfLiveSummary(series, count) {
   const bidirectional = !last.combined && (stats.avgForward > 0 && stats.avgBackward > 0);
   setIperfResultLive(true);
   if (els.iperfLiveSummary) {
-    els.iperfLiveSummary.classList.remove('hidden');
-    els.iperfLiveSummary.innerHTML = [
-      '<div class="iperf-kpi-row">',
-      iperfKpi('Now', formatIperfBits(total), { headline: true, sub: `${formatIperfSeconds(stats.elapsed)} · ${count} interval${count === 1 ? '' : 's'}` }),
-      iperfKpi('Average', formatIperfBits(stats.avg), {
-        sub: bidirectional ? `↑ ${formatIperfBits(stats.avgForward)} · ↓ ${formatIperfBits(stats.avgBackward)}` : '',
-      }),
-      iperfKpi('Peak', formatIperfBits(stats.peak), { sub: `min ${formatIperfBits(stats.min)}` }),
-      last.packets
-        ? iperfKpi('Loss', formatIperfPercent(last.lostPercent), { sub: last.jitterMs ? `jitter ${formatIperfMs(last.jitterMs)}` : '' })
-        : iperfKpi('Retransmits', String(stats.retransmits), { sub: `last ${Number(last.retransmits) || 0}` }),
-      '</div>',
-    ].join('');
+    els.iperfLiveSummary.innerHTML = iperfHeroHtml({
+      label: 'Current Throughput',
+      value: formatIperfBits(total),
+      meta: `Now · ${formatIperfSeconds(stats.elapsed)} · ${count} interval${count === 1 ? '' : 's'}`,
+      auxiliary: [
+        {
+          label: 'Average',
+          value: formatIperfBits(stats.avg),
+          sub: bidirectional ? `↑ ${formatIperfBits(stats.avgForward)} · ↓ ${formatIperfBits(stats.avgBackward)}` : '',
+        },
+        {
+          label: 'Peak',
+          value: formatIperfBits(stats.peak),
+          sub: `min ${formatIperfBits(stats.min)}`,
+        },
+        {
+          label: 'Retransmits',
+          value: String(stats.retransmits),
+          sub: `last ${Number(last.retransmits) || 0}`,
+        },
+        {
+          label: 'Transfer',
+          value: iperf.liveBytes > 0 ? formatIperfBytes(iperf.liveBytes) : '—',
+          sub: 'live total',
+        },
+      ],
+    });
   }
-  if (els.iperfFlows) {
-    els.iperfFlows.classList.add('hidden');
-  }
+  if (els.iperfFlows) els.iperfFlows.classList.add('hidden');
   if (els.iperfChartTitle) {
     els.iperfChartTitle.textContent = `Live throughput · ${count} interval${count === 1 ? '' : 's'}`;
   }
@@ -21174,6 +21411,81 @@ function renderIperfLiveSummary(series, count) {
   }
 }
 
+function renderIperfFinalHero(analysis) {
+  if (!els.iperfLiveSummary) return;
+  const primary = analysis.primary || {};
+  const stats = analysis.intervalStats || {};
+  const hasIntervals = Number(stats.count) > 0;
+  const avgBits = hasIntervals ? stats.avg : primary.bitsPerSecond;
+  const peakBits = hasIntervals ? stats.max : primary.bitsPerSecond;
+  const udp = String(analysis.protocol || '').toUpperCase() === 'UDP';
+  const meta = [
+    analysis.protocol || '',
+    iperfDirectionLabel(analysis),
+    analysis.durationSeconds ? formatIperfSeconds(analysis.durationSeconds) : '',
+  ].filter(Boolean).join(' · ');
+  els.iperfLiveSummary.classList.remove('hidden');
+  els.iperfLiveSummary.innerHTML = iperfHeroHtml({
+    label: 'Final Throughput',
+    value: formatIperfBits(primary.bitsPerSecond),
+    meta,
+    auxiliary: [
+      {
+        label: 'Average',
+        value: formatIperfBits(avgBits),
+        sub: hasIntervals ? 'interval average' : 'summary average',
+      },
+      {
+        label: 'Peak',
+        value: formatIperfBits(peakBits),
+        sub: hasIntervals ? 'highest interval' : 'summary result',
+      },
+      {
+        label: 'Retransmits',
+        value: String(primary.retransmits || 0),
+        sub: udp
+          ? `UDP loss ${formatIperfPercent(primary.lostPercent)}${primary.jitterMs ? ` · jitter ${formatIperfMs(primary.jitterMs)}` : ''}`
+          : 'TCP retransmits',
+      },
+      {
+        label: 'Transfer',
+        value: formatIperfBytes(primary.bytes),
+        sub: primary.seconds ? `over ${formatIperfSeconds(primary.seconds)}` : '',
+      },
+    ],
+  });
+}
+
+function iperfResultSummaryHtml(analysis) {
+  const primary = analysis.primary || {};
+  const kpis = [
+    iperfKpi('Throughput', formatIperfBits(primary.bitsPerSecond), {
+      headline: true,
+      sub: iperfDirectionLabel(analysis),
+    }),
+    iperfKpi('Transfer', formatIperfBytes(primary.bytes), {
+      sub: primary.seconds ? `over ${formatIperfSeconds(primary.seconds)}` : '',
+    }),
+  ];
+  if (analysis.intervalStats?.count) {
+    kpis.push(iperfKpi('Peak interval', formatIperfBits(analysis.intervalStats.max), {
+      sub: `avg ${formatIperfBits(analysis.intervalStats.avg)}`,
+    }));
+  }
+  if (String(analysis.protocol).toUpperCase() === 'UDP') {
+    kpis.push(iperfKpi('Loss', `${formatIperfPercent(primary.lostPercent)}`, {
+      sub: `${primary.lostPackets || 0}/${primary.packets || 0} packets`,
+    }));
+    kpis.push(iperfKpi('Jitter', formatIperfMs(primary.jitterMs)));
+  } else {
+    kpis.push(iperfKpi('Retransmits', String(primary.retransmits || 0)));
+  }
+  if (analysis.cpu && analysis.cpu.localTotal !== null) {
+    kpis.push(iperfKpi('IPerf CPU', `${Number(analysis.cpu.localTotal).toFixed(0)}%`, { sub: 'local process' }));
+  }
+  return `<div class="iperf-kpi-row">${kpis.join('')}</div>`;
+}
+
 function renderIperfResult(payload) {
   const iperf = iperfState();
   const analysis = payload.analysis || {};
@@ -21181,14 +21493,12 @@ function renderIperfResult(payload) {
   iperf.lastReport = String(payload.report || '');
   iperf.lastPath = payload.path || iperf.lastPath || iperfDataPathFromForm();
   iperf.liveSeries = [];
+  els.iperfResultCard?.classList.remove('is-empty');
   setIperfResultLive(false);
-  if (els.iperfLiveSummary) els.iperfLiveSummary.classList.add('hidden');
+  renderIperfFinalHero(analysis);
   if (els.iperfChartTitle) els.iperfChartTitle.textContent = 'Throughput per interval';
   const primary = analysis.primary || {};
   setIperfRunbarThroughput(primary.bitsPerSecond);
-  const flows = analysis.directions || {};
-  const forward = flows.clientToServer || null;
-  const backward = flows.serverToClient || null;
 
   if (els.iperfResultMeta) {
     const bits = [
@@ -21199,34 +21509,7 @@ function renderIperfResult(payload) {
     els.iperfResultMeta.textContent = bits.join(' · ') || 'Result';
   }
 
-  if (els.iperfSummary) {
-    const kpis = [
-      iperfKpi('Throughput', formatIperfBits(primary.bitsPerSecond), {
-        headline: true,
-        sub: iperfDirectionLabel(analysis),
-      }),
-      iperfKpi('Transfer', formatIperfBytes(primary.bytes), {
-        sub: primary.seconds ? `over ${formatIperfSeconds(primary.seconds)}` : '',
-      }),
-    ];
-    if (analysis.intervalStats?.count) {
-      kpis.push(iperfKpi('Peak interval', formatIperfBits(analysis.intervalStats.max), {
-        sub: `avg ${formatIperfBits(analysis.intervalStats.avg)}`,
-      }));
-    }
-    if (String(analysis.protocol).toUpperCase() === 'UDP') {
-      kpis.push(iperfKpi('Loss', `${formatIperfPercent(primary.lostPercent)}`, {
-        sub: `${primary.lostPackets || 0}/${primary.packets || 0} packets`,
-      }));
-      kpis.push(iperfKpi('Jitter', formatIperfMs(primary.jitterMs)));
-    } else {
-      kpis.push(iperfKpi('Retransmits', String(primary.retransmits || 0)));
-    }
-    if (analysis.cpu && analysis.cpu.localTotal !== null) {
-      kpis.push(iperfKpi('IPerf CPU', `${Number(analysis.cpu.localTotal).toFixed(0)}%`, { sub: 'local process' }));
-    }
-    els.iperfSummary.innerHTML = `<div class="iperf-kpi-row">${kpis.join('')}</div>`;
-  }
+  if (els.iperfSummary) els.iperfSummary.textContent = '';
 
   renderIperfFlows(analysis);
   renderIperfFindings(analysis.findings || []);
@@ -21257,16 +21540,11 @@ function iperfKpi(label, value, options = {}) {
  * A bidirectional run with no split in the JSON shows one combined chip that
  * says so rather than two identical halves.
  */
-function renderIperfFlows(analysis) {
-  if (!els.iperfFlows) return;
-  const flows = analysis.directions || {};
+function iperfFlowsHtml(analysis) {
+  const flows = analysis?.directions || {};
   const forward = flows.clientToServer || null;
   const backward = flows.serverToClient || null;
-  if (!forward && !backward) {
-    els.iperfFlows.classList.add('hidden');
-    return;
-  }
-  els.iperfFlows.classList.remove('hidden');
+  if (!forward && !backward) return '';
   const chips = [];
   if (forward?.combined) {
     chips.push(iperfFlowChip('forward', 'Both directions', forward, 'combined by iperf3'));
@@ -21274,7 +21552,14 @@ function renderIperfFlows(analysis) {
     if (forward) chips.push(iperfFlowChip('forward', IPERF_FLOW_LABELS.clientToServer, forward));
     if (backward) chips.push(iperfFlowChip('backward', IPERF_FLOW_LABELS.serverToClient, backward));
   }
-  els.iperfFlows.innerHTML = chips.join('');
+  return chips.join('');
+}
+
+function renderIperfFlows(analysis) {
+  if (!els.iperfFlows) return;
+  const html = iperfFlowsHtml(analysis);
+  els.iperfFlows.classList.toggle('hidden', !html);
+  els.iperfFlows.innerHTML = html;
 }
 
 function iperfFlowChip(kind, label, flow, note) {
@@ -21285,22 +21570,22 @@ function iperfFlowChip(kind, label, flow, note) {
     flow.retransmits ? `${flow.retransmits} retrans` : '',
     note || measured,
   ].filter(Boolean).join(' · ');
-  return `<div class="iperf-flow">`
+  return `<div class="iperf-flow is-${kind}">`
     + `<div class="iperf-flow-head"><span class="iperf-flow-key is-${kind}"></span>${escapeHtml(label)}</div>`
     + `<div class="iperf-flow-value">${escapeHtml(formatIperfBits(flow.bitsPerSecond))}</div>`
     + (meta ? `<div class="iperf-flow-meta">${escapeHtml(meta)}</div>` : '')
     + `</div>`;
 }
 
-function renderIperfFindings(findings) {
-  if (!els.iperfFindings) return;
+function renderIperfFindings(findings, host = els.iperfFindings) {
+  if (!host) return;
   const iconByLevel = {
     ok: '<path d="M20 6 9 17l-5-5"/>',
     warning: '<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
     error: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
   };
-  els.iperfFindings.innerHTML = (findings || []).map((finding) => {
+  host.innerHTML = (findings || []).map((finding) => {
     const level = ['ok', 'warning', 'error'].includes(finding.level) ? finding.level : 'info';
     const text = typeof finding === 'string' ? finding : finding.text;
     return `<div class="iperf-finding is-${level}">`
@@ -21312,15 +21597,23 @@ function renderIperfFindings(findings) {
 
 function renderIperfError(message) {
   const iperf = iperfState();
+  iperf.lastAnalysis = null;
+  iperf.lastReport = '';
+  els.iperfResultCard?.classList.remove('is-empty');
   setIperfResultLive(false);
-  if (els.iperfLiveSummary) els.iperfLiveSummary.classList.add('hidden');
+  renderIperfHeroEmpty('No active test');
   if (els.iperfSummary) {
     els.iperfSummary.innerHTML = `<div class="iperf-error">${escapeHtml(message)}</div>`;
   }
   if (els.iperfFlows) els.iperfFlows.classList.add('hidden');
   if (els.iperfFindings) els.iperfFindings.innerHTML = '';
   if (els.iperfChartBlock) els.iperfChartBlock.classList.add('hidden');
-  if (!iperf.lastAnalysis) setIperfReportActions(false);
+  if (els.iperfChartEmpty) els.iperfChartEmpty.classList.remove('hidden');
+  setIperfReportActions(false);
+  if (els.iperfReport) {
+    els.iperfReport.textContent = '';
+    els.iperfReport.classList.add('hidden');
+  }
 }
 
 function iperfDirectionLabel(analysis) {
@@ -21361,6 +21654,7 @@ function setIperfChartData(series, options = {}) {
   const points = iperf.chartSeries;
   const hasData = points.some((point) => point.clientToServer > 0 || point.serverToClient > 0);
   els.iperfChartBlock.classList.toggle('hidden', !hasData);
+  if (els.iperfChartEmpty) els.iperfChartEmpty.classList.toggle('hidden', hasData);
   if (!hasData) {
     if (els.iperfChart) els.iperfChart.innerHTML = '';
     return;
@@ -21486,7 +21780,7 @@ function renderIperfChart(points, options = {}) {
   iperf.chartOptions = { ...options };
   const width = Math.max(240, Math.round(host.clientWidth || 480));
   const height = Math.max(140, Math.round(host.clientHeight || 190));
-  const margin = { top: 10, right: 10, bottom: 20, left: 48 };
+  const margin = { top: 10, right: 10, bottom: 20, left: 58 };
   const plotW = width - margin.left - margin.right;
   const plotH = height - margin.top - margin.bottom;
   const fullEnd = iperfChartFullEnd(points, options);
@@ -21731,8 +22025,8 @@ function niceIperfTicks(maxValue, count) {
   return ticks;
 }
 
-function renderIperfIntervalTable(points) {
-  if (!els.iperfIntervalTable) return;
+function renderIperfIntervalTable(points, table = els.iperfIntervalTable) {
+  if (!table) return;
   const rows = points.map((point) => {
     const total = point.clientToServer + point.serverToClient;
     const cells = [
@@ -21745,10 +22039,77 @@ function renderIperfIntervalTable(points) {
     ];
     return `<tr>${cells.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`;
   });
-  els.iperfIntervalTable.innerHTML = '<thead><tr>'
+  table.innerHTML = '<thead><tr>'
     + ['Interval', 'Client → server', 'Server → client', 'Retrans', 'Loss', 'Jitter']
       .map((label) => `<th>${escapeHtml(label)}</th>`).join('')
     + '</tr></thead><tbody>' + rows.join('') + '</tbody>';
+}
+
+/** A non-interactive copy of the interval chart for the Analysis page. */
+function renderIperfAnalysisChart(host, points) {
+  if (!host) return;
+  if (!points.length) {
+    host.innerHTML = '';
+    return;
+  }
+  const width = Math.max(240, Math.round(host.clientWidth || 540));
+  const height = Math.max(180, Math.round(host.clientHeight || 260));
+  const margin = { top: 10, right: 12, bottom: 20, left: 58 };
+  const plotW = width - margin.left - margin.right;
+  const plotH = height - margin.top - margin.bottom;
+  let maxTime = 1;
+  let maxValue = 1;
+  for (const point of points) {
+    maxTime = Math.max(maxTime, Number(point.end) || 0);
+    if (point.combined) maxValue = Math.max(maxValue, Number(point.clientToServer) || 0);
+    else maxValue = Math.max(maxValue, Number(point.clientToServer) || 0, Number(point.serverToClient) || 0);
+  }
+  const yMax = niceIperfAxisMax(maxValue);
+  const x = (time) => margin.left + (Math.max(0, Math.min(maxTime, time)) / maxTime) * plotW;
+  const y = (value) => margin.top + plotH - (Math.max(0, value) / yMax) * plotH;
+  const ticks = niceIperfTicks(yMax, 4);
+  const combined = points.some((point) => point.combined);
+  const svg = [];
+  svg.push(`<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="Analyzed throughput per interval">`);
+  for (const tick of ticks) {
+    const yPos = y(tick);
+    svg.push(`<line class="iperf-grid-line" x1="${margin.left}" y1="${yPos.toFixed(1)}" x2="${width - margin.right}" y2="${yPos.toFixed(1)}"/>`);
+    svg.push(`<text class="iperf-axis-label" x="${margin.left - 6}" y="${(yPos + 3).toFixed(1)}" text-anchor="end">${escapeHtml(formatIperfBits(tick))}</text>`);
+  }
+  for (let index = 0; index <= 5; index += 1) {
+    const seconds = (maxTime / 5) * index;
+    const xPos = x(seconds);
+    svg.push(`<line class="iperf-grid-line" x1="${xPos.toFixed(1)}" y1="${margin.top}" x2="${xPos.toFixed(1)}" y2="${margin.top + plotH}"/>`);
+    const label = maxTime < 10 ? seconds.toFixed(1) : String(Math.round(seconds));
+    svg.push(`<text class="iperf-axis-label" x="${xPos.toFixed(1)}" y="${height - 6}" text-anchor="middle">${escapeHtml(`${label}s`)}</text>`);
+  }
+  const linePath = (key) => points.map((point, index) => `${index === 0 ? 'M' : 'L'}${x(point.end).toFixed(1)},${y(point[key]).toFixed(1)}`).join(' ');
+  const areaPath = (key) => `M${x(points[0].end).toFixed(1)},${y(0).toFixed(1)} `
+    + points.map((point) => `L${x(point.end).toFixed(1)},${y(point[key]).toFixed(1)}`).join(' ')
+    + ` L${x(points[points.length - 1].end).toFixed(1)},${y(0).toFixed(1)} Z`;
+  if (combined) {
+    svg.push(`<path class="iperf-area is-forward" d="${areaPath('clientToServer')}"/>`);
+    svg.push(`<path class="iperf-line is-combined" d="${linePath('clientToServer')}"/>`);
+  } else {
+    if (points.some((point) => point.clientToServer > 0)) {
+      svg.push(`<path class="iperf-area is-forward" d="${areaPath('clientToServer')}"/>`);
+      svg.push(`<path class="iperf-line is-forward" d="${linePath('clientToServer')}"/>`);
+    }
+    if (points.some((point) => point.serverToClient > 0)) {
+      svg.push(`<path class="iperf-area is-backward" d="${areaPath('serverToClient')}"/>`);
+      svg.push(`<path class="iperf-line is-backward" d="${linePath('serverToClient')}"/>`);
+    }
+  }
+  const last = points[points.length - 1];
+  if (last) {
+    const key = combined ? 'clientToServer' : (last.clientToServer >= last.serverToClient ? 'clientToServer' : 'serverToClient');
+    const color = combined ? IPERF_FLOW_COLORS.combined : IPERF_FLOW_COLORS[key === 'clientToServer' ? 'forward' : 'backward'];
+    if (Number(last[key]) > 0) {
+      svg.push(`<circle cx="${x(last.end).toFixed(1)}" cy="${y(last[key]).toFixed(1)}" r="3.5" fill="${color}" stroke="#09131d" stroke-width="2"/>`);
+    }
+  }
+  svg.push('</svg>');
+  host.innerHTML = svg.join('');
 }
 
 function setIperfChartTableVisible(visible) {
@@ -21817,9 +22178,11 @@ function updateIperfProgressClock() {
   const elapsed = Math.max(0, (Date.now() - iperf.liveStartedAt) / 1000);
   const percent = Math.min(99, Math.round((elapsed / total) * 100));
   const rate = iperf.lastLiveBits ? ` · ${formatIperfBits(iperf.lastLiveBits)}` : '';
+  const remaining = Math.max(0, total - elapsed);
   const label = elapsed >= total
     ? `Finishing…${rate}`
     : `${percent}% · ${Math.floor(elapsed)}s / ${Math.round(total)}s${rate}`;
+  setIperfRunbarRemaining(elapsed >= total ? 'Finishing…' : `${Math.ceil(remaining)}s left`);
   showIperfProgress(percent, label);
 }
 
@@ -21908,6 +22271,13 @@ function syncIperfMonitorControls() {
   if (enabled && adb && !iperf.monitorDevicesLoaded) void refreshIperfAdbDevices();
 }
 
+function toggleIperfMonitorProcesses() {
+  const details = els.iperfMonitorProcessDetails;
+  if (!details) return;
+  const collapsed = details.classList.toggle('is-collapsed');
+  els.iperfMonitorProcessToggle?.setAttribute('aria-expanded', String(!collapsed));
+}
+
 function setIperfMonitorStatus(text, tone) {
   if (!els.iperfMonitorStatus) return;
   els.iperfMonitorStatus.textContent = String(text || '');
@@ -21944,7 +22314,7 @@ async function sampleIperfMonitorNow() {
     const sample = await requestJson('/api/iperf/monitor/sample', { method: 'POST', body: spec });
     if (!iperfState().running) resetIperfMonitorView(true);
     appendIperfMonitorSample({ ...sample, index: 1, elapsedMs: 0 });
-    setIperfMonitorStatus(sample.ok ? `Sampled in ${sample.latencyMs} ms` : (sample.message || 'Sample failed'), sample.ok ? 'ok' : 'error');
+    setIperfMonitorStatus(sample.ok ? 'Sampled · 1 sample' : (sample.message || 'Sample failed'), sample.ok ? 'ok' : 'error');
   } catch (error) {
     setIperfMonitorStatus(`Sample failed: ${error.message}`, 'error');
   } finally {
@@ -21952,14 +22322,59 @@ async function sampleIperfMonitorNow() {
   }
 }
 
+function iperfMonitorProcessNames() {
+  const names = String(els.iperfMonitorProcesses?.value || '')
+    .split(',')
+    .map((name) => name.trim())
+    .filter(Boolean);
+  const unique = Array.from(new Set(names));
+  return (unique.length ? unique : ['iperf3', 'wpa_supplicant', 'hostapd']).slice(0, 4);
+}
+
+function iperfMonitorWatchRowsHtml(entries) {
+  const liveEntries = Array.isArray(entries) ? entries : [];
+  const hasLive = liveEntries.length > 0;
+  const names = hasLive
+    ? liveEntries.slice(0, 4).map((entry) => String(entry.name || 'process'))
+    : iperfMonitorProcessNames();
+  if (!names.length) return '';
+  return names.map((name) => {
+    const entry = liveEntries.find((item) => String(item.name || '').toLowerCase() === name.toLowerCase()) || null;
+    const found = Boolean(entry?.found);
+    const cpu = hasLive ? (found ? formatIperfCpu(entry.cpu) : 'not running') : '—';
+    const mem = found && entry?.mem ? String(entry.mem) : '';
+    return `<div class="iperf-monitor-watch-row${hasLive && !found ? ' is-missing' : ''}">`
+      + `<span class="iperf-monitor-watch-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span>`
+      + `<span class="iperf-monitor-watch-cpu">${escapeHtml(cpu)}</span>`
+      + `<span class="iperf-monitor-watch-mem">${escapeHtml(mem)}</span>`
+      + `</div>`;
+  }).join('');
+}
+
+function iperfMonitorEmptyKpisHtml() {
+  return iperfKpi('CPU used', '—')
+    + iperfKpi('Memory used', '—');
+}
+
+function iperfMonitorPlaceholderTableHtml() {
+  const rows = iperfMonitorProcessNames().map((name) => (
+    `<tr><td title="${escapeHtml(name)}">${escapeHtml(name)}</td><td>—</td><td>—</td><td>—</td></tr>`
+  )).join('');
+  return '<thead><tr><th>Process</th><th>PID</th><th>CPU</th><th>Mem</th></tr></thead>'
+    + `<tbody>${rows}</tbody>`;
+}
+
 function resetIperfMonitorView(show) {
   const iperf = iperfState();
   iperf.monitorSamples = [];
-  els.iperfMonitorCard?.classList.toggle('hidden', !show);
+  els.iperfMonitorCard?.classList.remove('hidden');
+  els.iperfMonitorCard?.classList.toggle('has-samples', false);
   if (els.iperfMonitorMeta) els.iperfMonitorMeta.textContent = show ? 'Waiting for the first sample…' : 'No sample yet';
-  if (els.iperfMonitorKpis) els.iperfMonitorKpis.innerHTML = '';
-  if (els.iperfMonitorTable) els.iperfMonitorTable.innerHTML = '';
-  if (els.iperfMonitorChart) els.iperfMonitorChart.innerHTML = '';
+  if (els.iperfMonitorKpis) els.iperfMonitorKpis.innerHTML = iperfMonitorEmptyKpisHtml();
+  if (els.iperfMonitorWatched) els.iperfMonitorWatched.innerHTML = iperfMonitorWatchRowsHtml(null);
+  if (els.iperfMonitorProcessMeta) els.iperfMonitorProcessMeta.textContent = `${iperfMonitorProcessNames().length} watched`;
+  if (els.iperfMonitorTable) els.iperfMonitorTable.innerHTML = iperfMonitorPlaceholderTableHtml();
+  if (els.iperfMonitorChart) renderIperfMonitorChart([]);
   if (els.iperfMonitorLegend) els.iperfMonitorLegend.innerHTML = '';
   if (els.iperfMonitorCustom) els.iperfMonitorCustom.textContent = '—';
   if (!show) setIperfRunbarMonitor(null);
@@ -21972,12 +22387,14 @@ function appendIperfMonitorSample(sample) {
   iperf.monitorSamples.push(sample);
   if (iperf.monitorSamples.length > 2000) iperf.monitorSamples.shift();
   els.iperfMonitorCard?.classList.remove('hidden');
+  els.iperfMonitorCard?.classList.add('has-samples');
   syncIperfOutputLayout();
   renderIperfMonitorSample(sample);
   setIperfRunbarMonitor(sample);
   renderIperfMonitorChart(iperf.monitorSamples);
   if (iperf.running) {
-    setIperfMonitorStatus(sample.ok ? `Sample ${sample.index} · ${sample.latencyMs} ms` : (sample.message || 'Sample failed'), sample.ok ? 'running' : 'error');
+    const count = iperf.monitorSamples.length;
+    setIperfMonitorStatus(sample.ok ? `Live · ${count} sample${count === 1 ? '' : 's'}` : (sample.message || 'Sample failed'), sample.ok ? 'running' : 'error');
   }
 }
 
@@ -21985,32 +22402,61 @@ function formatIperfCpu(value) {
   return Number.isFinite(value) ? `${Number(value).toFixed(1)} %` : '—';
 }
 
+function iperfMemoryValue(line) {
+  const text = String(line || '').trim();
+  if (!text) return '—';
+  const used = text.match(/([0-9.]+\s*[KMGTPE]?i?B?)\s+used/i);
+  if (used) return `${used[1]} used`;
+  const body = text.includes(':') ? text.slice(text.indexOf(':') + 1) : text;
+  return body.split(',').map((part) => part.trim()).find(Boolean) || '—';
+}
+
 function renderIperfMonitorSample(sample) {
   const seconds = Math.round((Number(sample.elapsedMs) || 0) / 1000);
   if (els.iperfMonitorMeta) {
     els.iperfMonitorMeta.textContent = sample.ok
-      ? `${sample.source} · sample ${sample.index} at ${seconds}s`
+      ? `CPU ${formatIperfCpu(sample.cpuUsed)}`
       : `${sample.source} · ${sample.message || 'sample failed'}`;
+    els.iperfMonitorMeta.title = sample.ok
+      ? `${sample.source} · sample ${sample.index} · ${sample.latencyMs} ms`
+      : '';
   }
   if (!sample.ok) return;
   const watched = Array.isArray(sample.watched) ? sample.watched : [];
   if (els.iperfMonitorKpis) {
     els.iperfMonitorKpis.innerHTML = [
-      iperfKpi('CPU used', formatIperfCpu(sample.cpuUsed), { headline: true, sub: sample.cpuLine ? String(sample.cpuLine).slice(0, 60) : '' }),
-    ].concat(watched.slice(0, 4).map((entry) => iperfKpi(entry.name, entry.found ? formatIperfCpu(entry.cpu) : 'not running', {
-      sub: entry.found ? `pid ${entry.pids.join(', ')}${entry.mem ? ` · ${entry.mem}` : ''}` : '',
-    }))).join('');
+      iperfKpi('CPU used', formatIperfCpu(sample.cpuUsed), {
+        sub: sample.cpuLine ? String(sample.cpuLine).slice(0, 60) : '',
+      }),
+      iperfKpi('Memory used', iperfMemoryValue(sample.memLine), {
+        sub: sample.memLine ? String(sample.memLine).slice(0, 80) : '',
+      }),
+    ].join('');
+  }
+  if (els.iperfMonitorWatched) els.iperfMonitorWatched.innerHTML = iperfMonitorWatchRowsHtml(watched);
+  if (els.iperfMonitorProcessMeta) {
+    const topCount = Array.isArray(sample.top) ? sample.top.length : 0;
+    els.iperfMonitorProcessMeta.textContent = `${watched.length} watched · ${topCount} top`;
   }
   if (els.iperfMonitorTable) {
     const rows = ['<tr><th>Process</th><th>PID</th><th>CPU</th><th>Mem</th></tr>'];
-    if (sample.memLine) rows.push(`<tr class="is-section"><td colspan="4">${escapeHtml(sample.memLine)}</td></tr>`);
-    if (watched.length) rows.push('<tr class="is-section"><td colspan="4">Watched</td></tr>');
+    // Watched processes lead the table: the first three rows stay visible in the
+    // compact pane while the full top-process list scrolls underneath.
     for (const entry of watched) {
       if (!entry.found) {
         rows.push(`<tr><td>${escapeHtml(entry.name)}</td><td class="is-missing" colspan="3">not running</td></tr>`);
         continue;
       }
-      for (const row of entry.rows || []) rows.push(iperfMonitorRow(row));
+      if (Array.isArray(entry.rows) && entry.rows.length) {
+        for (const row of entry.rows) rows.push(iperfMonitorRow(row));
+      } else {
+        rows.push(iperfMonitorRow({
+          name: entry.name,
+          pid: Array.isArray(entry.pids) ? entry.pids.join(', ') : '—',
+          cpu: entry.cpu,
+          mem: entry.mem || '',
+        }));
+      }
     }
     if ((sample.top || []).length) rows.push('<tr class="is-section"><td colspan="4">Top</td></tr>');
     for (const row of sample.top || []) rows.push(iperfMonitorRow(row));
@@ -22033,7 +22479,7 @@ function renderIperfMonitorChart(samples) {
   if (!els.iperfMonitorChart) return;
   const good = samples.filter((sample) => sample.ok);
   if (good.length < 2) {
-    els.iperfMonitorChart.innerHTML = '';
+    els.iperfMonitorChart.innerHTML = '<div class="iperf-monitor-chart-empty">CPU timeline · waiting for samples</div>';
     if (els.iperfMonitorLegend) els.iperfMonitorLegend.innerHTML = '';
     return;
   }
@@ -22048,8 +22494,8 @@ function renderIperfMonitorChart(samples) {
       values: good.map((s) => [s.elapsedMs / 1000, ((s.watched || []).find((w) => w.name === name) || {}).cpu]),
     })));
   const width = 600;
-  const height = 120;
-  const pad = { l: 34, r: 8, t: 8, b: 18 };
+  const height = Math.max(48, Math.min(130, Math.round(els.iperfMonitorChart.clientHeight || 92)));
+  const pad = { l: 34, r: 8, t: 6, b: 15 };
   const maxT = Math.max(1, ...good.map((s) => s.elapsedMs / 1000));
   const maxY = Math.max(10, ...series.flatMap((line) => line.values.map(([, v]) => (Number.isFinite(v) ? v : 0))));
   const yTop = maxY > 100 ? Math.ceil(maxY / 50) * 50 : 100;
@@ -22074,11 +22520,16 @@ function renderIperfMonitorChart(samples) {
 function renderIperfMonitorSummary(summary) {
   if (!summary || !els.iperfMonitorMeta) return;
   const failed = summary.failed ? ` · ${summary.failed} failed` : '';
-  els.iperfMonitorMeta.textContent = `${summary.samples} samples${failed} · CPU avg ${formatIperfCpu(summary.cpuAvg)}, max ${formatIperfCpu(summary.cpuMax)}`;
+  els.iperfMonitorMeta.textContent = `CPU avg ${formatIperfCpu(summary.cpuAvg)} · max ${formatIperfCpu(summary.cpuMax)}${failed}`;
+  els.iperfMonitorMeta.title = `${summary.source || 'monitor'} · ${summary.samples} samples`;
+  if (els.iperfMonitorProcessMeta) {
+    const watched = Array.isArray(summary.processes) ? summary.processes.length : 0;
+    els.iperfMonitorProcessMeta.textContent = `${watched} watched · ${summary.samples} samples`;
+  }
   setIperfMonitorStatus(`Done · ${summary.samples} samples`, summary.samples ? 'ok' : 'error');
 }
 
-// ── reports and imported JSON ────────────────────────────────────────
+// ── reports, analysis and history ───────────────────────────────────
 
 function setIperfReportActions(enabled) {
   const on = Boolean(enabled);
@@ -22087,46 +22538,106 @@ function setIperfReportActions(enabled) {
   });
 }
 
-async function copyIperfReport() {
-  const report = String(iperfState().lastReport || '');
+function setIperfAnalysisReportActions(enabled) {
+  const on = Boolean(enabled);
+  [els.iperfAnalysisCopyReport, els.iperfAnalysisDownloadReport, els.iperfAnalysisSaveReport].forEach((button) => {
+    if (button) button.disabled = !on;
+  });
+}
+
+function iperfReportFor(kind) {
+  if (kind === 'analysis') return String(iperfState().analysisResult?.report || '');
+  if (kind === 'history') return String(iperfActiveHistoryRecord()?.report || '');
+  return String(iperfState().lastReport || '');
+}
+
+function setIperfActionFeedback(text, tone) {
+  const message = String(text || '');
+  const iperf = iperfState();
+  if (iperf.activePage === 'test') {
+    setIperfRunStatus(message, tone);
+    return;
+  }
+  const target = iperf.activePage === 'analysis' ? els.iperfAnalysisStatus : els.iperfHistoryStatus;
+  if (!target) return;
+  target.textContent = message;
+  target.classList.toggle('is-running', tone === 'running');
+  target.classList.toggle('is-ok', tone === 'ok');
+  target.classList.toggle('is-error', tone === 'error');
+}
+
+async function copyIperfReportFor(kind) {
+  const report = iperfReportFor(kind);
   if (!report) return;
   writeClipboardText(report);
-  setIperfRunStatus('Report copied', 'ok');
+  setIperfActionFeedback('Report copied', 'ok');
 }
 
-function downloadIperfReport() {
-  const report = String(iperfState().lastReport || '');
+function downloadIperfReportFor(kind) {
+  const report = iperfReportFor(kind);
   if (!report) return;
   downloadTextFile(report, `iperf3-report-${timeStampForFileCompact()}.md`, 'text/markdown;charset=utf-8');
-  setIperfRunStatus('Report downloaded', 'ok');
+  setIperfActionFeedback('Report downloaded', 'ok');
 }
 
-async function saveIperfReport() {
-  const report = String(iperfState().lastReport || '');
+async function saveIperfReportFor(kind) {
+  const report = iperfReportFor(kind);
   if (!report) return;
-  setIperfRunStatus('Saving…', 'running');
+  setIperfActionFeedback('Saving…', 'running');
   try {
     const saved = await requestJson('/api/iperf/save-report', { method: 'POST', body: { report } });
-    setIperfRunStatus(`Saved · ${saved.outputPath}`, 'ok');
+    setIperfActionFeedback(`Saved · ${saved.outputPath}`, 'ok');
   } catch (error) {
-    setIperfRunStatus(`Save failed: ${error.message}`, 'error');
+    setIperfActionFeedback(`Save failed: ${error.message}`, 'error');
   }
 }
+
+async function copyIperfReport() { return copyIperfReportFor('test'); }
+function downloadIperfReport() { return downloadIperfReportFor('test'); }
+async function saveIperfReport() { return saveIperfReportFor('test'); }
 
 async function openIperfExports() {
   try {
     await requestJson('/api/system/open-path', { method: 'POST', body: { kind: 'exports' } });
   } catch (error) {
-    setIperfRunStatus(`Open failed: ${error.message}`, 'error');
+    setIperfActionFeedback(`Open failed: ${error.message}`, 'error');
   }
 }
+
+function setIperfPage(page) {
+  const iperf = iperfState();
+  const next = IPERF_PAGES.includes(page) ? page : 'test';
+  iperf.activePage = next;
+  const entries = [
+    ['test', els.iperfTabTest, els.iperfPageTest],
+    ['analysis', els.iperfTabAnalysis, els.iperfPageAnalysis],
+    ['history', els.iperfTabHistory, els.iperfPageHistory],
+  ];
+  for (const [key, tab, panel] of entries) {
+    const active = key === next;
+    tab?.classList.toggle('is-active', active);
+    tab?.setAttribute('aria-selected', String(active));
+    panel?.classList.toggle('hidden', !active);
+    if (panel) panel.hidden = !active;
+  }
+  if (next === 'analysis' && iperf.analysisResult) renderIperfAnalysis(iperf.analysisResult);
+  if (next === 'history') renderIperfHistory();
+  if (next === 'test' && iperf.chartSeries?.length && !iperf.chartTable) {
+    renderIperfChart(iperf.chartSeries, iperf.chartOptions || {});
+  }
+}
+
+// ── imported JSON analysis ───────────────────────────────────────────
 
 async function parseIperfJsonReport() {
   const rawJson = String(els.iperfJsonInput?.value || '').trim();
   if (!rawJson) {
-    renderIperfError('Paste iperf3 JSON output first.');
+    setIperfPage('analysis');
+    setIperfActionFeedback('Paste iperf3 JSON output first.', 'error');
+    els.iperfJsonInput?.focus();
     return;
   }
+  setIperfPage('analysis');
   setIperfBusy(true, 'Analyzing JSON…');
   try {
     const payload = await requestJson('/api/iperf/report', {
@@ -22137,24 +22648,323 @@ async function parseIperfJsonReport() {
         reverse: String(els.iperfDirection?.value || '') === 'reverse',
       },
     });
-    iperfState().chartView = null;
-    renderIperfResult(payload);
-    setIperfRunStatus('Analyzed imported JSON', 'ok');
+    renderIperfAnalysis(payload, { source: 'import' });
+    recordIperfHistory(payload, { source: 'import' });
+    setIperfActionFeedback('Analyzed imported JSON', 'ok');
   } catch (error) {
-    renderIperfError(`JSON analysis failed: ${error.message}`);
-    setIperfRunStatus('Import failed', 'error');
+    setIperfActionFeedback(`JSON analysis failed: ${error.message}`, 'error');
   } finally {
     setIperfBusy(false);
   }
 }
 
 function setIperfBusy(busy, label) {
-  if (busy) {
-    setIperfRunStatus(label || 'Working…', 'running');
-    if (els.iperfSummary) els.iperfSummary.textContent = label || 'Working…';
-  }
+  if (busy) setIperfActionFeedback(label || 'Working…', 'running');
   if (els.iperfParseJson) els.iperfParseJson.disabled = Boolean(busy);
-  if (els.iperfClear) els.iperfClear.disabled = Boolean(busy);
+  if (els.iperfAnalysisClear) els.iperfAnalysisClear.disabled = Boolean(busy);
+}
+
+function renderIperfAnalysis(payload, meta = {}) {
+  const iperf = iperfState();
+  const normalized = {
+    ...(payload || {}),
+    analysis: payload?.analysis || {},
+    report: String(payload?.report || ''),
+  };
+  if (meta.source) normalized.source = meta.source;
+  iperf.analysisResult = normalized;
+  const analysis = normalized.analysis;
+  const remotePort = Number(analysis.port || normalized.path?.port || 0);
+  els.iperfAnalysisEmpty?.classList.add('hidden');
+  els.iperfAnalysisContent?.classList.remove('hidden');
+  if (els.iperfAnalysisMeta) {
+    const bits = [
+      normalized.source === 'history' ? 'Loaded from history' : 'Imported JSON',
+      String(analysis.protocol || '').toUpperCase(),
+      analysis.role === 'server' ? 'server' : (analysis.role === 'client' ? 'client' : ''),
+      analysis.durationSeconds ? `${formatIperfSeconds(analysis.durationSeconds)} test` : '',
+      analysis.remoteHost ? `${analysis.remoteHost}${remotePort ? `:${remotePort}` : ''}` : '',
+    ].filter(Boolean);
+    els.iperfAnalysisMeta.textContent = bits.join(' · ') || 'Result';
+  }
+  if (els.iperfAnalysisSummary) els.iperfAnalysisSummary.innerHTML = iperfResultSummaryHtml(analysis);
+  if (els.iperfAnalysisFlows) {
+    const flows = iperfFlowsHtml(analysis);
+    els.iperfAnalysisFlows.classList.toggle('hidden', !flows);
+    els.iperfAnalysisFlows.innerHTML = flows;
+  }
+  const points = buildIperfChartSeries(analysis);
+  if (els.iperfAnalysisChartWrap) els.iperfAnalysisChartWrap.classList.toggle('hidden', !points.length);
+  if (points.length) {
+    renderIperfAnalysisChart(els.iperfAnalysisChart, points);
+    renderIperfIntervalTable(points, els.iperfAnalysisTable);
+  } else {
+    if (els.iperfAnalysisChart) els.iperfAnalysisChart.innerHTML = '';
+    if (els.iperfAnalysisTable) els.iperfAnalysisTable.innerHTML = '';
+  }
+  renderIperfFindings(analysis.findings || [], els.iperfAnalysisFindings);
+  if (els.iperfAnalysisReport) els.iperfAnalysisReport.textContent = normalized.report || 'No report content.';
+  setIperfAnalysisReportActions(Boolean(normalized.report));
+}
+
+function clearIperfAnalysis() {
+  const iperf = iperfState();
+  iperf.analysisResult = null;
+  if (els.iperfJsonInput) els.iperfJsonInput.value = '';
+  if (els.iperfAnalysisContent) els.iperfAnalysisContent.classList.add('hidden');
+  if (els.iperfAnalysisEmpty) els.iperfAnalysisEmpty.classList.remove('hidden');
+  if (els.iperfAnalysisSummary) els.iperfAnalysisSummary.innerHTML = '';
+  if (els.iperfAnalysisFlows) {
+    els.iperfAnalysisFlows.innerHTML = '';
+    els.iperfAnalysisFlows.classList.add('hidden');
+  }
+  if (els.iperfAnalysisFindings) els.iperfAnalysisFindings.innerHTML = '';
+  if (els.iperfAnalysisReport) els.iperfAnalysisReport.textContent = '';
+  if (els.iperfAnalysisChartWrap) els.iperfAnalysisChartWrap.classList.add('hidden');
+  setIperfAnalysisReportActions(false);
+  if (els.iperfAnalysisStatus) {
+    els.iperfAnalysisStatus.textContent = '';
+    els.iperfAnalysisStatus.classList.remove('is-running', 'is-ok', 'is-error');
+  }
+}
+
+// ── local history ────────────────────────────────────────────────────
+
+function iperfHistoryStorage() {
+  try {
+    const storage = window.localStorage;
+    if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') return null;
+    return storage;
+  } catch {
+    return null;
+  }
+}
+
+function loadIperfHistory() {
+  const iperf = iperfState();
+  if (iperf.historyLoaded) return;
+  iperf.historyLoaded = true;
+  let records = [];
+  try {
+    const storage = iperfHistoryStorage();
+    const raw = storage?.getItem(IPERF_HISTORY_STORAGE_KEY);
+    if (typeof raw === 'string' && raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        records = parsed.filter((entry) => entry && typeof entry === 'object' && typeof entry.id === 'string');
+      }
+    }
+  } catch {
+    records = [];
+  }
+  iperf.history = records.slice(0, IPERF_HISTORY_LIMIT);
+  if (!iperf.activeHistoryId && iperf.history.length) iperf.activeHistoryId = iperf.history[0].id;
+  renderIperfHistory();
+}
+
+function persistIperfHistory() {
+  try {
+    const storage = iperfHistoryStorage();
+    if (storage) storage.setItem(IPERF_HISTORY_STORAGE_KEY, JSON.stringify(iperfState().history || []));
+  } catch { /* storage may be full or unavailable */ }
+}
+
+function iperfCompactAnalysis(analysis) {
+  const source = analysis || {};
+  const directions = {};
+  for (const [key, value] of Object.entries(source.directions || {})) {
+    directions[key] = value && typeof value === 'object' ? { ...value } : value;
+  }
+  return {
+    version: source.version || '',
+    systemInfo: source.systemInfo || '',
+    timestamp: source.timestamp ? { ...source.timestamp } : {},
+    protocol: source.protocol || '',
+    remoteHost: source.remoteHost || '',
+    port: source.port || 0,
+    durationSeconds: source.durationSeconds || 0,
+    role: source.role || '',
+    reverse: Boolean(source.reverse),
+    bidirectional: Boolean(source.bidirectional),
+    parallel: source.parallel || 1,
+    primary: source.primary && typeof source.primary === 'object' ? { ...source.primary } : {},
+    directions,
+    summaries: [],
+    intervals: [],
+    series: (Array.isArray(source.series) ? source.series : []).slice(-IPERF_HISTORY_SERIES_LIMIT).map((point) => ({ ...point })),
+    intervalStats: source.intervalStats && typeof source.intervalStats === 'object' ? { ...source.intervalStats } : null,
+    cpu: source.cpu && typeof source.cpu === 'object' ? { ...source.cpu } : null,
+    findings: (Array.isArray(source.findings) ? source.findings : []).map((finding) => (
+      typeof finding === 'string' ? finding : { ...finding }
+    )),
+    serverOutputText: source.serverOutputText || '',
+    error: source.error || '',
+  };
+}
+
+function recordIperfHistory(payload, meta = {}) {
+  const analysis = payload?.analysis;
+  if (!analysis) return null;
+  const iperf = iperfState();
+  if (!Array.isArray(iperf.history)) iperf.history = [];
+  const body = meta.body && typeof meta.body === 'object' ? meta.body : {};
+  const path = payload.path && typeof payload.path === 'object' ? payload.path : {};
+  const protocol = String(analysis.protocol || body.protocol || '').toUpperCase() || 'TCP';
+  const direction = iperfDirectionLabel(analysis);
+  const host = String(analysis.remoteHost || body.host || path.remote?.address || '').trim();
+  const port = Number(analysis.port || body.port || path.port || 5201) || 5201;
+  const source = meta.source === 'import' ? 'import' : 'test';
+  const baseTitle = String(body.title || body.remoteLabel || (path.remote?.label && path.remote.label !== 'Peer' ? path.remote.label : '')).trim();
+  const fallback = source === 'import'
+    ? `Imported ${protocol} test`
+    : (host ? `${host}:${port}` : 'iPerf3 Test');
+  const record = {
+    id: `iperf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    createdAt: new Date().toISOString(),
+    source,
+    title: (baseTitle || fallback).slice(0, 80),
+    protocol,
+    direction,
+    host,
+    port,
+    role: analysis.role || body.mode || '',
+    throughput: Number(analysis.primary?.bitsPerSecond) || 0,
+    peak: Number(analysis.intervalStats?.max) || 0,
+    retransmits: Number(analysis.primary?.retransmits) || 0,
+    durationSeconds: Number(analysis.durationSeconds) || 0,
+    report: String(payload.report || ''),
+    path: JSON.parse(JSON.stringify(path)),
+    analysis: iperfCompactAnalysis(analysis),
+  };
+  iperf.history = [record, ...iperf.history.filter((entry) => entry.id !== record.id)].slice(0, IPERF_HISTORY_LIMIT);
+  iperf.activeHistoryId = record.id;
+  persistIperfHistory();
+  renderIperfHistory();
+  return record;
+}
+
+function iperfFormatHistoryTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (number) => String(number).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function iperfHistoryMatches(record, query) {
+  if (!query) return true;
+  const haystack = [
+    record.title, record.protocol, record.direction, record.host, record.port, record.source,
+    record.role,
+  ].filter(Boolean).join(' ').toLowerCase();
+  return haystack.includes(query);
+}
+
+function iperfHistoryItemHtml(record, active) {
+  const meta = [
+    record.protocol,
+    record.direction,
+    record.host ? `${record.host}:${record.port}` : '',
+  ].filter(Boolean).join(' · ');
+  const sourceLabel = record.source === 'import' ? 'JSON' : 'TEST';
+  return `<button type="button" class="iperf-history-item${active ? ' is-active' : ''}" data-iperf-history-open="${escapeHtml(record.id)}">`
+    + `<span class="iperf-history-item-head"><span class="iperf-history-item-title">${escapeHtml(record.title || 'iPerf3 Test')}</span><span class="iperf-history-item-time">${escapeHtml(iperfFormatHistoryTime(record.createdAt))}</span></span>`
+    + `<span class="iperf-history-item-meta">${escapeHtml(meta || 'iPerf3 result')}</span>`
+    + `<span class="iperf-history-item-stats"><span class="iperf-history-item-rate">${escapeHtml(formatIperfBits(record.throughput))}</span><span class="iperf-history-item-tags"><span class="iperf-history-source${record.source === 'import' ? ' is-import' : ''}">${escapeHtml(sourceLabel)}</span>${record.durationSeconds ? `<span>${escapeHtml(formatIperfSeconds(record.durationSeconds))}</span>` : ''}</span></span>`
+    + `</button>`;
+}
+
+function iperfActiveHistoryRecord() {
+  const iperf = iperfState();
+  const records = Array.isArray(iperf.history) ? iperf.history : [];
+  return records.find((record) => record.id === iperf.activeHistoryId) || null;
+}
+
+function renderIperfHistoryDetail(record) {
+  const hasRecord = Boolean(record);
+  els.iperfHistoryDetail?.classList.toggle('hidden', !hasRecord);
+  els.iperfHistoryDetailEmpty?.classList.toggle('hidden', hasRecord);
+  if (!hasRecord) return;
+  if (els.iperfHistoryDetailTitle) els.iperfHistoryDetailTitle.textContent = record.title || 'iPerf3 Test';
+  if (els.iperfHistoryDetailMeta) {
+    els.iperfHistoryDetailMeta.textContent = [
+      iperfFormatHistoryTime(record.createdAt),
+      record.protocol,
+      record.direction,
+      record.host ? `${record.host}:${record.port}` : '',
+    ].filter(Boolean).join(' · ');
+  }
+  if (els.iperfHistorySummary) els.iperfHistorySummary.innerHTML = iperfResultSummaryHtml(record.analysis || {});
+  if (els.iperfHistoryFlows) {
+    const flows = iperfFlowsHtml(record.analysis || {});
+    els.iperfHistoryFlows.classList.toggle('hidden', !flows);
+    els.iperfHistoryFlows.innerHTML = flows;
+  }
+  if (els.iperfHistoryReport) els.iperfHistoryReport.textContent = record.report || 'No report content.';
+  const hasReport = Boolean(record.report);
+  for (const button of [els.iperfHistoryCopyReport, els.iperfHistoryDownloadReport, els.iperfHistorySaveReport]) {
+    if (button) button.disabled = !hasReport;
+  }
+  if (els.iperfHistoryAnalyze) els.iperfHistoryAnalyze.disabled = !record.analysis;
+}
+
+function renderIperfHistory() {
+  const iperf = iperfState();
+  const records = Array.isArray(iperf.history) ? iperf.history : [];
+  const query = String(iperf.historyFilter || '').trim().toLowerCase();
+  const visible = records.filter((record) => iperfHistoryMatches(record, query));
+  if (els.iperfHistoryCount) els.iperfHistoryCount.textContent = String(records.length);
+  if (els.iperfHistoryClear) els.iperfHistoryClear.disabled = !records.length;
+  if (els.iperfHistoryList) els.iperfHistoryList.innerHTML = visible.map((record) => iperfHistoryItemHtml(record, record.id === iperf.activeHistoryId)).join('');
+  const empty = !visible.length;
+  if (els.iperfHistoryEmpty) {
+    els.iperfHistoryEmpty.classList.toggle('hidden', !empty);
+    if (empty) {
+      els.iperfHistoryEmpty.innerHTML = query
+        ? '<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><strong>No matching records</strong><span>Try a different search.</span>'
+        : '<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><strong>No saved tests yet</strong><span>Completed tests and analyzed JSON appear here automatically.</span>';
+    }
+  }
+  if (empty) {
+    iperf.activeHistoryId = '';
+    renderIperfHistoryDetail(null);
+    return;
+  }
+  if (!visible.some((record) => record.id === iperf.activeHistoryId)) {
+    iperf.activeHistoryId = visible[0].id;
+  }
+  renderIperfHistoryDetail(visible.find((record) => record.id === iperf.activeHistoryId) || visible[0]);
+}
+
+function openActiveIperfHistoryInAnalysis() {
+  const record = iperfActiveHistoryRecord();
+  if (!record?.analysis) return;
+  renderIperfAnalysis({ analysis: record.analysis, report: record.report, path: record.path }, { source: 'history' });
+  setIperfPage('analysis');
+  setIperfActionFeedback('Loaded from history', 'ok');
+}
+
+function deleteActiveIperfHistoryRecord() {
+  const iperf = iperfState();
+  const id = iperf.activeHistoryId;
+  if (!id) return;
+  iperf.history = (Array.isArray(iperf.history) ? iperf.history : []).filter((record) => record.id !== id);
+  iperf.activeHistoryId = '';
+  persistIperfHistory();
+  renderIperfHistory();
+  setIperfActionFeedback('Record deleted', '');
+}
+
+function clearIperfHistory() {
+  const iperf = iperfState();
+  if (!Array.isArray(iperf.history) || !iperf.history.length) return;
+  if (typeof window.confirm === 'function' && !window.confirm('Clear all saved iPerf3 tests?')) return;
+  iperf.history = [];
+  iperf.activeHistoryId = '';
+  iperf.historyFilter = '';
+  if (els.iperfHistorySearch) els.iperfHistorySearch.value = '';
+  persistIperfHistory();
+  renderIperfHistory();
+  setIperfActionFeedback('History cleared', '');
 }
 
 function clearIperfReport() {
@@ -22162,11 +22972,11 @@ function clearIperfReport() {
   iperf.lastAnalysis = null;
   iperf.lastReport = '';
   iperf.liveSeries = [];
+  iperf.liveBytes = 0;
   iperf.chartView = null;
   clearIperfRunbarVitals();
   setIperfSetupCollapsed(false);
-  if (els.iperfJsonInput) els.iperfJsonInput.value = '';
-  renderIperfEmptyResult('Run a test, or import iperf3 JSON below, to see the measurement.');
+  renderIperfEmptyResult('Run a test to see the final measurement.');
   renderIperfFindings([]);
   if (els.iperfReport) {
     els.iperfReport.textContent = '';

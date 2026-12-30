@@ -698,22 +698,32 @@
                record. iperf3 itself is the measuring instrument; every number
                shown here comes from its JSON, and the command that produced it
                is always visible. -->
+          <!-- iPerf3 workbench. Three sibling pages share one instrument and
+               one set of execution APIs: Test runs and observes traffic, Analysis
+               inspects JSON, and History keeps local reports. The Test page keeps
+               the status bar fixed while configuration hands the stage over to the
+               live workspace during a run. -->
           <section class="panel" data-panel="iperf">
             <div id="iperf-stage" class="iperf-stage">
-              <!-- Environment strip. Answers "can this machine run a test?"
-                   before the user fills anything in, and carries the install
-                   guidance when the answer is no. -->
-              <div id="iperf-env" class="iperf-env">
-                <span id="iperf-env-dot" class="iperf-env-dot"></span>
-                <div class="iperf-env-text">
-                  <span class="iperf-env-title">iperf3</span>
-                  <span id="iperf-env-summary" class="iperf-env-summary"></span>
-                  <span id="iperf-env-detail" class="iperf-env-detail">Checking…</span>
+              <header class="iperf-header">
+                <nav class="iperf-page-tabs" role="tablist" aria-label="iPerf3 pages">
+                  <button id="iperf-page-tab-test" class="iperf-page-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="iperf-page-test" data-iperf-page-tab="test">Test</button>
+                  <button id="iperf-page-tab-analysis" class="iperf-page-tab" type="button" role="tab" aria-selected="false" aria-controls="iperf-page-analysis" data-iperf-page-tab="analysis">Analysis</button>
+                  <button id="iperf-page-tab-history" class="iperf-page-tab" type="button" role="tab" aria-selected="false" aria-controls="iperf-page-history" data-iperf-page-tab="history">History <span id="iperf-history-count" class="iperf-tab-count">0</span></button>
+                </nav>
+                <div id="iperf-env" class="iperf-env">
+                  <span id="iperf-env-dot" class="iperf-env-dot"></span>
+                  <div class="iperf-env-text">
+                    <span class="iperf-env-title">iperf3</span>
+                    <span id="iperf-env-summary" class="iperf-env-summary"></span>
+                    <span id="iperf-env-detail" class="iperf-env-detail">Checking…</span>
+                  </div>
+                  <span id="iperf-env-helpers" class="iperf-env-helpers"></span>
+                  <button id="iperf-env-toggle" class="action-btn action-small action-neutral hidden" type="button" aria-expanded="false">Details</button>
+                  <button id="iperf-status-btn" class="action-btn action-small action-neutral" type="button">Recheck</button>
                 </div>
-                <span id="iperf-env-helpers" class="iperf-env-helpers"></span>
-                <button id="iperf-env-toggle" class="action-btn action-small action-neutral hidden" type="button" aria-expanded="false">Details</button>
-                <button id="iperf-status-btn" class="action-btn action-small action-neutral" type="button">Recheck</button>
-              </div>
+              </header>
+
               <!-- Windows has no packaged iperf3; ProbeTerm fetches a pinned
                    current build only when the user asks for it. -->
               <div id="iperf-get" class="iperf-get hidden">
@@ -722,7 +732,7 @@
                   <span id="iperf-get-note" class="iperf-get-note"></span>
                 </div>
                 <div id="iperf-get-progress" class="iperf-get-progress hidden"><span id="iperf-get-bar" class="iperf-get-bar"></span></div>
-                <button id="iperf-get-btn" class="action-btn action-small" type="button">Download</button>
+                <button id="iperf-get-btn" class="action-btn action-small action-primary" type="button">Download</button>
                 <button id="iperf-get-zip" class="action-btn action-small action-neutral" type="button" title="Use an iperf-3.22.1-win64.zip downloaded in a browser">From zip…</button>
               </div>
               <div id="iperf-install" class="iperf-install hidden">
@@ -733,38 +743,49 @@
                 <div id="iperf-install-commands" class="iperf-install-commands"></div>
               </div>
 
-              <div id="iperf-runbar" class="iperf-runbar">
-                <div class="iperf-runbar-main">
-                  <span id="iperf-runbar-state" class="iperf-runbar-state">Idle</span>
-                  <span id="iperf-runbar-path" class="iperf-runbar-path">Set a data path to begin</span>
+              <!-- Test: one persistent status bar above either the configuration
+                   deck or the live measurement workspace. -->
+              <div id="iperf-page-test" class="iperf-page is-active" data-iperf-page="test" role="tabpanel" aria-labelledby="iperf-page-tab-test">
+                <div id="iperf-runbar" class="iperf-runbar">
+                  <div class="iperf-runbar-main">
+                    <span class="iperf-runbar-dot" aria-hidden="true"></span>
+                    <span id="iperf-runbar-state" class="iperf-runbar-state">Idle</span>
+                    <span id="iperf-runbar-direction" class="iperf-runbar-chip">Client → Server</span>
+                    <span id="iperf-runbar-path" class="iperf-runbar-path">Set a data path to begin</span>
+                    <span id="iperf-runbar-remaining" class="iperf-runbar-remaining">—</span>
+                  </div>
+                  <div class="iperf-runbar-vitals" aria-live="polite">
+                    <span class="iperf-vital"><span>Now</span><strong id="iperf-runbar-throughput">—</strong></span>
+                    <span class="iperf-vital"><span>CPU</span><strong id="iperf-runbar-cpu">—</strong></span>
+                    <span id="iperf-runbar-watch" class="iperf-runbar-watch"></span>
+                  </div>
+                  <div class="iperf-runbar-actions">
+                    <button id="iperf-runbar-stop" class="action-btn action-small action-danger hidden" type="button">Stop</button>
+                    <button id="iperf-setup-toggle" class="action-btn action-small action-neutral" type="button" aria-controls="iperf-setup-column" aria-expanded="true">Hide setup</button>
+                  </div>
+                  <div id="iperf-runbar-progress" class="iperf-runbar-progress hidden"><span id="iperf-runbar-progress-bar"></span></div>
                 </div>
-                <div class="iperf-runbar-vitals" aria-live="polite">
-                  <span class="iperf-vital"><span>Now</span><strong id="iperf-runbar-throughput">—</strong></span>
-                  <span class="iperf-vital"><span>CPU</span><strong id="iperf-runbar-cpu">—</strong></span>
-                  <span id="iperf-runbar-watch" class="iperf-runbar-watch"></span>
-                </div>
-                <button id="iperf-runbar-stop" class="action-btn action-small action-danger hidden" type="button">Stop</button>
-                <button id="iperf-setup-toggle" class="action-btn action-small action-neutral" type="button" aria-controls="iperf-setup-column" aria-expanded="true">Collapse setup</button>
-                <div id="iperf-runbar-progress" class="iperf-runbar-progress hidden"><span id="iperf-runbar-progress-bar"></span></div>
-              </div>
 
-              <div class="iperf-columns">
-                <div id="iperf-setup-column" class="iperf-column iperf-setup-column">
-                  <!-- Data path: the two endpoints and the direction. This is
-                       the part that makes a number mean something, so it leads
-                       the page rather than sitting in an advanced section. -->
-                  <div class="iperf-card">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Data path</span>
+                <div id="iperf-test-layout" class="iperf-test-layout">
+                  <aside id="iperf-setup-column" class="iperf-setup-column">
+                    <div class="iperf-setup-head">
+                      <div>
+                        <span class="iperf-eyebrow">Configuration</span>
+                        <h2>New test</h2>
+                      </div>
                       <span id="iperf-status" class="info-copy info-copy-sm">Not checked</span>
                     </div>
-                    <div class="file-xfer-card-body">
-                      <div class="iperf-field-row">
+
+                    <section class="iperf-form-section iperf-form-section-connection" aria-labelledby="iperf-connection-title">
+                      <div class="iperf-section-head">
+                        <h3 id="iperf-connection-title">Connection</h3>
+                      </div>
+                      <div class="iperf-form-grid">
                         <label class="ns-field">
-                          <span class="ns-field-label">This machine runs</span>
+                          <span class="ns-field-label">Local role</span>
                           <select id="iperf-role" class="compact-select">
-                            <option value="client">Client — sends the test traffic</option>
-                            <option value="server">Server — receives, peer starts the test</option>
+                            <option value="client">Client</option>
+                            <option value="server">Server</option>
                           </select>
                         </label>
                         <label class="ns-field">
@@ -773,8 +794,14 @@
                             <option value="">Auto</option>
                           </select>
                         </label>
-                      </div>
-                      <div class="iperf-field-row">
+                        <label class="ns-field">
+                          <span class="ns-field-label">Direction</span>
+                          <select id="iperf-direction" class="compact-select">
+                            <option value="forward">Forward</option>
+                            <option value="reverse">Reverse</option>
+                            <option value="bidir">Bidirectional</option>
+                          </select>
+                        </label>
                         <label class="ns-field iperf-field-grow">
                           <span class="ns-field-label">Peer host</span>
                           <input id="iperf-host" class="compact-input" type="text" placeholder="192.168.1.10" spellcheck="false">
@@ -783,13 +810,11 @@
                           <span class="ns-field-label">Port</span>
                           <input id="iperf-port" class="compact-input" type="number" value="5201" min="1" max="65535">
                         </label>
-                      </div>
-                      <div class="iperf-field-row">
-                        <label class="ns-field iperf-field-grow">
-                          <span class="ns-field-label">Peer label (optional)</span>
+                        <label class="ns-field">
+                          <span class="ns-field-label">Peer label</span>
                           <input id="iperf-remote-label" class="compact-input" type="text" placeholder="e.g. module eth0" maxlength="80">
                         </label>
-                        <label class="ns-field iperf-field-grow">
+                        <label class="ns-field iperf-field-span-2">
                           <span class="ns-field-label">Link (optional)</span>
                           <input id="iperf-link" class="compact-input" type="text" placeholder="e.g. PC ─eth→ module ─WiFi→ phone" maxlength="120">
                         </label>
@@ -799,27 +824,13 @@
                         <button id="iperf-probe-btn" class="action-btn action-small action-neutral" type="button">Probe peer</button>
                       </div>
                       <span id="iperf-probe-status" class="iperf-probe-status"></span>
-                    </div>
-                  </div>
+                    </section>
 
-                  <!-- Test settings. Direction is a first-class choice here,
-                       not two checkboxes: "which way do the bytes go" is half of
-                       what a throughput number means. -->
-                  <div class="iperf-card">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Test</span>
-                      <span class="info-copy info-copy-sm">iperf3 CLI arguments are built from these</span>
-                    </div>
-                    <div class="file-xfer-card-body">
-                      <div class="iperf-field-row">
-                        <label class="ns-field">
-                          <span class="ns-field-label">Direction</span>
-                          <select id="iperf-direction" class="compact-select">
-                            <option value="forward">Forward — client → server</option>
-                            <option value="reverse">Reverse — server → client</option>
-                            <option value="bidir">Bidirectional — both at once</option>
-                          </select>
-                        </label>
+                    <section class="iperf-form-section iperf-form-section-parameters" aria-labelledby="iperf-parameters-title">
+                      <div class="iperf-section-head">
+                        <h3 id="iperf-parameters-title">Test Parameters</h3>
+                      </div>
+                      <div class="iperf-form-grid">
                         <label class="ns-field">
                           <span class="ns-field-label">Protocol</span>
                           <select id="iperf-protocol" class="compact-select">
@@ -828,8 +839,6 @@
                             <option value="sctp">SCTP</option>
                           </select>
                         </label>
-                      </div>
-                      <div class="iperf-field-row">
                         <label class="ns-field">
                           <span class="ns-field-label">Duration (s)</span>
                           <input id="iperf-duration" class="compact-input" type="number" value="10" min="1" max="86400">
@@ -843,23 +852,103 @@
                           <input id="iperf-parallel" class="compact-input" type="number" value="1" min="1" max="256">
                         </label>
                         <label class="ns-field">
-                          <span class="ns-field-label">Omit (s)</span>
+                          <span class="ns-field-label" id="iperf-bitrate-label">Rate Limit</span>
+                          <input id="iperf-bitrate" class="compact-input" type="text" value="10M" placeholder="e.g. 10M" spellcheck="false">
+                        </label>
+                        <label class="ns-field">
+                          <span class="ns-field-label">DSCP</span>
+                          <input id="iperf-dscp" class="compact-input" type="text" placeholder="0–63 or EF" spellcheck="false" maxlength="16">
+                        </label>
+                        <label class="ns-field iperf-field-span-2">
+                          <span class="ns-field-label">Warm-up omit (s)</span>
                           <input id="iperf-omit" class="compact-input" type="number" value="0" min="0">
                         </label>
                       </div>
-                      <div class="iperf-field-row">
-                        <label class="ns-field">
-                          <span class="ns-field-label" id="iperf-bitrate-label">UDP bitrate</span>
-                          <input id="iperf-bitrate" class="compact-input" type="text" value="10M" placeholder="10M" spellcheck="false">
-                        </label>
-                        <label class="ns-field iperf-field-grow">
-                          <span class="ns-field-label">Title (optional)</span>
-                          <input id="iperf-title" class="compact-input" type="text" placeholder="e.g. wifi-dl-3" maxlength="80">
-                        </label>
-                        <label class="toggle-label iperf-toggle"><input id="iperf-zerocopy" type="checkbox"> Zero-copy</label>
+                    </section>
+
+                    <details id="iperf-advanced-settings" class="iperf-advanced">
+                      <summary>
+                        <span class="iperf-advanced-title">Advanced Settings</span>
+                        <span class="iperf-advanced-summary">Zero-copy · Title · Extra args · Monitor · Commands</span>
+                        <svg class="icon iperf-disclosure-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </summary>
+                      <div class="iperf-advanced-body">
+                        <div class="iperf-advanced-group">
+                          <div class="iperf-advanced-label">Run options</div>
+                          <div class="iperf-form-grid">
+                            <label class="ns-field iperf-field-span-2">
+                              <span class="ns-field-label">Title</span>
+                              <input id="iperf-title" class="compact-input" type="text" placeholder="e.g. wifi-dl-3" maxlength="80">
+                            </label>
+                            <label class="ns-field iperf-field-span-2">
+                              <span class="ns-field-label">Extra arguments</span>
+                              <input id="iperf-extra-args" class="compact-input" type="text" placeholder="e.g. --no-delay --get-server-output" spellcheck="false" maxlength="512">
+                            </label>
+                            <label class="toggle-label iperf-toggle iperf-field-span-2">
+                              <input id="iperf-zerocopy" type="checkbox"> Zero-copy
+                            </label>
+                          </div>
+                        </div>
+
+                        <div class="iperf-advanced-group">
+                          <div class="iperf-advanced-label">System Monitor</div>
+                          <div class="iperf-form-grid">
+                            <label class="ns-field">
+                              <span class="ns-field-label">Source</span>
+                              <select id="iperf-monitor-source" class="compact-select">
+                                <option value="adb">Device over adb</option>
+                                <option value="local">This machine (top)</option>
+                              </select>
+                            </label>
+                            <label class="ns-field">
+                              <span class="ns-field-label">Interval (s)</span>
+                              <input id="iperf-monitor-interval" class="compact-input" type="number" value="2" min="1" max="600">
+                            </label>
+                            <label class="ns-field iperf-field-span-2">
+                              <span class="ns-field-label">Device</span>
+                              <span class="iperf-inline">
+                                <select id="iperf-monitor-serial" class="compact-select">
+                                  <option value="">Default adb device</option>
+                                </select>
+                                <button id="iperf-monitor-devices" class="icon-btn" type="button" title="Refresh adb devices"><svg class="icon"><use href="#i-refresh"/></svg></button>
+                              </span>
+                            </label>
+                            <label class="ns-field iperf-field-span-2">
+                              <span class="ns-field-label">Watch processes (comma separated)</span>
+                              <input id="iperf-monitor-processes" class="compact-input" type="text" value="iperf3, wpa_supplicant, hostapd" spellcheck="false">
+                            </label>
+                            <label class="ns-field iperf-field-span-2">
+                              <span class="ns-field-label">Extra command (adb, optional)</span>
+                              <input id="iperf-monitor-command" class="compact-input" type="text" placeholder="e.g. cat /proc/net/wireless" maxlength="500" spellcheck="false">
+                            </label>
+                            <label class="toggle-label iperf-toggle iperf-field-span-2">
+                              <input id="iperf-monitor-enabled" type="checkbox"> Enable monitor
+                            </label>
+                          </div>
+                          <div class="iperf-inline-actions">
+                            <button id="iperf-monitor-sample" class="action-btn action-small action-neutral" type="button">Sample now</button>
+                          </div>
+                        </div>
+
+                        <div class="iperf-advanced-group">
+                          <div class="iperf-advanced-label">Command Preview</div>
+                          <div class="iperf-command-row">
+                            <span class="ns-field-label">This machine</span>
+                            <button id="iperf-copy-command" class="icon-btn" type="button" title="Copy the command"><svg class="icon"><use href="#i-copy"/></svg></button>
+                          </div>
+                          <pre id="iperf-command" class="iperf-command">iperf3 …</pre>
+                          <div class="iperf-command-row">
+                            <span class="ns-field-label">Peer</span>
+                            <button id="iperf-copy-peer" class="icon-btn" type="button" title="Copy the peer command"><svg class="icon"><use href="#i-copy"/></svg></button>
+                          </div>
+                          <pre id="iperf-peer-command" class="iperf-command">iperf3 …</pre>
+                        </div>
                       </div>
+                    </details>
+
+                    <div class="iperf-setup-footer">
                       <div class="iperf-actions-row">
-                        <button id="iperf-run-btn" class="action-btn action-primary" type="button">Run Test</button>
+                        <button id="iperf-run-btn" class="action-btn action-primary iperf-run-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Run Test</button>
                         <button id="iperf-stop-btn" class="action-btn action-small action-danger hidden" type="button">Stop</button>
                         <span id="iperf-run-status" class="iperf-run-status">Idle</span>
                       </div>
@@ -868,105 +957,43 @@
                         <span id="iperf-progress-label" class="iperf-progress-label">0%</span>
                       </div>
                     </div>
-                  </div>
+                  </aside>
 
-                  <!-- Monitor: what the device (or this machine) is doing while
-                       the bytes flow. Sampled on its own timer during the run,
-                       so a CPU-bound or busy wifi daemon is visible next to
-                       the throughput instead of guessed at afterwards. -->
-                  <div class="iperf-card">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Monitor during run</span>
-                      <label class="toggle-label iperf-toggle"><input id="iperf-monitor-enabled" type="checkbox"> Enable</label>
-                    </div>
-                    <div class="file-xfer-card-body">
-                      <div class="iperf-field-row">
-                        <label class="ns-field">
-                          <span class="ns-field-label">Source</span>
-                          <select id="iperf-monitor-source" class="compact-select">
-                            <option value="adb">Device over adb</option>
-                            <option value="local">This machine (top)</option>
-                          </select>
-                        </label>
-                        <label class="ns-field iperf-field-grow">
-                          <span class="ns-field-label">Device</span>
-                          <span class="iperf-inline">
-                            <select id="iperf-monitor-serial" class="compact-select">
-                              <option value="">Default adb device</option>
-                            </select>
-                            <button id="iperf-monitor-devices" class="icon-btn" type="button" title="Refresh adb devices"><svg class="icon"><use href="#i-refresh"/></svg></button>
-                          </span>
-                        </label>
-                        <label class="ns-field iperf-field-port">
-                          <span class="ns-field-label">Every (s)</span>
-                          <input id="iperf-monitor-interval" class="compact-input" type="number" value="2" min="1" max="600">
-                        </label>
-                      </div>
-                      <div class="iperf-field-row">
-                        <label class="ns-field iperf-field-grow">
-                          <span class="ns-field-label">Watch processes (comma separated)</span>
-                          <input id="iperf-monitor-processes" class="compact-input" type="text" value="iperf3, wpa_supplicant, hostapd" spellcheck="false">
-                        </label>
-                      </div>
-                      <div class="iperf-field-row">
-                        <label class="ns-field iperf-field-grow">
-                          <span class="ns-field-label">Extra command (adb, optional)</span>
-                          <input id="iperf-monitor-command" class="compact-input" type="text" placeholder="e.g. cat /proc/net/wireless" maxlength="500" spellcheck="false">
-                        </label>
-                      </div>
-                      <div class="iperf-actions-row">
-                        <button id="iperf-monitor-sample" class="action-btn action-small action-neutral" type="button">Sample now</button>
-                        <span id="iperf-monitor-status" class="iperf-run-status">Off</span>
-                      </div>
-                    </div>
-                  </div>
+                  <div id="iperf-output-column" class="iperf-output-column">
+                    <div id="iperf-main-stack" class="iperf-main-stack">
+                      <section class="iperf-metric-panel" aria-label="Throughput metrics">
+                        <div id="iperf-live-summary" class="iperf-live-summary">
+                          <div class="iperf-metric-strip">
+                            <div class="iperf-metric-primary" title="Ready · no active test">
+                              <span class="iperf-hero-label">Current Throughput</span>
+                              <div class="iperf-hero-value is-empty"><strong>—</strong><span class="iperf-hero-unit"></span></div>
+                            </div>
+                            <div class="iperf-metric-item"><span>Average</span><strong>—</strong></div>
+                            <div class="iperf-metric-item"><span>Peak</span><strong>—</strong></div>
+                            <div class="iperf-metric-item"><span>Retransmits</span><strong>—</strong></div>
+                            <div class="iperf-metric-item"><span>Transfer</span><strong>—</strong></div>
+                          </div>
+                        </div>
+                      </section>
 
-                  <!-- The exact commands. Visible so the test can be reproduced
-                       outside the app, and so the peer side is unambiguous. -->
-                  <div class="iperf-card">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Command</span>
-                      <span class="info-copy info-copy-sm">Copy to reproduce or to start the peer</span>
-                    </div>
-                    <div class="file-xfer-card-body">
-                      <div class="iperf-command-row">
-                        <span class="ns-field-label">This machine</span>
-                        <button id="iperf-copy-command" class="icon-btn" type="button" title="Copy the command"><svg class="icon"><use href="#i-copy"/></svg></button>
-                      </div>
-                      <pre id="iperf-command" class="iperf-command">iperf3 …</pre>
-                      <div class="iperf-command-row">
-                        <span class="ns-field-label">Peer</span>
-                        <button id="iperf-copy-peer" class="icon-btn" type="button" title="Copy the peer command"><svg class="icon"><use href="#i-copy"/></svg></button>
-                      </div>
-                      <pre id="iperf-peer-command" class="iperf-command">iperf3 …</pre>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="iperf-output-column" class="iperf-column iperf-output-column">
-                  <div id="iperf-main-stack" class="iperf-main-stack">
-                    <!-- iperf3's own live measurements and console, mirrored as
-                         they arrive. The curve comes first so the stream sits
-                         underneath it while the test is running. -->
-                    <div id="iperf-live-output-card" class="iperf-card">
-                      <div class="file-xfer-card-head">
-                        <span class="section-label">Live output</span>
-                        <span id="iperf-console-meta" class="info-copy info-copy-sm">iperf3 stdout / stderr</span>
-                        <span class="iperf-head-actions">
-                          <label class="toggle-label iperf-toggle"><input id="iperf-console-follow" type="checkbox" checked> Follow</label>
-                          <button id="iperf-console-copy" class="icon-btn" type="button" title="Copy output"><svg class="icon"><use href="#i-copy"/></svg></button>
-                          <button id="iperf-console-clear" class="action-btn action-small action-neutral" type="button">Clear</button>
-                        </span>
-                      </div>
-                      <div class="file-xfer-card-body">
-                        <div id="iperf-live-summary" class="summary-card iperf-summary iperf-live-summary hidden"></div>
+                      <section id="iperf-live-output-card" class="iperf-panel iperf-chart-panel">
+                        <div id="iperf-chart-empty" class="iperf-chart-empty">
+                          <span class="iperf-eyebrow">Throughput Chart</span>
+                          <strong>No interval data yet</strong>
+                          <span>Run a test to plot throughput over time.</span>
+                        </div>
                         <div id="iperf-chart-block" class="iperf-chart-block hidden">
                           <div class="iperf-chart-head">
-                            <span id="iperf-chart-title" class="iperf-chart-title">Throughput per interval</span>
+                            <div class="iperf-chart-heading">
+                              <span class="iperf-eyebrow">Throughput Chart</span>
+                              <span id="iperf-chart-title" class="iperf-chart-title">Throughput per interval</span>
+                            </div>
                             <span id="iperf-chart-legend" class="iperf-chart-legend"></span>
                             <span class="iperf-chart-hint" title="Mouse wheel zooms at the pointer. Drag left or right to pan. Double-click resets.">Wheel: zoom · drag: pan · double-click: reset</span>
-                            <button id="iperf-chart-reset" class="action-btn action-small action-neutral" type="button" disabled>Reset zoom</button>
-                            <button id="iperf-chart-table-toggle" class="action-btn action-small action-neutral" type="button" aria-pressed="false">Table</button>
+                            <div class="iperf-chart-actions">
+                              <button id="iperf-chart-reset" class="action-btn action-small action-neutral" type="button" disabled>Reset zoom</button>
+                              <button id="iperf-chart-table-toggle" class="action-btn action-small action-neutral" type="button" aria-pressed="false">Table</button>
+                            </div>
                           </div>
                           <div id="iperf-chart" class="iperf-chart" aria-label="Throughput per interval"></div>
                           <div id="iperf-chart-tooltip" class="iperf-chart-tooltip hidden" role="status"></div>
@@ -974,71 +1001,218 @@
                             <table id="iperf-interval-table" class="iperf-interval-table"></table>
                           </div>
                         </div>
-                        <pre id="iperf-console" class="iperf-console" tabindex="0">Output of the next run appears here.</pre>
-                      </div>
-                    </div>
-
-                    <!-- Result: final KPI tiles, both flows and the findings. One
-                         card, read top to bottom, because the final numbers and
-                         what they mean belong together. -->
-                    <div id="iperf-result-card" class="iperf-card iperf-result-card">
-                      <div class="file-xfer-card-head">
-                        <span class="section-label">Result</span>
-                        <span id="iperf-result-meta" class="info-copy info-copy-sm">No test yet</span>
-                      </div>
-                      <div class="file-xfer-card-body">
-                        <div class="summary-card iperf-summary" id="iperf-summary">Run a test, or import iperf3 JSON below, to see the measurement.</div>
-                        <div id="iperf-flows" class="iperf-flows hidden"></div>
-                        <div id="iperf-findings" class="iperf-finding-list"></div>
-                        <div class="iperf-actions-row iperf-report-actions">
-                          <button id="iperf-copy-report" class="action-btn action-small action-neutral" type="button" disabled>Copy report</button>
-                          <button id="iperf-download-report" class="action-btn action-small action-neutral" type="button" disabled>Download .md</button>
-                          <button id="iperf-save-report" class="action-btn action-small action-neutral" type="button" disabled>Save to exports</button>
-                          <button id="iperf-open-exports" class="action-btn action-small action-neutral" type="button">Open exports folder</button>
+                      </section>
+                      <section id="iperf-monitor-card" class="iperf-panel iperf-monitor-panel" aria-labelledby="iperf-monitor-title">
+                        <div class="iperf-panel-head iperf-monitor-head">
+                          <div class="iperf-monitor-heading">
+                            <span id="iperf-monitor-title" class="iperf-eyebrow">System Monitor</span>
+                            <span id="iperf-monitor-meta" class="iperf-disclosure-meta">No sample yet</span>
+                          </div>
+                          <span id="iperf-monitor-status" class="iperf-run-status">Off</span>
                         </div>
-                        <details class="iperf-details">
-                          <summary>Report preview (Markdown)</summary>
-                          <pre id="iperf-report" class="iperf-report hidden"></pre>
-                        </details>
-                      </div>
-                    </div>
-                  </div>
+                        <div class="iperf-panel-body iperf-monitor-body">
+                          <div id="iperf-monitor-kpis" class="iperf-monitor-kpis">
+                            <span class="iperf-kpi"><span class="iperf-kpi-label">CPU</span><strong>—</strong></span>
+                            <span class="iperf-kpi"><span class="iperf-kpi-label">Memory used</span><strong>—</strong></span>
+                          </div>
+                          <div id="iperf-monitor-watched" class="iperf-monitor-watched">
+                            <div class="iperf-monitor-watch-row"><span class="iperf-monitor-watch-name">iperf3</span><span class="iperf-monitor-watch-cpu">—</span><span class="iperf-monitor-watch-mem"></span></div>
+                            <div class="iperf-monitor-watch-row"><span class="iperf-monitor-watch-name">wpa_supplicant</span><span class="iperf-monitor-watch-cpu">—</span><span class="iperf-monitor-watch-mem"></span></div>
+                            <div class="iperf-monitor-watch-row"><span class="iperf-monitor-watch-name">hostapd</span><span class="iperf-monitor-watch-cpu">—</span><span class="iperf-monitor-watch-mem"></span></div>
+                          </div>
+                          <div class="iperf-monitor-chart-wrap">
+                            <div class="iperf-monitor-chart-head">
+                              <span class="iperf-eyebrow">CPU timeline</span>
+                              <div id="iperf-monitor-legend" class="iperf-chart-legend"></div>
+                            </div>
+                            <div id="iperf-monitor-chart" class="iperf-monitor-chart" aria-label="CPU over time"></div>
+                          </div>
+                          <section id="iperf-monitor-process-details" class="iperf-details iperf-monitor-process-details">
+                            <button id="iperf-monitor-process-toggle" class="iperf-monitor-process-toggle" type="button" aria-expanded="true" aria-controls="iperf-monitor-table-wrap">
+                              <span>Process Details</span>
+                              <span id="iperf-monitor-process-meta" class="iperf-disclosure-meta">No sample yet</span>
+                              <svg class="icon iperf-disclosure-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                            </button>
+                            <div id="iperf-monitor-table-wrap" class="iperf-monitor-table-wrap" tabindex="0" aria-label="Process activity">
+                              <table id="iperf-monitor-table" class="iperf-interval-table iperf-monitor-table"></table>
+                            </div>
+                          </section>
+                          <details class="iperf-details iperf-monitor-extra">
+                            <summary><span>Extra command output</span><svg class="icon iperf-disclosure-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                            <pre id="iperf-monitor-custom" class="iperf-console iperf-console-small">—</pre>
+                          </details>
+                        </div>
+                      </section>
 
-                  <!-- Monitor view: the latest sample and the CPU timeline. -->
-                  <div id="iperf-monitor-card" class="iperf-card hidden">
-                    <div class="file-xfer-card-head">
-                      <span class="section-label">Monitor</span>
-                      <span id="iperf-monitor-meta" class="info-copy info-copy-sm">No sample yet</span>
-                    </div>
-                    <div class="file-xfer-card-body">
-                      <div id="iperf-monitor-kpis" class="iperf-kpi-row"></div>
-                      <div id="iperf-monitor-chart" class="iperf-monitor-chart" aria-label="CPU over time"></div>
-                      <div id="iperf-monitor-legend" class="iperf-chart-legend"></div>
-                      <div id="iperf-monitor-table-wrap" class="iperf-monitor-table-wrap" tabindex="0" aria-label="Process activity">
-                        <table id="iperf-monitor-table" class="iperf-interval-table iperf-monitor-table"></table>
-                      </div>
-                      <details class="iperf-details">
-                        <summary>Extra command output</summary>
-                        <pre id="iperf-monitor-custom" class="iperf-console iperf-console-small">—</pre>
+                      <section id="iperf-result-card" class="iperf-panel iperf-result-card is-empty">
+                        <div class="iperf-panel-head iperf-result-head">
+                          <div>
+                            <span class="iperf-eyebrow">Final Result</span>
+                            <span id="iperf-result-meta" class="iperf-result-meta">No test yet</span>
+                          </div>
+                          <div class="iperf-actions-row iperf-report-actions">
+                            <button id="iperf-copy-report" class="action-btn action-small action-neutral" type="button" disabled>Copy report</button>
+                            <button id="iperf-download-report" class="action-btn action-small action-neutral" type="button" disabled>Download .md</button>
+                            <button id="iperf-save-report" class="action-btn action-small action-neutral" type="button" disabled>Save to exports</button>
+                            <button id="iperf-open-exports" class="action-btn action-small action-neutral" type="button">Open exports folder</button>
+                            <button id="iperf-clear" class="action-btn action-small action-neutral" type="button">Clear result</button>
+                          </div>
+                        </div>
+                        <div class="iperf-panel-body iperf-result-body">
+                          <div class="summary-card iperf-summary" id="iperf-summary">Run a test to see the final measurement.</div>
+                          <div id="iperf-flows" class="iperf-flows hidden"></div>
+                          <div id="iperf-findings" class="iperf-finding-list"></div>
+                          <details class="iperf-details">
+                            <summary>Report preview (Markdown)</summary>
+                            <pre id="iperf-report" class="iperf-report hidden"></pre>
+                          </details>
+                        </div>
+                      </section>
+
+                      <details id="iperf-console-panel" class="iperf-panel iperf-console-panel">
+                        <summary class="iperf-disclosure-summary iperf-console-summary">
+                          <span class="iperf-eyebrow">Console Output</span>
+                          <span id="iperf-console-meta" class="iperf-disclosure-meta">iperf3 stdout / stderr</span>
+                          <span id="iperf-console-actions" class="iperf-console-head-actions">
+                            <label class="toggle-label iperf-toggle"><input id="iperf-console-follow" type="checkbox" checked> Follow</label>
+                            <button id="iperf-console-copy" class="icon-btn" type="button" title="Copy output" aria-label="Copy output"><svg class="icon"><use href="#i-copy"/></svg></button>
+                            <button id="iperf-console-clear" class="icon-btn" type="button" title="Clear output" aria-label="Clear output"><svg class="icon"><use href="#i-trash"/></svg></button>
+                          </span>
+                          <svg class="icon iperf-disclosure-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                        </summary>
+                        <div class="iperf-panel-body iperf-console-body">
+                          <pre id="iperf-console" class="iperf-console" tabindex="0">Output of the next run appears here.</pre>
+                        </div>
                       </details>
                     </div>
                   </div>
+                </div>
+              </div>
 
-                  <!-- Imported results: the same analyzer, for a test run by
-                       someone else's tool. Kept out of the way of the live flow. -->
-                  <details class="iperf-card iperf-details iperf-import">
-                    <summary class="file-xfer-card-head">
-                      <span class="section-label">Import iperf3 JSON</span>
-                      <span class="info-copy info-copy-sm">Analyze a test run elsewhere</span>
-                    </summary>
-                    <div class="file-xfer-card-body">
-                      <textarea id="iperf-json-input" class="script-input iperf-json-input" rows="8" placeholder="Paste iperf3 -J or --json-stream output here…" spellcheck="false"></textarea>
+              <!-- Analysis: JSON import and the same result vocabulary used for a
+                   live run, without occupying the Test page. -->
+              <div id="iperf-page-analysis" class="iperf-page" data-iperf-page="analysis" role="tabpanel" aria-labelledby="iperf-page-tab-analysis" hidden>
+                <div class="iperf-analysis-grid">
+                  <section class="iperf-panel iperf-import-panel">
+                    <div class="iperf-panel-head">
+                      <div>
+                        <span class="iperf-eyebrow">Analysis</span>
+                        <h2>Import iPerf3 JSON</h2>
+                      </div>
+                      <span id="iperf-analysis-status" class="iperf-page-status"></span>
+                    </div>
+                    <div class="iperf-panel-body">
+                      <p class="iperf-muted-copy">Paste the output of <code>iperf3 -J</code> or <code>--json-stream</code>. The report is analyzed locally and added to History.</p>
+                      <textarea id="iperf-json-input" class="script-input iperf-json-input" rows="14" placeholder="Paste iperf3 -J or --json-stream output here…" spellcheck="false"></textarea>
                       <div class="iperf-actions-row">
                         <button id="iperf-parse-json" class="action-btn action-primary" type="button">Analyze JSON</button>
-                        <button id="iperf-clear" class="action-btn action-small action-neutral" type="button">Clear result</button>
+                        <button id="iperf-analysis-clear" class="action-btn action-small action-neutral" type="button">Clear</button>
+                      </div>
+                      <div class="iperf-import-hint">Accepts a full JSON document, JSON stream, or pasted CLI output.</div>
+                    </div>
+                  </section>
+
+                  <section class="iperf-panel iperf-analysis-result-panel">
+                    <div id="iperf-analysis-empty" class="iperf-empty-state">
+                      <svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>
+                      <strong>No JSON analyzed yet</strong>
+                      <span>Paste a test result on the left to inspect throughput, intervals and findings.</span>
+                    </div>
+                    <div id="iperf-analysis-content" class="iperf-analysis-content hidden">
+                      <div class="iperf-panel-head">
+                        <div>
+                          <span class="iperf-eyebrow">Analyzed Result</span>
+                          <span id="iperf-analysis-meta" class="iperf-result-meta">No result</span>
+                        </div>
+                        <div class="iperf-actions-row iperf-report-actions">
+                          <button id="iperf-analysis-copy-report" class="action-btn action-small action-neutral" type="button" disabled>Copy report</button>
+                          <button id="iperf-analysis-download-report" class="action-btn action-small action-neutral" type="button" disabled>Download .md</button>
+                          <button id="iperf-analysis-save-report" class="action-btn action-small action-neutral" type="button" disabled>Save to exports</button>
+                          <button id="iperf-analysis-open-exports" class="action-btn action-small action-neutral" type="button">Open exports folder</button>
+                        </div>
+                      </div>
+                      <div class="iperf-panel-body">
+                        <div id="iperf-analysis-summary" class="iperf-summary"></div>
+                        <div id="iperf-analysis-flows" class="iperf-flows hidden"></div>
+                        <div id="iperf-analysis-chart-wrap" class="iperf-analysis-chart-wrap hidden">
+                          <div class="iperf-analysis-chart-head">
+                            <span class="iperf-eyebrow">Throughput Chart</span>
+                          </div>
+                          <div id="iperf-analysis-chart" class="iperf-chart" aria-label="Analyzed throughput per interval"></div>
+                          <details class="iperf-details">
+                            <summary>Interval data</summary>
+                            <div class="iperf-chart-table-wrap">
+                              <table id="iperf-analysis-table" class="iperf-interval-table"></table>
+                            </div>
+                          </details>
+                        </div>
+                        <div id="iperf-analysis-findings" class="iperf-finding-list"></div>
+                        <details class="iperf-details">
+                          <summary>Report preview (Markdown)</summary>
+                          <pre id="iperf-analysis-report" class="iperf-report"></pre>
+                        </details>
                       </div>
                     </div>
-                  </details>
+                  </section>
+                </div>
+              </div>
+
+              <!-- History: a local index of completed runs and imported analyses.
+                   Selecting a record previews its report; opening it in Analysis
+                   restores the full metrics and throughput chart. -->
+              <div id="iperf-page-history" class="iperf-page" data-iperf-page="history" role="tabpanel" aria-labelledby="iperf-page-tab-history" hidden>
+                <div class="iperf-history-toolbar">
+                  <div>
+                    <span class="iperf-eyebrow">History</span>
+                    <h2>Tests and reports</h2>
+                  </div>
+                  <span id="iperf-history-status" class="iperf-page-status"></span>
+                  <label class="iperf-history-search">
+                    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="iperf-history-search" class="compact-input" type="search" placeholder="Search records" aria-label="Search history">
+                  </label>
+                  <button id="iperf-history-clear" class="action-btn action-small action-neutral" type="button">Clear history</button>
+                </div>
+                <div class="iperf-history-grid">
+                  <section class="iperf-panel iperf-history-list-panel">
+                    <div id="iperf-history-empty" class="iperf-empty-state">
+                      <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                      <strong>No saved tests yet</strong>
+                      <span>Completed tests and analyzed JSON appear here automatically.</span>
+                    </div>
+                    <div id="iperf-history-list" class="iperf-history-list"></div>
+                  </section>
+                  <section class="iperf-panel iperf-history-detail-panel">
+                    <div id="iperf-history-detail-empty" class="iperf-empty-state">
+                      <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+                      <strong>Select a record</strong>
+                      <span>Choose a test from History to preview its report.</span>
+                    </div>
+                    <div id="iperf-history-detail" class="iperf-history-detail hidden">
+                      <div class="iperf-panel-head">
+                        <div>
+                          <span class="iperf-eyebrow">Saved Report</span>
+                          <h3 id="iperf-history-detail-title">Test</h3>
+                          <span id="iperf-history-detail-meta" class="iperf-result-meta"></span>
+                        </div>
+                        <div class="iperf-actions-row iperf-report-actions">
+                          <button id="iperf-history-analyze" class="action-btn action-small action-primary" type="button">Open in Analysis</button>
+                          <button id="iperf-history-copy-report" class="action-btn action-small action-neutral" type="button">Copy report</button>
+                          <button id="iperf-history-download-report" class="action-btn action-small action-neutral" type="button">Download .md</button>
+                          <button id="iperf-history-save-report" class="action-btn action-small action-neutral" type="button">Save to exports</button>
+                          <button id="iperf-history-delete" class="action-btn action-small action-danger" type="button">Delete</button>
+                        </div>
+                      </div>
+                      <div class="iperf-panel-body">
+                        <div id="iperf-history-summary" class="iperf-summary"></div>
+                        <div id="iperf-history-flows" class="iperf-flows hidden"></div>
+                        <details class="iperf-details" open>
+                          <summary>Report preview (Markdown)</summary>
+                          <pre id="iperf-history-report" class="iperf-report iperf-history-report"></pre>
+                        </details>
+                      </div>
+                    </div>
+                  </section>
                 </div>
               </div>
             </div>

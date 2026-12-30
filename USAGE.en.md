@@ -278,7 +278,7 @@ When `ProbeTerm.portable` is present beside a Windows portable executable, profi
 ![About ProbeTerm and update check](docs/images/usage/about-update.png)
 
 1. Choose `Help > Check for Updates…`.
-2. ProbeTerm reads the signed updater manifest `latest.json` from GitHub Releases. When no newer version exists, About reports that the current version is up to date, for example `ProbeTerm v1.0.2 is up to date.`
+2. ProbeTerm reads the signed updater manifest `latest.json` from GitHub Releases. When no newer version exists, About reports that the current version is up to date, for example `ProbeTerm v1.0.3 is up to date.`
 3. When a newer release exists, About and the startup update notice show its version, release notes and **Update now**.
 4. Confirm **Update now**. ProbeTerm shows download progress, verifies the package signature, launches the installer and restarts the application.
 

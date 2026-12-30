@@ -60,6 +60,7 @@ pub fn iperf_args(body: &Value) -> Result<Vec<String>, String> {
         add_number_option(&mut args, "-O", get(b, "omit"), 0.0, 3600.0)?;
         add_integer_option(&mut args, "-P", get(b, "parallel"), 1.0, 256.0)?;
         add_size_option(&mut args, "-b", get(b, "bitrate"))?;
+        add_dscp_option(&mut args, get(b, "dscp"))?;
         add_size_option(&mut args, "-l", get(b, "length"))?;
         add_size_option(&mut args, "-w", get(b, "window"))?;
         add_integer_option(
@@ -93,6 +94,7 @@ pub fn iperf_args(body: &Value) -> Result<Vec<String>, String> {
     add_safe_text_option(&mut args, "-B", get(b, "bind"))?;
     add_safe_text_option(&mut args, "-T", get(b, "title"))?;
     add_safe_text_option(&mut args, "--extra-data", get(b, "extraData"))?;
+    args.extend(extra_arg_tokens(get(b, "extraArgs"))?);
     Ok(args)
 }
 
@@ -184,6 +186,104 @@ fn add_safe_text_option(
     args.push(flag.into());
     args.push(text);
     Ok(())
+}
+
+fn add_dscp_option(args: &mut Vec<String>, value: Option<&Value>) -> Result<(), String> {
+    if is_blank(value) {
+        return Ok(());
+    }
+    let text = js::trim(&js::to_js_string(value));
+    let all_digits = !text.is_empty() && text.chars().all(|c| c.is_ascii_digit());
+    let hex = text.strip_prefix("0x").or_else(|| text.strip_prefix("0X"));
+    let octal = hex.is_none()
+        && text.len() > 1
+        && text.starts_with('0')
+        && text.chars().all(|c| ('0'..='7').contains(&c));
+    let numeric_form = all_digits || hex.is_some() || octal;
+    if numeric_form {
+        let parsed = if let Some(hex) = hex {
+            u8::from_str_radix(hex, 16).ok()
+        } else if octal {
+            u8::from_str_radix(&text[1..], 8).ok()
+        } else {
+            text.parse::<u8>().ok()
+        };
+        if !matches!(parsed, Some(number) if number <= 63) {
+            return Err("--dscp must be 0-63 or a DSCP name".into());
+        }
+    } else {
+        let valid_name = text.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
+            && text.chars().all(|c| c.is_ascii_alphanumeric());
+        if !valid_name || text.len() > 16 {
+            return Err("--dscp must be 0-63 or a DSCP name".into());
+        }
+    }
+    args.push("--dscp".into());
+    args.push(text);
+    Ok(())
+}
+
+/// Splits a user-supplied extra-arguments line without involving a shell.
+/// Quotes group spaces; backslash escapes the next character.
+fn extra_arg_tokens(value: Option<&Value>) -> Result<Vec<String>, String> {
+    if is_blank(value) {
+        return Ok(Vec::new());
+    }
+    let text = js::trim(&js::to_js_string(value));
+    if js::utf16_len(&text) > 1024 || CONTROL_RE.is_match(&text) {
+        return Err("extraArgs contains unsupported characters or is too long".into());
+    }
+    let mut tokens: Vec<String> = Vec::new();
+    let mut current = String::new();
+    let mut quote: Option<char> = None;
+    let mut escaped = false;
+    let mut started = false;
+    for ch in text.chars() {
+        if escaped {
+            current.push(ch);
+            escaped = false;
+            started = true;
+            continue;
+        }
+        if ch == '\\' {
+            escaped = true;
+            started = true;
+            continue;
+        }
+        if let Some(active_quote) = quote {
+            if ch == active_quote {
+                quote = None;
+            } else {
+                current.push(ch);
+            }
+            started = true;
+            continue;
+        }
+        if ch == '"' || ch == '\'' {
+            quote = Some(ch);
+            started = true;
+            continue;
+        }
+        if ch.is_whitespace() {
+            if started {
+                tokens.push(std::mem::take(&mut current));
+                started = false;
+            }
+            continue;
+        }
+        current.push(ch);
+        started = true;
+    }
+    if escaped || quote.is_some() {
+        return Err("extraArgs has an unterminated quote or escape".into());
+    }
+    if started {
+        tokens.push(current);
+    }
+    if tokens.len() > 32 {
+        return Err("extraArgs is limited to 32 arguments".into());
+    }
+    Ok(tokens)
 }
 
 fn required_string(value: Option<&Value>, name: &str) -> Result<String, String> {

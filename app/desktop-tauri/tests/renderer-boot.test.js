@@ -396,14 +396,18 @@ const BOUND_CONTROLS = [
   'usb-tree-expand', 'usb-tree-collapse', 'usb-tree-copy', 'usb-tree-filter',
   'usb-tree-view-devices', 'usb-tree-view-topology',
   // iPerf3 controls that affect the run or its saved result.
+  'iperf-page-tab-test', 'iperf-page-tab-analysis', 'iperf-page-tab-history',
   'iperf-run-btn', 'iperf-stop-btn', 'iperf-status-btn', 'iperf-probe-btn',
   'iperf-setup-toggle', 'iperf-runbar-stop',
   'iperf-get-btn', 'iperf-get-zip',
-  'iperf-parse-json', 'iperf-clear',
+  'iperf-parse-json', 'iperf-clear', 'iperf-analysis-clear',
   'iperf-copy-report', 'iperf-download-report', 'iperf-save-report', 'iperf-open-exports',
+  'iperf-analysis-copy-report', 'iperf-analysis-download-report', 'iperf-analysis-save-report', 'iperf-analysis-open-exports',
+  'iperf-history-clear', 'iperf-history-analyze', 'iperf-history-copy-report', 'iperf-history-download-report',
+  'iperf-history-save-report', 'iperf-history-delete', 'iperf-history-search',
   'iperf-copy-command', 'iperf-copy-peer', 'iperf-chart-table-toggle', 'iperf-chart-reset',
   'iperf-console-copy', 'iperf-console-clear', 'iperf-monitor-sample', 'iperf-monitor-devices',
-  'iperf-monitor-enabled', 'iperf-monitor-source', 'iperf-monitor-serial',
+  'iperf-monitor-enabled', 'iperf-monitor-source', 'iperf-monitor-serial', 'iperf-monitor-process-toggle',
   // Agent access (Assistant panel): the authorisation form, setup steps,
   // attachment list and activity log. A dead Generate button or a dead Revoke
   // offers a capability that silently does nothing -- and Revoke is the one
