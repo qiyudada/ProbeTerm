@@ -158,6 +158,20 @@ test('an echo of the last response is not answered', async (t) => {
   await delay(10);
 });
 
+test('an echo of a multi-line response is suppressed line by line', async (t) => {
+  const { probe, calls } = bootConfigured([{
+    pattern: 'password',
+    response: 'enable\\npassword\\n',
+  }]);
+  t.after(() => probe.cleanup());
+
+  feed(probe, 'password: ');
+  assert.equal(sendCalls(calls).length, 1);
+  feed(probe, '\r\nenable\r\npassword\r\n');
+  assert.equal(sendCalls(calls).length, 1,
+    'the echoed password line must not trigger the rule that sent it');
+});
+
 test('an empty response never fires, but the global switch can be enabled before rules are ready', (t) => {
   // The two password rules load disabled with no response precisely so this
   // holds: the feature must never send an empty line at a prompt.
@@ -553,6 +567,7 @@ test('editing a rule replaces it in place, preserves its enabled flag and suppor
   probe.read('state.autoReply.rules = []');
   enterRule('login:', 'root');
   const id = probe.read('state.autoReply.rules[0].id');
+  probe.read('state.autoReply.rules[0].sends = 3');
   probe.call('autoReplySetRuleEnabled', id, false);
   probe.call('autoReplyEditRule', id);
   assert.equal(inputs['auto-reply-pattern-input'].value, 'login:');
@@ -574,6 +589,7 @@ test('editing a rule replaces it in place, preserves its enabled flag and suppor
   assert.equal(saved.replies.length, 1);
   assert.equal(saved.replies[0].response, 'operator');
   assert.equal(probe.read('state.autoReply.rules[0].id'), id);
+  assert.equal(probe.read('state.autoReply.rules[0].sends'), 3, 'editing keeps the row send count');
   assert.equal(probe.read('state.autoReply.editingRuleId'), '');
   probe.call('autoReplyEditRule', id);
   assert.equal(inputs['auto-reply-press-enter'].checked, false);
@@ -581,6 +597,68 @@ test('editing a rule replaces it in place, preserves its enabled flag and suppor
   probe.call('autoReplyResetEditor');
   assert.equal(inputs['auto-reply-response-input'].value, '');
   assert.equal(probe.read('state.autoReply.rules[0].response'), 'operator', 'cancel does not change the stored rule');
+});
+
+test('a rule created after loading a saved profile gets a fresh id and edits itself', async (t) => {
+  // The id counters reset with the renderer while loaded rules keep ar_8..:
+  // without lifting the counter, the next new rule is handed ar_8 again and
+  // both rows resolve to the first one on Edit.
+  const { probe, inputs, enterRule } = bootRuleEditor();
+  t.after(() => probe.cleanup());
+  await delay(60);
+  probe.call('applyAppSettings', {
+    autoReplyRules: [
+      { id: 'ar_8', pattern: 'one:', replies: [{ id: 'arr_8', response: '1\\n' }] },
+      { id: 'ar_9', pattern: 'two:', replies: [{ id: 'arr_9', response: '2\\n' }] },
+      { id: 'ar_10', pattern: 'three:', replies: [{ id: 'arr_10', response: '3\\n' }] },
+    ],
+  });
+  enterRule('four:', '4');
+  const rules = JSON.parse(JSON.stringify(probe.read('state.autoReply.rules')));
+  assert.equal(rules.length, 4);
+  const ids = rules.map((rule) => rule.id);
+  assert.equal(new Set(ids).size, 4, `ids must stay unique: ${ids.join(', ')}`);
+  const newId = ids[3];
+  assert.notEqual(newId, 'ar_8');
+  probe.call('autoReplyEditRule', newId);
+  assert.equal(inputs['auto-reply-pattern-input'].value, 'four:');
+  enterRule('four-edited:', '40', true, false);
+  assert.equal(probe.read('state.autoReply.rules[0].pattern'), 'one:',
+    'editing the new rule must not overwrite the first rule');
+  assert.equal(probe.read('state.autoReply.rules[3].pattern'), 'four-edited:');
+  // A shared id also used to make Remove delete every rule carrying it.
+  probe.call('autoReplyRemoveRule', newId);
+  assert.equal(probe.read('state.autoReply.rules.length'), 3, 'removing one rule must not remove its siblings');
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(probe.read('state.autoReply.rules.map((rule) => rule.pattern)'))),
+    ['one:', 'two:', 'three:'],
+  );
+});
+
+test('duplicate rule ids already saved in a profile are separated on load', async (t) => {
+  const { probe, inputs, enterRule } = bootRuleEditor();
+  t.after(() => probe.cleanup());
+  await delay(60);
+  probe.call('applyAppSettings', {
+    autoReplyRules: [
+      { id: 'ar_8', pattern: 'one:', replies: [{ id: 'arr_8', response: '1\\n' }] },
+      { id: 'ar_8', pattern: 'two:', replies: [{ id: 'arr_8', response: '2\\n' }] },
+      { id: 'ar_8', pattern: 'three:', replies: [{ id: 'arr_8', response: '3\\n' }] },
+    ],
+  });
+  const rules = JSON.parse(JSON.stringify(probe.read('state.autoReply.rules')));
+  assert.equal(new Set(rules.map((rule) => rule.id)).size, 3);
+  probe.call('autoReplyEditRule', rules[2].id);
+  assert.equal(inputs['auto-reply-pattern-input'].value, 'three:');
+  enterRule('three-edited:', '30', true, false);
+  assert.equal(probe.read('state.autoReply.rules[0].pattern'), 'one:');
+  assert.equal(probe.read('state.autoReply.rules[2].pattern'), 'three-edited:');
+  probe.call('autoReplyRemoveRule', rules[1].id);
+  assert.equal(probe.read('state.autoReply.rules.length'), 2, 'a repaired profile removes only the chosen row');
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(probe.read('state.autoReply.rules.map((rule) => rule.pattern)'))),
+    ['one:', 'three-edited:'],
+  );
 });
 
 test('Press Enter does not duplicate an explicit Enter escape, and validation is visible in settings', async (t) => {
@@ -626,6 +704,42 @@ test('an enabled preference with no rules round-trips and resumes after adding a
   assert.equal(sendCalls(sends).length, 1);
   probe.call('autoReplyRemoveRule', probe.read('state.autoReply.rules[0].id'));
   assert.equal(probe.call('readAppSettings').autoReplyEnabled, true);
+});
+
+test('editing a rule with mixed Enter choices keeps the explicit escape and reply ids', async (t) => {
+  const { probe, inputs, enterRule } = bootRuleEditor();
+  t.after(() => probe.cleanup());
+  await delay(60);
+  probe.call('applyAppSettings', {
+    autoReplyRules: [{
+      id: 'ar_8',
+      pattern: 'login:',
+      replies: [
+        { id: 'arr_8', response: 'root\\n' },
+        { id: 'arr_9', response: 'admin' },
+      ],
+    }],
+  });
+  probe.call('autoReplyEditRule', 'ar_8');
+  assert.equal(inputs['auto-reply-press-enter'].checked, false,
+    'only a rule where every choice has Enter can fold into the checkbox');
+  assert.equal(inputs['auto-reply-response-input'].value, 'root\\n\nadmin',
+    'the choice with Enter keeps its explicit escape on screen');
+  enterRule('login:', inputs['auto-reply-response-input'].value, false, false);
+  const saved = JSON.parse(JSON.stringify(probe.read('state.autoReply.rules[0].replies')));
+  assert.deepEqual(saved.map((reply) => reply.response), ['root\\n', 'admin']);
+  assert.deepEqual(saved.map((reply) => reply.id), ['arr_8', 'arr_9'],
+    'an untouched choice keeps its id and remembered device choice');
+});
+
+test('the rule list escapes literal backslashes so they cannot read as Enter', async (t) => {
+  const probe = bootRenderer();
+  t.after(() => probe.cleanup());
+  await delay(60);
+  // Stored response is the escaped form for a literal backslash followed by n:
+  // its text is a\\nb, which sends two ordinary characters rather than Enter.
+  probe.read(`state.autoReply.rules = ${JSON.stringify([{ pattern: 'x', response: 'a\\\\nb' }])}.map(autoReplySeedRule)`);
+  assert.equal(probe.call('autoReplyEscapedResponse', probe.read('state.autoReply.rules[0]')), 'a\\\\nb');
 });
 
 test('the sidebar block is the fifth header and is part of the accordion', (t) => {
@@ -841,6 +955,46 @@ test('an automatic reply advances after failure and stops after every option fai
   assert.deepEqual(sentBytes(calls), ['first\r', 'second\r'],
     'the final failure must not cycle back to the first password');
   assert.match(probe.read('state.terminalText'), /Every reply choice failed/);
+});
+
+test('a stopped automatic rule stays stopped for the rest of the failure burst', async (t) => {
+  const { probe, calls } = bootConfigured([{ pattern: 'Password:', response: 'pw\n' }]);
+  t.after(() => probe.cleanup());
+  await delay(60);
+  calls.length = 0;
+  const rotationRules = JSON.stringify([{
+    pattern: 'Password:',
+    replies: [
+      { id: 'reply_1', response: 'first\\n' },
+      { id: 'reply_2', response: 'second\\n' },
+    ],
+    autoSend: true,
+  }]);
+  probe.read(`
+    state.autoReply.rules = ${rotationRules}.map(autoReplySeedRule);
+    state.autoReply.enabled = true;
+    state.sessionId = 'sess_1';
+  `);
+
+  feed(probe, 'Password: ');
+  await delay(10);
+  feed(probe, '\r\nLogin incorrect\r\nPassword: ');
+  await delay(10);
+  feed(probe, '\r\nLogin incorrect\r\nPassword: ');
+  await delay(10);
+  assert.deepEqual(sentBytes(calls), ['first\r', 'second\r']);
+  assert.match(probe.read('state.terminalText'), /Every reply choice failed/);
+
+  feed(probe, '\r\nPassword: ');
+  await delay(10);
+  assert.deepEqual(sentBytes(calls), ['first\r', 'second\r'],
+    'the next prompt in the same burst must not restart the rotation');
+
+  // The retry window is what releases the stop; a later prompt may try again.
+  probe.read('for (const retry of state.autoReply.retries.values()) retry.failedAt = 0');
+  feed(probe, '\r\nPassword: ');
+  await delay(10);
+  assert.equal(sentBytes(calls).length, 3);
 });
 
 test('an immediate repeat of an automatic prompt advances without a failure banner', async (t) => {

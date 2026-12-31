@@ -843,6 +843,18 @@ const AUTO_REPLY_SUCCESS_PATTERN = /(?:^|\s)(?:login successful|authentication s
 let autoReplyRuleIdCounter = 0;
 let autoReplyReplyIdCounter = 0;
 
+// The counters reset with the renderer, but saved rule and reply ids do not.
+// Lift the counter past any id accepted from a profile, or after a restart the
+// defaults seed ar_1..ar_7, the loaded rules keep ar_8.., and the next rule is
+// handed ar_8 again. Two rules sharing an id make Edit (and every other
+// lookup by id) land on the first one.
+function autoReplyIdSequence(id, prefix) {
+  const match = new RegExp(`^${prefix}(\\d+)$`).exec(String(id || ''));
+  if (!match) { return 0; }
+  const number = Number(match[1]);
+  return Number.isSafeInteger(number) ? number : 0;
+}
+
 const AUTO_REPLY_DEFAULT_RULES = [
   { pattern: 'Hit any key to stop', isRegex: false, response: ' ', delayMs: 0, enabled: true },
   { pattern: 'login:', isRegex: false, response: 'root\\n', delayMs: 0, enabled: true },
@@ -864,6 +876,12 @@ function autoReplyClampDelay(value) {
 function autoReplySeedReply(definition) {
   const source = definition && typeof definition === 'object' ? definition : {};
   const sourceId = String(source.id || '').trim();
+  if (sourceId) {
+    autoReplyReplyIdCounter = Math.max(
+      autoReplyReplyIdCounter,
+      autoReplyIdSequence(sourceId, 'arr_'),
+    );
+  }
   return {
     id: sourceId || `arr_${++autoReplyReplyIdCounter}`,
     response: String(source.response == null ? '' : source.response),
@@ -887,6 +905,12 @@ function autoReplySeedRule(definition) {
     replies.push(autoReplySeedReply({ response: source.response }));
   }
   const id = String(source.id || '').trim();
+  if (id) {
+    autoReplyRuleIdCounter = Math.max(
+      autoReplyRuleIdCounter,
+      autoReplyIdSequence(id, 'ar_'),
+    );
+  }
   return {
     id: id || `ar_${++autoReplyRuleIdCounter}`,
     pattern: String(source.pattern || ''),
@@ -899,6 +923,36 @@ function autoReplySeedRule(definition) {
     autoSend: source.autoSend === true,
     sends: 0,
   };
+}
+
+// Profiles saved by earlier builds can already contain duplicate rule ids.
+// Re-key the later copies so every Edit button keeps targeting its own row.
+function autoReplyDedupeIds(rules) {
+  const ruleIds = new Set();
+  for (const rule of rules) {
+    if (!rule || typeof rule !== 'object') { continue; }
+    const replyIds = new Set();
+    if (Array.isArray(rule.replies)) {
+      for (const reply of rule.replies) {
+        if (!reply || typeof reply !== 'object') { continue; }
+        const id = String(reply.id || '').trim();
+        if (!id || replyIds.has(id)) {
+          reply.id = `arr_${++autoReplyReplyIdCounter}`;
+        } else {
+          reply.id = id;
+        }
+        replyIds.add(reply.id);
+      }
+    }
+    const id = String(rule.id || '').trim();
+    if (!id || ruleIds.has(id)) {
+      rule.id = `ar_${++autoReplyRuleIdCounter}`;
+    } else {
+      rule.id = id;
+    }
+    ruleIds.add(rule.id);
+  }
+  return rules;
 }
 
 function autoReplyRuleReplies(rule, sourceRuleId = '') {
@@ -13768,9 +13822,16 @@ function autoReplyIsEcho(line) {
 }
 
 function autoReplyRememberEcho(response) {
+  const now = Date.now();
   const key = response.replace(/[\r\n]+/g, ' ').trim();
-  if (!key) { return; }
-  state.autoReply.echoes.set(key, Date.now());
+  if (key) { state.autoReply.echoes.set(key, now); }
+  // A multi-line reply is echoed one line at a time, so each line has to be
+  // remembered on its own or a rule whose pattern matches one of its own
+  // reply lines would answer that echo and repeat forever.
+  for (const part of response.split(/[\r\n]+/)) {
+    const line = part.trim();
+    if (line) { state.autoReply.echoes.set(line, now); }
+  }
 }
 
 function autoReplyCancelTimers() {
@@ -13927,9 +13988,14 @@ function autoReplyAutoChoice(rule, replies, line, sessionId) {
       if (!tried.has(replies[candidate].id)) { found = candidate; break; }
     }
     if (found < 0) {
-      state.autoReply.retries.delete(retry.key);
-      state.autoReply.lastAttempt = null;
-      appendTerminal(`[auto-reply] Every reply choice failed for "${rule.pattern}". Automatic sending stopped.`);
+      // Keep the exhausted state until the retry window expires: a failed
+      // login prints the prompt again in the same burst, and dropping the
+      // state here would restart the rotation on the very next prompt.
+      if (!retry.state.exhausted) {
+        retry.state.exhausted = true;
+        retry.state.failedAt = Date.now();
+        appendTerminal(`[auto-reply] Every reply choice failed for "${rule.pattern}". Automatic sending stopped.`);
+      }
       return null;
     }
     index = found;
@@ -14322,8 +14388,20 @@ function autoReplyResetEditor() {
   els.autoReplyEditorError?.classList.add('hidden');
 }
 
-function autoReplyEditorReplyValue(response) {
-  const text = String(response == null ? '' : response);
+// The editor folds a trailing Enter escape into the Press Enter checkbox only
+// when every choice has one. A rule that mixes choices must show the escape as
+// typed, or saving it back would drop the Enter from the choices that had one.
+function autoReplyRepliesFoldEnter(replies) {
+  return replies.length > 0
+    && replies.every((reply) => autoReplyDecodeResponse(reply.response).endsWith('\r'));
+}
+
+function autoReplyEditorReplyValue(response, foldEnter = true) {
+  // A literal CR in a saved response would be normalised to LF by the
+  // textarea and split the choice on save; show it as the documented \n escape
+  // so the same byte still reaches the device.
+  const text = String(response == null ? '' : response).replace(/\r/g, '\\n');
+  if (!foldEnter) { return text; }
   if (!autoReplyDecodeResponse(text).endsWith('\r')) { return text; }
   return /\\[nr]$/.test(text) ? text.slice(0, -2) : text.slice(0, -1);
 }
@@ -14335,9 +14413,10 @@ function autoReplyEditRule(id) {
   autoReplyResetEditor();
   state.autoReply.editingRuleId = id;
   const replies = autoReplyRuleReplies(rule);
-  const pressEnter = replies.length > 0
-    && replies.every((reply) => autoReplyDecodeResponse(reply.response).endsWith('\r'));
-  const response = replies.map((reply) => autoReplyEditorReplyValue(reply.response)).join('\n');
+  const pressEnter = autoReplyRepliesFoldEnter(replies);
+  const response = replies
+    .map((reply) => autoReplyEditorReplyValue(reply.response, pressEnter))
+    .join('\n');
   if (els.autoReplyPatternInput) { els.autoReplyPatternInput.value = rule.pattern; }
   if (els.autoReplyResponseInput) { els.autoReplyResponseInput.value = response; }
   if (els.autoReplyPressEnter) { els.autoReplyPressEnter.checked = pressEnter; }
@@ -14390,9 +14469,12 @@ function autoReplyAddRule() {
     return;
   }
   const prior = existing ? autoReplyRuleReplies(existing) : [];
+  // Match what the editor displayed, so an untouched choice keeps its id (and
+  // the remembered device choice) in both folded and mixed rules.
+  const priorFoldEnter = autoReplyRepliesFoldEnter(prior);
   const priorByValue = new Map();
   for (const reply of prior) {
-    const value = autoReplyEditorReplyValue(reply.response);
+    const value = autoReplyEditorReplyValue(reply.response, priorFoldEnter);
     if (!priorByValue.has(value)) { priorByValue.set(value, []); }
     priorByValue.get(value).push(reply.id);
   }
@@ -14418,7 +14500,11 @@ function autoReplyAddRule() {
     autoSend: els.autoReplyAutoSend?.checked === true,
   };
   if (existing) {
+    // Editing is not a new session for the rule; keep the send count the row
+    // is showing.
+    const sends = existing.sends || 0;
     Object.assign(existing, autoReplySeedRule(definition));
+    existing.sends = sends;
   } else {
     state.autoReply.rules.push(autoReplySeedRule(definition));
   }
@@ -14479,6 +14565,7 @@ function autoReplyLoadDefaults() {
 
 function autoReplyEscapedResponse(rule) {
   const values = autoReplyRuleReplies(rule).map((reply) => autoReplyDecodeResponse(reply.response)
+    .replace(/\\/g, '\\\\')
     .replace(/\r/g, '\\n')
     .replace(/\t/g, '\\t'));
   if (!values.length) { return '(not set)'; }
@@ -14487,7 +14574,7 @@ function autoReplyEscapedResponse(rule) {
 
 function autoReplyRenderRules() {
   const rules = state.autoReply.rules;
-  const markup = rules.length ? rules.map((rule) => {
+  const rows = rules.map((rule) => {
     const response = autoReplyEscapedResponse(rule);
     const replyCount = autoReplyRuleReplies(rule).length;
     const meta = [replyCount > 1 ? `${replyCount} replies` : '', rule.autoSend === true ? 'auto' : 'ask', rule.delayMs > 0 ? `${rule.delayMs}ms` : '', `${rule.sends || 0}`]
@@ -14502,11 +14589,17 @@ function autoReplyRenderRules() {
       <button class="auto-reply-rule-edit action-btn action-small" data-rule-id="${escapeHtml(rule.id)}" type="button" title="Edit rule">Edit</button>
       <button class="auto-reply-rule-remove" data-rule-id="${escapeHtml(rule.id)}" title="Remove rule">${iconMarkup('trash')}</button>
     </div>`;
-  }).join('') : '<div class="empty-note">No rules. Configure prompt responses in Settings.</div>';
+  }).join('');
 
-  for (const list of [els.autoReplyRuleList, els.autoReplySidebarRules]) {
+  // Each list has its own empty state: the settings editor sits right above the
+  // add form, while the sidebar points at Settings.
+  const lists = [
+    [els.autoReplyRuleList, 'No rules. Add one below or load the defaults.'],
+    [els.autoReplySidebarRules, 'No rules. Configure prompt responses in Settings.'],
+  ];
+  for (const [list, emptyText] of lists) {
     if (!list) { continue; }
-    list.innerHTML = markup;
+    list.innerHTML = rows || `<div class="empty-note">${emptyText}</div>`;
     list.querySelectorAll('.auto-reply-rule-toggle').forEach((input) => {
       input.addEventListener('change', () => autoReplySetRuleEnabled(input.dataset.ruleId, input.checked));
     });
@@ -14797,7 +14890,9 @@ function applyAppSettings(settingsProfile) {
   autoReplyResetEditor();
   state.autoReply.memory = autoReplySanitizeMemory(settingsProfile?.autoReplyMemory);
   if (Array.isArray(settingsProfile?.autoReplyRules)) {
-    state.autoReply.rules = settingsProfile.autoReplyRules.map(autoReplySeedRule);
+    state.autoReply.rules = autoReplyDedupeIds(
+      settingsProfile.autoReplyRules.map(autoReplySeedRule),
+    );
   }
   autoReplySetEnabled(settingsProfile?.autoReplyEnabled === true, { persist: false });
   autoReplyRenderRules();
